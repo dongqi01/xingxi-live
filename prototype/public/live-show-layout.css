@@ -1,0 +1,383 @@
+/* V11: one readable programme, consistent in the director and audience output. */
+.live-preview-frame{position:absolute;inset:0;border:0;width:100%;height:100%;z-index:40;display:block;opacity:0;pointer-events:none;background:#071f38}
+body.live-preview-ready:not(.rehearsing) .live-preview-frame{opacity:1;pointer-events:auto}
+body.live-preview-ready:not(.rehearsing) #stage> :not(.live-preview-frame):not(.live-preview-status){visibility:hidden}
+.live-preview-status{position:absolute;bottom:16px;left:16px;right:16px;z-index:45;padding:12px 14px;border:1px solid #b8d6cc;border-radius:10px;background:#f8fbf3f5;color:#184449;font-size:12px;line-height:1.6;box-shadow:0 4px 16px #082b3a18}
+.live-preview-status[hidden],body.rehearsing .live-preview-status{display:none}
+.live-preview-status button{margin-top:8px;min-height:32px;padding:5px 12px;border:1px solid #b5cfc3;border-radius:6px;background:#fff;color:#245c5b;cursor:pointer}
+.external-director details{margin:18px 0;padding-top:14px;border-top:1px solid #c3d3ce}
+.external-director summary{cursor:pointer;font-weight:600}.external-director input[type=checkbox]{width:auto;margin-right:8px}
+.external-director .show-tabs{flex-wrap:wrap;display:flex;gap:6px}.external-director .show-tabs button{flex:1 1 28%}
+.broadcast:not(.landscape){background:#071f38}
+.broadcast:not(.landscape) .broadcast-brand,.broadcast:not(.landscape) .programme-heading,.broadcast:not(.landscape) .programme-status,.broadcast:not(.landscape) .room-hud,.broadcast:not(.landscape) .stars,.broadcast:not(.landscape) .orbit{display:none}
+.broadcast:not(.landscape)::after{content:'';position:absolute;inset:75% 0 0;pointer-events:none;z-index:5;background:linear-gradient(#071f3820,#071f38b8 70%,#071f38e6)}
+.broadcast:not(.landscape)[data-programme=chat]::after{background:linear-gradient(transparent,#132c4614 65%,#132c464d)}
+.broadcast:not(.landscape)[data-programme=chat] .avatar-window{inset:0;transform:translateY(3.5%) scale(1.44);transform-origin:50% 55%}
+.broadcast:not(.landscape)[data-programme=chat] .avatar-window::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#052341a6,transparent 28%,transparent 67%,#05234140);pointer-events:none}
+.broadcast:not(.landscape) .caption-card{top:57%;bottom:auto;left:4.5%;right:10%;min-height:0;padding:2cqw 3cqw;border:1px solid #b8d8e95e;border-left:.7cqw solid #70dfcf;border-radius:1.4cqw;background:#f6f7efed;color:#102b43;box-shadow:0 1cqw 4cqw #071f3826}
+.broadcast:not(.landscape) .caption-card>span{font-size:3cqw;font-weight:600;line-height:1.2;color:#286c80}
+.broadcast:not(.landscape) .caption-card>p{font-size:4cqw;line-height:1.45;margin:1.5cqw 0;min-height:0;overflow-wrap:anywhere}
+.broadcast:not(.landscape) .caption-card>div{font-size:2.2cqw;line-height:1.2;color:#66818b}
+.broadcast:not(.landscape)[data-programme=chat] .caption-card,.broadcast:not(.landscape)[data-programme=music] .caption-card,.broadcast:not(.landscape)[data-programme=game] .caption-card{bottom:auto}
+.broadcast:not(.landscape) .live-show-heading{height:9.5%;gap:.7cqw;padding:.6cqw .3cqw}
+.broadcast:not(.landscape) .live-show-heading::before{border-radius:1.5cqw;background:linear-gradient(110deg,#08243eeb,#164762d6);border-top:1px solid #7eaebb55}
+.broadcast:not(.landscape) .live-show-selection{display:none}
+.broadcast:not(.landscape) .live-show-title{font-size:5.3cqw;letter-spacing:.03em}
+.broadcast:not(.landscape) .live-show-story{font-size:2.8cqw}
+.broadcast:not(.landscape) .live-show-status{font-size:2.8cqw}
+.broadcast:not(.landscape)[data-programme=music] .avatar-window{top:20%;height:44%;left:0;right:0;width:100%}
+.broadcast:not(.landscape)[data-programme=music] .caption-card{top:61%;background:#112e4ce8;color:#f4f2df;border-color:#70dfcf33}
+.broadcast:not(.landscape)[data-programme=music] .caption-card>span{color:#70dfcf}
+.broadcast:not(.landscape)[data-programme=music] .caption-card>div{color:#a4bfcc}
+.broadcast:not(.landscape) .music-strip{top:56.5%;left:7%;right:10%;padding:1cqw 2cqw;background:transparent;border:0;gap:.4cqw}
+.broadcast:not(.landscape) .music-strip strong{font-size:3cqw}.broadcast:not(.landscape) .music-strip small{font-size:2.5cqw}
+.broadcast:not(.landscape) .music-strip>span{display:none}
+.external-game-window{position:absolute;top:22%;left:3%;width:94%;height:32%;overflow:hidden;border:1px solid #5d8b9b73;border-radius:1.4cqw;background:#061321;z-index:2}
+.external-game-window video{width:100%;height:100%;object-fit:contain;display:block;background:#061321}
+.external-game-waiting{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#b6cddb;padding:8%;gap:2cqw;background:radial-gradient(ellipse at center,#15425d,#071b2d 80%)}
+.external-game-waiting strong{font-size:4.6cqw;color:#f4f2df;font-weight:500}.external-game-waiting p{font-size:3cqw;line-height:1.7;margin:0;max-width:85%}.external-game-waiting small{font-size:2.6cqw;color:#7c9cac}
+.external-game-waiting .waiting-rule{height:1px;width:12%;background:#70dfcf;display:block}
+.external-game-window[data-connected=true] .external-game-waiting{display:none}
+.game-vote-strip{position:absolute;top:54.2%;left:4.5%;right:4.5%;height:3%;display:flex;justify-content:space-between;align-items:center;color:#b8e8df;font-size:2.6cqw;z-index:4;gap:1.3cqw}
+.game-vote-strip span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.game-vote-strip b{font-variant-numeric:tabular-nums;white-space:nowrap;color:#f4f2df}
+.broadcast:not(.landscape)[data-programme=game] .avatar-window{left:62%;right:4%;width:34%;top:55.5%;height:17%;z-index:2}
+.broadcast:not(.landscape)[data-programme=game] .caption-card{top:58%;left:4.5%;right:38%;padding:1.5cqw 2cqw;background:transparent;border:0;box-shadow:none;color:#f4f2df}
+.broadcast:not(.landscape)[data-programme=game] .caption-card>span{font-size:2.7cqw;color:#70dfcf}
+.broadcast:not(.landscape)[data-programme=game] .caption-card>p{font-size:3.7cqw;line-height:1.4}
+.broadcast:not(.landscape)[data-programme=game] .caption-card>div{color:#9bb5c6;font-size:2cqw}
+.broadcast:not(.landscape)[data-programme=game] .game-window{left:3%;right:3%;width:94%;top:22%;height:32%;border-radius:1.4cqw}
+.show-ai-label{position:absolute;top:65.8%;right:6%;font-size:2.2cqw;color:#a9c6d4;z-index:5}
+.broadcast.landscape .external-game-window{left:32%;top:12%;width:64%;height:64%}
+.broadcast.landscape .game-vote-strip{left:34%;right:6%;top:77%;height:4%;font-size:1.2cqw}.broadcast.landscape .show-ai-label{font-size:1cqw;top:auto;bottom:2%}
+/* In OBS, the game is a separate source below this browser overlay. Keep the
+   exact 1080x1920 game aperture (x32,y422,w1015,h614) genuinely transparent. */
+html.obs-game,html.obs-game body{background:transparent}
+html.obs-game .broadcast[data-programme=game][data-game-mode=external]{background:transparent}
+html.obs-game .broadcast[data-programme=game][data-game-mode=external]::before{content:'';position:absolute;inset:0;background:#071f38;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,3% 22%,3% 54%,97% 54%,97% 22%,3% 22%);z-index:-1}
+html.obs-game .broadcast[data-programme=game][data-game-mode=external] .sea-light{display:none}
+html.obs-game .external-game-window,html.obs-game .external-game-window video{background:transparent}
+html.obs-game .external-game-waiting{display:none}
+html.obs-game .external-game-window video{display:none}
+@media(prefers-reduced-motion:reduce){.broadcast .avatar-window{transition:none}}
+.comedy-director h3{font-size:24px;margin:10px 0}.comedy-director .show-buttons{flex-wrap:wrap}.comedy-note{font-size:12px;color:#627d88}
+.broadcast[data-programme=comedy]{background:linear-gradient(180deg,#092d4bea,#092d4ba8 42%,#071f38eb 75%),url('/art/deepsea-room-v10.png') center/cover}
+.broadcast:not(.landscape)[data-programme=comedy] .avatar-window{left:-8%;right:auto;width:116%;top:23%;height:45%;z-index:2}
+.broadcast[data-programme=comedy] .moon-disc,.broadcast[data-programme=comedy] .stage-floor{display:none}
+.broadcast:not(.landscape)[data-programme=comedy] .caption-card{top:62%;bottom:auto;left:6%;right:9%;background:#f3f4eaf5;border-left-color:#f1b77a}
+.broadcast:not(.landscape)[data-programme=comedy] .caption-card>p{font-size:4.2cqw;line-height:1.45}
+.broadcast:not(.landscape)[data-programme=comedy] .caption-card>div{display:none}
+.broadcast:not(.landscape)[data-programme=comedy] .show-ai-label{top:17.8%;right:5%;font-size:2.1cqw}
+.broadcast:not(.landscape)[data-programme=comedy] .live-show-participation{display:none}
+.comedy-vote{position:absolute;top:20.5%;left:6%;right:9%;z-index:4;color:#eff7f9;text-align:left;padding:1.4cqw 2.5cqw;border-left:.5cqw solid #f1b77a;background:#103a56dd;border-radius:0 1cqw 1cqw 0}
+.comedy-vote strong{font-size:3.3cqw;line-height:1.3}.comedy-vote p{font-size:3cqw;line-height:1.5;margin:.8cqw 0}.comedy-vote small{font-size:2.3cqw;color:#a6c7d5}
+.comedy-vote[data-phase=performing],.comedy-vote[data-phase=closing]{background:transparent;border-color:#709ba9}.comedy-vote[data-phase=performing] small,.comedy-vote[data-phase=closing] small{display:none}
+.broadcast:not(.landscape)[data-programme=comedy]:not([data-comedy-phase=performing]):not([data-comedy-phase=closing]):not([data-comedy-phase=preparing]) .avatar-window{top:31%;height:32%}
+.broadcast[data-programme=comedy] .live-show-goal-track,.broadcast[data-programme=comedy] .live-show-story{visibility:hidden}
+.broadcast[data-programme=comedy] .live-show-ledger{display:none}
+.broadcast.landscape .comedy-vote{top:23%;left:55%;right:6%}.broadcast.landscape .comedy-vote strong{font-size:1.7cqw}.broadcast.landscape .comedy-vote p{font-size:1.3cqw}.broadcast.landscape .comedy-vote small{font-size:1cqw}
+.broadcast.landscape[data-programme=comedy] .broadcast-brand,.broadcast.landscape[data-programme=comedy] .programme-heading,.broadcast.landscape[data-programme=comedy] .programme-status,.broadcast.landscape[data-programme=comedy] .orbit,.broadcast.landscape[data-programme=comedy] .stars,.broadcast.landscape[data-programme=comedy] footer,.broadcast.landscape[data-programme=comedy] .live-show-participation{display:none}
+.broadcast.landscape[data-programme=comedy] .live-show-heading{top:6%;left:5%;right:5%;height:12%}
+.broadcast.landscape[data-programme=comedy] .live-show-title{font-size:2.8cqw}
+.broadcast.landscape[data-programme=comedy] .avatar-window{left:4%;right:auto;top:20%;width:46%;height:72%}
+.broadcast.landscape[data-programme=comedy] .comedy-vote{left:52%;right:7%;top:26%}
+.broadcast.landscape[data-programme=comedy] .caption-card{left:52%;right:7%;top:49%;bottom:auto;min-height:0;padding:1.4cqw 1.8cqw}
+.broadcast.landscape[data-programme=comedy] .caption-card>span{font-size:1.1cqw}.broadcast.landscape[data-programme=comedy] .caption-card>p{font-size:1.8cqw;line-height:1.5;min-height:0;margin:1cqw 0}.broadcast.landscape[data-programme=comedy] .caption-card>div{display:none}
+.broadcast.landscape[data-programme=comedy] .show-ai-label{top:17%;right:7%;font-size:.9cqw}
+/* 导演台音源 <video> 绝不能 display:none，否则 Chrome 157 BackgroundVideoOptimization 会在窗口遮挡时挂起解码时钟导致 20 秒卡死。 */
+.theatre-source{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.001;pointer-events:none;z-index:-1}
+.theatre-window{position:absolute;inset:0;z-index:1;background:#132b40}
+.theatre-window canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.theatre-window canvas[hidden]{display:none}
+.theatre-window{--stage-clip-shift:6%;--stage-clip-scale:1;overflow:hidden}
+/* 上移后露出的底边，用片子底部那条深蓝的舞台前沿色填上；手机上这一条本来就在评论区后面。顶上移出去的是舞台灯串。 */
+.theatre-window[data-kind=stage-clip]{background:#152846}
+.theatre-window[data-kind=daily-routine]{background:#152846}
+.theatre-window video{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+/* 才艺片段：铺满 9:16 舞台。--stage-clip-shift 整体上移（正数向上，默认 6%：她的鞋底在 76%–81.5%，手机上 72% 以下被评论区盖住），--stage-clip-scale 整体放大。个别片子在清单里用 frame:{shift,scale} 覆盖。 */
+.theatre-window video[data-kind=stage-clip]{object-fit:cover;transform:translateY(calc(-1 * var(--stage-clip-shift))) scale(var(--stage-clip-scale));transform-origin:50% 50%}
+.theatre-window video[data-kind=daily-routine]{object-fit:cover;transform:translateY(calc(-1 * var(--stage-clip-shift))) scale(var(--stage-clip-scale));transform-origin:50% 50%}
+.theatre-window video[hidden]{display:none}
+/* 画布镜像（video-canvas.js）：观众页上的 <video> 画面画到旁边的 <canvas> 上显示，推流软件的窗口捕获才抓得到（硬件叠加层里的视频抓不到）。
+   真 <video> 不能 display:none（有的浏览器会停止解码），用不透明度 0 加 pointer-events:none 留在原位继续解码；画布跟随它的 class、hidden、data 属性和 style，下面各条原来写给 video 的规则同时写给 canvas.vc-mirror。
+   网址带 ?nativevideo 或画布退回时没有 data-vc，<video> 照旧直接显示。 */
+video[data-vc]{opacity:0!important;pointer-events:none!important;transition:none!important;animation:none!important}
+canvas.vc-mirror{pointer-events:none}
+.theatre-window canvas.vc-mirror[data-kind=stage-clip],.theatre-window canvas.vc-mirror[data-kind=daily-routine]{object-fit:cover;transform:translateY(calc(-1 * var(--stage-clip-shift))) scale(var(--stage-clip-scale));transform-origin:50% 50%}
+canvas.vc-mirror[data-vc-off]{display:none}
+.theatre-window>p{position:absolute;left:8%;right:8%;top:45%;text-align:center;color:#ecf0e9;font-size:4cqw}
+.broadcast[data-programme=theatre] .avatar-window,.broadcast[data-programme=theatre] .caption-card,.broadcast[data-programme=theatre] .room-hud,.broadcast[data-programme=theatre] .programme-heading,.broadcast[data-programme=theatre] .broadcast-brand,.broadcast[data-programme=theatre] .programme-status,.broadcast[data-programme=theatre] footer{display:none}
+.broadcast[data-programme=theatre] .live-show-story,.broadcast[data-programme=theatre] .live-show-goal-track{visibility:hidden}
+.broadcast[data-programme=theatre] .live-show-participation{display:block;top:21.5%;left:5%;right:auto;width:auto;max-width:48%;height:auto;padding:.5cqw 1cqw;border:0;border-radius:.8cqw;background:#113248c9;font-size:2.5cqw;line-height:1.2;text-overflow:ellipsis;color:#e1f0ef}
+.broadcast[data-programme=theatre] .live-show-ledger{display:none}
+/* 才艺片段（data-theatre-kind=stage-clip，broadcast.js 按自己的片库设置，不来自帧）：标题是左上角一个小标签，余额牌留在它右边。
+   视频窗口 z-index 1，顶栏、侧卡、礼物条、点赞牌都在它上面（stage-overlays-v27.css 5–7，礼物条和顶栏 30）；舞蹈成片和别的节目不受影响。
+   标签占画面高度 9.5%–12.5%，宽度不超过 50%，右边 22% 留给平台挂件。 */
+.broadcast[data-programme=theatre][data-theatre-scenery=film]:not(.landscape) .live-show-heading,
+.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .live-show-heading,
+.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .live-show-heading{top:9.5%;left:4%;right:22%;height:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:2cqw;padding:0}
+.broadcast[data-programme=theatre][data-theatre-scenery=film]:not(.landscape) .live-show-heading::before,
+.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .live-show-heading::before,
+.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .live-show-heading::before{display:none}
+.broadcast[data-programme=theatre][data-theatre-scenery=film]:not(.landscape) .live-show-hero,
+.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .live-show-hero,
+.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .live-show-hero{order:-1;flex:0 1 auto;min-width:0;max-width:50cqw;height:3cqh;min-height:0;gap:1cqw;padding:0 1.6cqw;border-radius:1.6cqw;background:#fffffff0;box-shadow:0 .4cqw 1.6cqw #0b2a4426;color:#173a57;white-space:nowrap}
+.broadcast[data-programme=theatre][data-theatre-scenery=film]:not(.landscape) .live-show-title,
+.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .live-show-title,
+.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .live-show-title{font-size:3cqw;letter-spacing:.02em}
+.broadcast[data-programme=theatre][data-theatre-scenery=film]:not(.landscape) .live-show-status,
+.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .live-show-status,
+.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .live-show-status{font-size:2.3cqw}
+.broadcast[data-programme=theatre][data-theatre-scenery=film]:not(.landscape) .live-show-story,
+.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .live-show-story,
+.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .live-show-story{visibility:visible;flex:none;padding:0;min-height:0;font-size:2.5cqw}
+.broadcast[data-programme=theatre][data-theatre-scenery=film]:not(.landscape) .live-show-goal-label,.broadcast[data-programme=theatre][data-theatre-scenery=film]:not(.landscape) .live-show-goal,.broadcast[data-programme=theatre][data-theatre-scenery=film]:not(.landscape) .live-show-completed,
+.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .live-show-goal-label,.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .live-show-goal,.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .live-show-completed,
+.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .live-show-goal-label,.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .live-show-goal,.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .live-show-completed{display:none}
+.broadcast:not(.landscape)[data-programme=theatre]::after{display:none}
+.broadcast[data-programme=theatre] .show-ai-label{top:21.5%;bottom:auto;right:5%;font-size:2.5cqw;padding:.5cqw 1cqw;border-radius:.8cqw;background:#113248c9;color:#e1f0ef}
+.broadcast.landscape[data-programme=theatre] .show-ai-label{top:auto;bottom:3%;font-size:1cqw}
+.broadcast[data-programme=theatre][data-theatre-scenery=film]:not(.landscape) .live-show-heading{top:13%}
+.broadcast[data-theatre-scenery=film]:not(.landscape) .theatre-gift-banner{top:17%;left:4%;max-width:45%;font-size:2.5cqw;transform:none}
+.broadcast[data-theatre-kind=daily-routine]:not(.landscape) .theatre-gift-banner,
+.broadcast[data-theatre-kind=stage-clip]:not(.landscape) .theatre-gift-banner{top:13.4%;left:4%;max-width:54%;font-size:2.4cqw;padding:.6cqw 2cqw;transform:none}
+.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .live-show-participation,
+.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .live-show-participation{top:13.4%;left:4%;max-width:54%;font-size:2.35cqw}
+.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape):has(.theatre-gift-banner:not([hidden])) .live-show-participation,
+.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape):has(.theatre-gift-banner:not([hidden])) .live-show-participation{opacity:0;pointer-events:none}
+.broadcast[data-programme=theatre][data-theatre-kind=daily-routine]:not(.landscape) .show-ai-label,
+.broadcast[data-programme=theatre][data-theatre-kind=stage-clip]:not(.landscape) .show-ai-label{top:17.2%;right:5%}
+.broadcast.landscape[data-programme=theatre] .live-show-heading{left:5%;right:70%;top:15%;height:auto}
+.broadcast.landscape[data-programme=theatre] .live-show-participation{top:48%;left:5%;max-width:25%;font-size:1cqw;white-space:normal}
+.broadcast.landscape[data-programme=theatre] .live-show-story,.broadcast.landscape[data-programme=theatre] .live-show-goal-track{display:none}
+.broadcast.landscape[data-programme=theatre] .theatre-window>p{font-size:2cqw}
+/* One shared transport ribbon replaces the old music-only timer. */
+.broadcast[data-programme=music] .music-strip{display:none}
+.broadcast:not(.landscape)[data-programme=theatre] .live-show-talent{top:25.5%;left:5%;right:5%}
+.broadcast:not(.landscape)[data-programme=music] .avatar-window{top:19%;height:42%}
+.broadcast:not(.landscape)[data-programme=music] .live-show-talent{top:57.8%}
+/* Landscape talent keeps a quiet left programme column and an unobstructed
+   character on the right; retire the legacy title/status underneath the HUD. */
+.broadcast.landscape[data-programme=music] .broadcast-brand,.broadcast.landscape[data-programme=music] .programme-heading,.broadcast.landscape[data-programme=music] .programme-status,.broadcast.landscape[data-programme=music] footer{display:none}
+.broadcast.landscape[data-programme=music] .live-show-heading{top:18%;left:5%;right:57%;height:auto;gap:.6cqw;padding:.8cqw}
+.broadcast.landscape[data-programme=music] .live-show-title{font-size:2cqw;white-space:normal;line-height:1.3}
+.broadcast.landscape[data-programme=music] .live-show-status{font-size:1cqw}
+.broadcast.landscape[data-programme=music] .live-show-objective{font-size:1.2cqw;line-height:1.6;white-space:normal}
+.broadcast.landscape[data-programme=music] .live-show-story,.broadcast.landscape[data-programme=music] .live-show-goal-track,.broadcast.landscape[data-programme=music] .live-show-selection,.broadcast.landscape[data-programme=music] .live-show-ledger{display:none}
+.broadcast.landscape[data-programme=music] .caption-card{left:5%;right:57%;top:43%;bottom:auto;min-height:0;padding:1.2cqw 1.4cqw}
+.broadcast.landscape[data-programme=music] .caption-card>p{font-size:1.6cqw;line-height:1.6;min-height:0;margin:.7cqw 0}
+.broadcast.landscape[data-programme=music] .live-show-talent{top:65%;right:57%}
+.broadcast.landscape[data-programme=music] .live-show-participation{top:72%;left:5%;right:57%;font-size:1.05cqw}
+/* Measured, lossless caption pages. Source/status remains accessible on the
+   card; it no longer takes a third row beneath the spoken words. */
+.broadcast .caption-card{--caption-safe-bottom:.70}
+.broadcast .caption-card>p{white-space:pre-wrap;tab-size:2;word-break:normal;overflow-wrap:anywhere;max-height:none;overflow:visible;min-height:0}
+.broadcast .caption-card>span{display:block;line-height:1.2;padding-right:14cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.broadcast .caption-card>div{display:none}
+.broadcast .caption-card>.caption-page{position:absolute;top:2cqw;right:3cqw;width:13cqw;margin:0;text-align:right;white-space:nowrap;font-size:2.2cqw;line-height:1.4;color:inherit;opacity:.8}
+.broadcast .caption-card>.caption-page[hidden]{display:none}
+.broadcast .caption-card>.caption-quote{display:inline-block;vertical-align:middle;max-width:48%;margin-left:1.2cqw;font-size:2.25cqw;line-height:1.3;color:#4d6a80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.broadcast .caption-card>.caption-quote[hidden]{display:none}
+.broadcast .caption-card:has(>.caption-quote:not([hidden]))>span{display:inline-block;vertical-align:middle;max-width:38%;padding-right:0}
+.broadcast:not(.landscape)[data-programme=music] .caption-card{padding:1.2cqw 3cqw;--caption-safe-bottom:.685}
+.broadcast:not(.landscape)[data-programme=music] .caption-card>span{font-size:2.6cqw}
+.broadcast:not(.landscape)[data-programme=music] .caption-card>p{font-size:3.8cqw;line-height:1.3;margin:.5cqw 0}
+.broadcast:not(.landscape)[data-programme=music] .caption-card>.caption-page{top:1.2cqw}
+.broadcast:not(.landscape)[data-programme=game] .caption-card>.caption-page{top:1.5cqw;right:2cqw}
+.broadcast:not(.landscape)[data-programme=comedy] .caption-card{padding:1.5cqw 3cqw;--caption-safe-bottom:.74}
+.broadcast:not(.landscape)[data-programme=comedy] .caption-card>span{font-size:2.6cqw}
+.broadcast:not(.landscape)[data-programme=comedy] .caption-card>p{margin:.7cqw 0}
+.broadcast:not(.landscape)[data-programme=comedy] .caption-card>.caption-page{top:1.5cqw}
+.broadcast.landscape .caption-card{top:82%;bottom:auto;--caption-safe-bottom:.95}
+.broadcast.landscape .caption-card>span{padding-right:7cqw}
+.broadcast.landscape .caption-card>.caption-page{top:1.2cqw;right:2cqw;width:6cqw;font-size:.85cqw}
+.broadcast.landscape[data-programme=chat] .caption-card{top:43%;bottom:auto;--caption-safe-bottom:.70}
+.broadcast.landscape[data-programme=chat] .caption-card>.caption-page{top:1.5cqw;right:1.5cqw}
+.broadcast.landscape[data-programme=music] .caption-card{top:43%;--caption-safe-bottom:.63}
+.broadcast.landscape[data-programme=music] .caption-card>.caption-page{right:1.4cqw}
+.broadcast.landscape[data-programme=comedy] .caption-card{top:49%;--caption-safe-bottom:.74}
+.broadcast.landscape[data-programme=comedy] .caption-card>.caption-page{top:1.4cqw;right:1.8cqw}
+/* The landscape game card lives between the vote strip (ends at 81%) and
+   the 95% safe edge. Keep the existing readable body size, but stop spending
+   almost the whole 13%-high band on padding/header/margins. */
+.broadcast.landscape[data-programme=game] .caption-card{padding:.4cqw 2cqw}
+.broadcast.landscape[data-programme=game] .caption-card>span{font-size:.95cqw;line-height:1.2}
+.broadcast.landscape[data-programme=game] .caption-card>p{font-size:1.6cqw;line-height:1.3;margin:.1cqw 0}
+.broadcast.landscape[data-programme=game] .caption-card>.caption-page{top:.4cqw;right:2cqw}
+/* The AI label now sits over the light 深海信箱 counter (V09 background): a dark pill keeps the disclosure legible. */
+.show-ai-label{padding:.35cqw 1.2cqw;border-radius:99px;background:#0b2538b3;color:#dcecf3}
+/* Dance films: the change of stage, and the gift banner. Inside 10%-70% of the height (theatre-overlays.js). */
+.film-curtain{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;padding-bottom:16%;background:radial-gradient(circle at 50% 42%,#1a5b7cf5,#071f38fc 72%);color:#f4f8fb;pointer-events:none;animation:film-curtain 1.1s ease both}
+.film-curtain[hidden]{display:none}
+.film-curtain strong{font-size:8cqw;letter-spacing:.3em;margin-right:-.3em}
+.film-curtain small{font-size:3.6cqw;color:#9fe3d6}
+.film-curtain[data-kind=out]{background:radial-gradient(circle at 50% 42%,#2a7fa5f5,#0b3350fc 72%)}
+@keyframes film-curtain{0%{opacity:0}16%{opacity:1}60%{opacity:1}100%{opacity:0}}
+.stage-clip-fade{position:absolute;inset:0;z-index:39;background:#071f38;pointer-events:none;animation:stage-clip-fade .25s ease-out both}
+.stage-clip-fade[hidden]{display:none}
+@keyframes stage-clip-fade{0%{opacity:1}100%{opacity:0}}
+.theatre-gift-banner{position:absolute;top:22.5%;left:50%;transform:translateX(-50%);z-index:30;max-width:88%;padding:1cqw 3cqw;border-radius:99px;background:#0b2538d9;color:#ffe9a8;font-size:3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.theatre-gift-banner[hidden]{display:none}
+.broadcast.landscape .film-curtain strong{font-size:3.4cqw}
+.broadcast.landscape .film-curtain small{font-size:1.5cqw}
+.broadcast.landscape .theatre-gift-banner{top:15%;font-size:1.2cqw;padding:.4cqw 1.2cqw}
+/* The banner is the gift's feedback here; the wallet's floating amounts sit in the same place. */
+.broadcast[data-programme=theatre] .live-show-floats{display:none}
+/* 唱歌循环片（stage-loops.js，broadcast.js 按帧设 data-sing-loop）：铺满 9:16 舞台，盖住实时小人和 CSS 舞台背景。
+   只隐藏小人那一层（.avatar-window 里是小人、月盘和台面）；标题、余额牌、曲名条、礼物提示、侧卡都在它外面，照常显示在视频上方。--sing-loop-shift 整体上移，默认 0。 */
+.sing-loop{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;object-fit:cover;background:#12304a;pointer-events:none;--sing-loop-shift:0%;transform:translateY(calc(-1 * var(--sing-loop-shift)))}
+.sing-loop[hidden]{display:none}
+/* 同场景 4K 房间内切换演唱/聊天：去掉半透明交叉淡化，避免同一位置出现双人物重影。 */
+.sing-loop[data-fade=out]{opacity:0;transition:opacity .25s step-start}
+.broadcast[data-sing-loop=on] .avatar-window{visibility:hidden}
+/* 高清房间、连续游动的海窗、站在地毯上的透明人物依次叠放。
+   三态之间通过同步画布无闪烁切换人物，隐藏的两条暂停。标题、字幕和互动卡在人物前面。
+   人物在前景视频内定位，使用整幅 9:16 房间坐标。 */
+.chat-loop{position:absolute;inset:0;z-index:1;overflow:hidden;background:#c6cbd7 url('/art/deepsea-room-v10.png') center/cover no-repeat;pointer-events:none}
+.chat-loop[hidden]{visibility:hidden;opacity:0}
+.chat-loop{transform-origin:50% 70%;transition:transform .45s ease-out}
+.broadcast[data-meal-face=on] .chat-loop{transform:scale(1.25)}
+@media(prefers-reduced-motion:reduce){.chat-loop{transition:none}}
+.chat-loop video,.chat-loop canvas.vc-mirror{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:none}
+.chat-loop video[data-on=on],.chat-loop canvas.vc-mirror[data-on=on]{opacity:1}
+.broadcast[data-chat-loop=on] .avatar-window{visibility:hidden}
+/* 动作片段（chat-gestures.js）：播的时候只露它，三条循环藏起来；它开头结尾都是待机姿势，切换不跳。
+   2026-11-17：片段 0.16 秒淡入（循环在下面垫着，淡完才藏）、0.16 秒淡出（循环先回第 0 帧露出来），不硬切。 */
+.chat-loop>.chat-gesture{transition:opacity .16s ease-out}
+.broadcast[data-chat-gesture=on] .chat-loop>:not(.chat-gesture,.chat-aura){opacity:0!important;transition:opacity 0s linear .16s}
+.broadcast:not([data-chat-gesture=on]) .chat-loop>.chat-gesture{opacity:0!important}
+/* Harmonized frosted pearl-glass, periwinkle-indigo & warm champagne-gold HUD for the 4K deep-sea bedroom:
+   top rows sit cleanly in the upper wall band (6.6%–22.5%), aligned on a 5%–95% grid above the porthole (26.9%)
+   and portraits (26.6%); the right song-desk badge auto-fits below the wall shelf without empty dark space. */
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-heading{top:6.6%;left:4.2%;right:4.2%;padding:.86cqw 1.75cqw 1.06cqw;gap:1cqw;color:#3559b8}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-heading::before{inset:0;background:linear-gradient(125deg,#ffffffed,#f3f6ffe3);backdrop-filter:blur(12px);border:1px solid #ffffffeb;border-radius:3.4cqw;box-shadow:0 .8cqw 2.8cqw #30448024}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-hero{gap:.9cqw}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-title{font-size:3.22cqw;font-weight:800;color:#3660e2;background:linear-gradient(135deg,#2e5ee8 0%,#664ee6 56%,#2479e6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.03em}
+#broadcast.look-v35:not(.landscape)[data-programme=chat] .live-show-title{flex:none}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-status{font-size:2.14cqw;font-weight:700;color:#4673dc}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-clock{display:inline-flex;align-items:center;flex:none;padding:.1cqw .82cqw;border-radius:1.8cqw;background:#edf2ff;border:1px solid #789be842;color:#5270b5;font-size:1.74cqw;font-weight:700;letter-spacing:.015em}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-status::before{margin-right:.55cqw;background:#5e8cf2}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-story{flex:0 1 auto;min-width:0;gap:.95cqw;font-size:2.2cqw;color:#5875b4}
+#broadcast.look-v35:not(.landscape)[data-programme=chat] .live-show-goal{display:none}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-goal{display:none}
+#broadcast.look-v35:not(.landscape)[data-programme=chat] .live-show-stage-goal{display:inline;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:1.96cqw;font-weight:700;color:#476cc4}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-stage-goal{display:none}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-title{font-size:3.45cqw;letter-spacing:.02em}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet{flex:none;padding:.28cqw 1.32cqw;border-radius:2.4cqw;background:linear-gradient(135deg,#fff7e6,#fdebc8);border:1px solid #f0cb85;color:#7c5420;box-shadow:inset 0 1px 0 #ffffffd9}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet-label,#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet-unit{color:#8a6029;font-weight:600}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet-value{color:#c47414;font-size:1.28em;font-weight:800}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet-level{font-size:.7em;padding:.06cqw .55cqw;border-radius:1cqw;background:#eb5a46;color:#fff;font-weight:700}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet[data-level=low]{background:linear-gradient(135deg,#fff1dc,#ffe0b5);border-color:#f2b463}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet[data-level=low] .live-show-wallet-value{color:#c9640c}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet[data-level=low] .live-show-wallet-level{background:#df851d;color:#fff}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet[data-level=critical],#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet[data-level=empty]{background:linear-gradient(135deg,#ffece9,#ffd7d1);border-color:#f28b7d}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet[data-level=critical] .live-show-wallet-value,#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet[data-level=empty] .live-show-wallet-value{color:#d13b2e}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet.flash[data-flash=spend]{animation-name:wallet-spend-v35}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-wallet.flash[data-flash=earn]{animation-name:wallet-earn-v35}
+#broadcast.look-v35:not(.landscape)[data-programme=chat] .live-show-hud:is([data-wallet=low],[data-wallet=critical],[data-wallet=empty]) .live-show-goal::before{content:''}
+@keyframes wallet-spend-v35{0%{transform:translateX(0);box-shadow:0 0 2.2cqw #ff6b6b99}15%{transform:translateX(-.7cqw)}30%{transform:translateX(.7cqw)}45%{transform:translateX(-.45cqw)}60%{transform:translateX(.25cqw)}100%{transform:none;box-shadow:inset 0 1px 0 #ffffffd9}}
+@keyframes wallet-earn-v35{0%{transform:scale(1);box-shadow:0 0 2.2cqw #5bc98e99}35%{transform:scale(1.08)}100%{transform:none;box-shadow:inset 0 1px 0 #ffffffd9}}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-goal-track{left:2.6cqw;right:2.6cqw;bottom:.26cqw;width:auto;height:.32cqw;background:#7291e02e}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-goal-fill{width:var(--stage-goal-fill,0%)!important;background:linear-gradient(90deg,#6392f2,#8bb4ff)}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card{top:10.9%;left:4.6%;right:4.6%!important;--caption-safe-bottom:.212;padding:.94cqw 2.35cqw 1.04cqw;border:1.5px solid #ffffffcf;border-radius:3cqw;background:linear-gradient(135deg,#483a96c7 0%,#6444a4bd 54%,#4658a8c2 100%);backdrop-filter:blur(16px) saturate(160%);color:#ffffff;box-shadow:0 1cqw 3.2cqw #2c206638,inset 0 1px 0 #ffffff8c}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card:has(>.caption-quote:not([hidden])){--caption-safe-bottom:.232}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card::before{display:none}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card>span{display:inline-block;max-width:100%;padding:.18cqw 1.55cqw;border-radius:2.2cqw;background:linear-gradient(135deg,#fff9ec,#ffe8be);border:1px solid #f4cf88;color:#824e14;font-size:2.12cqw;font-weight:800;letter-spacing:.02em;box-shadow:0 .3cqw .9cqw #261a5c29}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card:has(>.caption-page:not([hidden]))>span{max-width:calc(100% - 7.5cqw)}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card>p{font-size:3.32cqw;line-height:1.32;margin:.38cqw 0 0;font-weight:700;color:#ffffff;background:none;-webkit-text-fill-color:#ffffff;text-shadow:0 1px 3px #2216547a;letter-spacing:.015em}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card>.caption-quote{display:block;width:fit-content;max-width:100%;margin:.28cqw 0 .04cqw;padding:.12cqw 1.2cqw;border-radius:1.4cqw;background:#ffffff26;border-left:.45cqw solid #ffe29a;color:#fffaf2;font-size:2.14cqw;font-weight:700;line-height:1.24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card>.caption-quote[hidden]{display:none!important}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card>.caption-page{color:#f4eeffd9}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card.caption-thanks{background:linear-gradient(135deg,#7c3b72cc 0%,#92486ec4 55%,#6d4296c7 100%);border-color:#ffd9e8d9}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card.caption-thanks>p{color:#ffffff;background:none;-webkit-text-fill-color:#ffffff}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card.caption-thanks>span{max-width:100%;padding:.16cqw 1cqw;font-size:1.72cqw;font-weight:800;background:linear-gradient(90deg,#ff6b6b,#ff8e53);border-color:transparent;color:#fff;box-shadow:0 .35cqw 1.1cqw #ff6b6b38}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card.caption-thanks:has(>.caption-page:not([hidden]))>span{max-width:calc(100% - 6.2cqw)}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card[data-thanks-who=true]>span{max-width:100%;padding:.16cqw 1cqw;font-size:1.72cqw}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card[data-thanks-who=true]:has(>.caption-page:not([hidden]))>span{max-width:calc(100% - 6.2cqw)}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]):has(.stage-poll,.stage-rollcall,.stage-likegoal,.stage-wageboard,.stage-perkcard,.stage-bit) .caption-card{right:34%!important}
+#broadcast.look-v35:not(.landscape)[data-programme=chat] .live-show-participation{top:20.4%;bottom:auto;left:5%;right:auto;width:max-content;max-width:62%;height:auto;transform:none;padding:.54cqw 2.1cqw;border:1.2px solid #ffffffc4;border-radius:2.3cqw;background:linear-gradient(135deg,#4b3d99bf,#6446a4b5);backdrop-filter:blur(14px) saturate(155%);box-shadow:0 .6cqw 2cqw #2c20662e,inset 0 1px 0 #ffffff75;color:#ffffff;font-size:2.22cqw;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 2px #22165466}
+#broadcast.look-v35:not(.landscape)[data-programme=chat]:has(.story-ribbon.active) .live-show-participation{top:23.1%;padding:.48cqw 2cqw;font-size:2.15cqw}
+#broadcast.look-v35:not(.landscape)[data-programme=chat]:has(.caption-card>.caption-quote:not([hidden])) .story-ribbon{top:22.2%}
+#broadcast.look-v35:not(.landscape)[data-programme=chat]:has(.caption-card>.caption-quote:not([hidden])) .live-show-participation{top:22.4%}
+#broadcast.look-v35:not(.landscape)[data-programme=chat]:has(.caption-card>.caption-quote:not([hidden])):has(.story-ribbon.active) .live-show-participation{top:25.1%}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-talent{top:19.6%;left:5%;right:47.5%;padding:.62cqw 2cqw .74cqw;border:1px solid #ffffffe0;border-radius:2.2cqw;background:linear-gradient(135deg,#ffffffde,#f0f5ffd1);backdrop-filter:blur(10px);box-shadow:0 .6cqw 2.2cqw #3044801c;color:#364e7e;font-size:2.2cqw;line-height:1.25}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-talent-line{justify-content:space-between;gap:1.2cqw}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-talent-label{color:#426ece;font-weight:700}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-talent-time{color:#6278a4;font-weight:600}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-talent-next{color:#6c63c4;font-weight:600}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-talent-next:empty{display:none}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-talent-track{height:.42cqw;margin-top:.48cqw;background:#7291e033}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-talent-fill{background:linear-gradient(90deg,#5b8def,#8ab4ff);border-radius:1cqw}
+#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-participation{top:19.6%;bottom:auto;left:54.5%;right:5%;display:flex;align-items:center;justify-content:center;width:auto;max-width:none;height:auto;min-height:5.35cqw;transform:none;padding:.62cqw 2cqw;border:1px solid #ffffffe0;border-radius:2.2cqw;background:linear-gradient(135deg,#ffffffde,#f2f4ffd1);backdrop-filter:blur(10px);box-shadow:0 .6cqw 2.2cqw #3044801c;color:#3b558a;font-size:2.2cqw;font-weight:600;letter-spacing:.02em;text-shadow:none}
+#broadcast.look-v35:not(.landscape)[data-programme=music]:has(.stage-poll,.stage-rollcall,.stage-likegoal,.stage-wageboard,.stage-perkcard) .live-show-participation{top:23.2%;left:5%;right:47.5%;min-height:0;padding:.48cqw 1.8cqw}
+#broadcast.look-v35:not(.landscape) .stage-songdesk{left:85.2cqi;top:64.2%;width:11.8cqi;height:auto;min-height:0;max-height:24.5%;padding:1.1cqi .9cqi 1.3cqi;gap:.8cqi;border-radius:2.4cqi;background:linear-gradient(180deg,#ffffffed,#f1f5ffe3);backdrop-filter:blur(12px);border:1.5px solid #92aef2b8;color:#3158c2;font-size:3.5cqi;box-shadow:0 .8cqi 2.6cqi #2e447c26,inset 0 1px 0 #ffffffeb}
+#broadcast.look-v35:not(.landscape) .stage-songdesk[data-stage=singing]{border-color:#e8b462d9;box-shadow:0 .8cqi 2.6cqi #2e447c26,0 0 0 .25cqi #fff6e2a6}
+#broadcast.look-v35:not(.landscape) .stage-songdesk[data-stage=failed],#broadcast.look-v35:not(.landscape) .stage-songdesk[data-stage=unavailable]{border-color:#ee889cd9}
+#broadcast.look-v35:not(.landscape) .stage-songdesk-mark{width:100%;padding:.35cqi .5cqi;border-radius:1.4cqi;background:linear-gradient(135deg,#edf3ff,#fff6e5);border:1px solid #9ab2f052;flex-direction:row;justify-content:center;gap:.35cqi;font-size:1.95cqi;line-height:1.1;color:#426dc8}
+#broadcast.look-v35:not(.landscape) .stage-songdesk-mark b{font-size:2.35cqi;color:#d28320}
+#broadcast.look-v35:not(.landscape) .stage-songdesk-main{flex:0 1 auto;align-self:center;font-size:1em;line-height:1.24;letter-spacing:.04em;color:#3158c2;text-shadow:none;padding:.25cqi .15cqi .1cqi 0}
+#broadcast.look-v35:not(.landscape) .stage-songdesk-lead{font-size:.72em;font-weight:700;color:#4a76d4;letter-spacing:.1em;margin-left:.32em}
+#broadcast.look-v35:not(.landscape) .stage-songdesk-name{font-size:.96em;font-weight:800;color:#3258c4;letter-spacing:.03em;margin-left:0}
+#broadcast.look-v35:not(.landscape) .stage-songdesk-bar{left:.45cqi;top:4.2cqi;bottom:1.4cqi;width:.5cqi;background:#7291e033}
+#broadcast.look-v35:not(.landscape) .stage-songdesk-bar i{background:linear-gradient(180deg,#5b8def,#8ab4ff)}
+#broadcast.look-v35:not(.landscape) .stage-songdesk-eta{font-size:1.9cqi;font-weight:600;color:#5c73a3}
+#broadcast.look-v35:not(.landscape) .stage-songdesk-wait{font-size:1.85cqi;font-weight:700;color:#b86e18;background:#fff4de;padding:.15cqi .75cqi;border-radius:1cqi}
+#broadcast.look-v35:not(.landscape) .stage-songdesk-sub{font-size:1.72cqi;font-weight:700;color:#4469bd;background:#eef3ff;padding:.14cqi .55cqi;border-radius:.95cqi;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .stage-likegoal{top:11.8%;right:4.5cqi;width:25.5cqi}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .stage-wageboard{top:18.6%;right:4.5cqi;width:25.5cqi;padding:.92cqi 1.15cqi 1.02cqi;border-radius:2.2cqi}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .stage-perkcard{display:block;position:absolute;z-index:5;top:18.6%;right:4.5cqi;width:25.5cqi;box-sizing:border-box;margin:0;padding:.9cqi 1.22cqi .98cqi;border-radius:2.2cqi;background:linear-gradient(145deg,#483a96c7 0%,#6444a4bd 56%,#4658a8c2 100%);backdrop-filter:blur(16px) saturate(160%);border:1.5px solid #ffffffcf;box-shadow:0 .8cqi 2.6cqi #2c206636,inset 0 1px 0 #ffffff85;color:#ffffff;pointer-events:none}
+#broadcast.look-v35:not(.landscape):has(.stage-payslip) .stage-perkcard,#broadcast.look-v35:not(.landscape):has(.stage-perkcard) .stage-wageboard{display:none}
+#broadcast.look-v35:not(.landscape) .stage-perkcard p{margin:0}
+#broadcast.look-v35:not(.landscape) .stage-perkcard-title{font-size:1.84cqi;font-weight:800;letter-spacing:.05em;color:#ffebb0;background:none;-webkit-text-fill-color:#ffebb0;text-shadow:0 1px 2px #26185859;margin-bottom:.42cqi!important}
+#broadcast.look-v35:not(.landscape) .stage-perkcard[data-kind=active] .stage-perkcard-title{color:#ffebb0;background:none;-webkit-text-fill-color:#ffebb0}
+#broadcast.look-v35:not(.landscape) .stage-perkcard-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.34cqi;font-size:1.86cqi;line-height:1.24;counter-reset:perk-rank}
+#broadcast.look-v35:not(.landscape) .stage-perkcard-list li{display:flex;align-items:center;justify-content:space-between;gap:.48cqi;min-width:0}
+#broadcast.look-v35:not(.landscape) .stage-perkcard[data-kind=active] .stage-perkcard-list li{counter-increment:perk-rank}
+#broadcast.look-v35:not(.landscape) .stage-perkcard[data-kind=active] .stage-perkcard-list li::before{content:counter(perk-rank);flex:none;width:1.55cqi;height:1.55cqi;border-radius:50%;background:#ffffff30;color:#ffebb0;font-size:1.45cqi;font-weight:800;display:inline-grid;place-items:center}
+#broadcast.look-v35:not(.landscape) .stage-perkcard-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:#ffffff;text-shadow:0 1px 2px #22165466}
+#broadcast.look-v35:not(.landscape) .stage-perkcard-list b{flex:none;font-size:1.74cqi;font-weight:700;padding:.06cqi .52cqi;border-radius:.9cqi;background:#ffffff24;border:1px solid #ffffff3b;color:#ffffff}
+#broadcast.look-v35:not(.landscape) .stage-perkcard-list li.is-progress b,#broadcast.look-v35:not(.landscape) .stage-perkcard[data-kind=active] .stage-perkcard-list b{background:#ffffff24;color:#ffffff}
+#broadcast.look-v35:not(.landscape) .stage-perkcard-foot{margin-top:.4cqi!important;padding-top:.3cqi;border-top:1px dashed #ffffff45;font-size:1.66cqi;font-weight:700;color:#ffffff;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 2026-11-18 盲盒谢礼卡：六档比点节目多两行，行距收紧一点，少压右边的相框。 */
+#broadcast.look-v35:not(.landscape) .stage-perkcard[data-kind=box] .stage-perkcard-list{gap:.12cqi}
+#broadcast.look-v35:not(.landscape) .stage-perkcard[data-kind=box] .stage-perkcard-list b{padding:0 .52cqi}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .stage-wageboard-title{font-size:1.86cqi;margin-bottom:.38cqi;padding-bottom:.28cqi}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .stage-wageboard ol{font-size:1.88cqi;gap:.28cqi}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .stage-wageboard li{gap:.46cqi}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .stage-wageboard li::before{width:1.62cqi;height:1.62cqi;font-size:1.42cqi}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .stage-wageboard b{font-size:1.72cqi}
+.broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .stage-gift-legend{display:none}
+#broadcast.look-v35:not(.landscape)[data-programme=chat] .avatar-window{transform:none}
+#broadcast.look-v35:not(.landscape)[data-programme=chat] .show-ai-label{top:68.6%;right:5.5%}
+#broadcast.look-v35:not(.landscape)[data-programme=chat]:has(.stage-payslip) .caption-card,#broadcast.look-v35:not(.landscape)[data-programme=chat]:has(.stage-payslip) .live-show-participation{visibility:hidden}
+/* 聊天全身远景里的投票类卡（投票、快问快答、房东打分、点歌三选一、点名）：紧凑版放在她头部右侧，宽 68%-97%、高约 15%-34%，
+   不进右上角平台挂件区（高 6%-13%），不压她的脸和身体（身体约在宽 32%-68%）。字号小一档，问题最多两行，选项上下排。
+   同一时间右侧这一块只显示一张卡：有投票或点名时，点赞目标牌和工资榜先让位，卡一撤就回来。老画面（?originals，没有 data-chat-loop）不变。 */
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-poll,.broadcast[data-chat-loop=on]:not(.landscape) .stage-rollcall{left:auto;right:3cqi;top:15%;width:29cqi;min-width:0;max-height:20%;box-sizing:border-box;padding:1.5cqi 1.8cqi;border-radius:2cqi;overflow:hidden}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-poll{font-size:2.3cqi;line-height:1.3}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-poll-host{font-size:2.2cqi}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-poll-question{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:2.8cqi;line-height:1.3;margin:.3cqi 0 .8cqi!important}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-poll-option{grid-template-columns:2.8cqi minmax(0,1fr) auto;grid-template-areas:"key label count" ". bar bar";gap:.3cqi .8cqi;margin:.7cqi 0}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-poll-key{grid-area:key;width:2.8cqi;height:2.8cqi;font-size:1.9cqi}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-poll-label{grid-area:label}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-poll-count{grid-area:count}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-poll-bar{grid-area:bar;height:1cqi}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-poll-hint{font-size:2cqi;margin-top:.6cqi!important}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-rollcall-title{font-size:2.2cqi}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-rollcall-count{font-size:3.6cqi;margin:.3cqi 0!important}
+.broadcast[data-chat-loop=on]:not(.landscape) .stage-rollcall-hint{font-size:2cqi}
+.broadcast[data-chat-loop=on]:not(.landscape):has(.stage-poll,.stage-rollcall) :is(.stage-likegoal,.stage-wageboard,.stage-perkcard,.stage-bit){display:none}
+/* Keep wallet updates across the stage from the ballot, including the final seconds and results. */
+.broadcast:has(.stage-poll) .live-show-floats{right:auto;left:4.5%;width:35%;align-items:flex-start}
+.broadcast:has(.stage-poll) .live-show-float{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.broadcast:has(.stage-poll) .live-show-float:not(:last-child){display:none}
+/* V35 portrait: keep TK bill/wage floats out of .stage-wageboard (right column 18.6%–26%) and compact single-line .stage-read above the left shelf plant. */
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-floats{top:19.6%;left:5%;right:auto;width:auto;max-width:60%;align-items:flex-start;gap:.45cqw;z-index:9}
+#broadcast.look-v35:not(.landscape)[data-programme=chat]:is(:has(.story-ribbon.active),:has(.live-show-participation:not([hidden]))) .live-show-floats{top:23.1%}
+#broadcast.look-v35:not(.landscape)[data-programme=chat]:has(.story-ribbon.active):has(.live-show-participation:not([hidden])) .live-show-floats,#broadcast.look-v35:not(.landscape)[data-programme=music] .live-show-floats{top:9.8%;left:48%;max-width:47%;align-items:flex-end}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-float{max-width:100%;padding:.34cqw 1.5cqw;border-radius:2cqw;border-width:1px;font-size:2.35cqw;line-height:1.25;overflow:hidden;text-overflow:ellipsis;animation-name:money-float-v35}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-float:not(:last-child){display:none}
+@keyframes money-float-v35{0%{opacity:0;transform:translateY(-.6cqw) scale(.9)}14%{opacity:1;transform:translateY(0) scale(1.03)}24%{transform:scale(1)}80%{opacity:1;transform:translateY(.45cqw)}100%{opacity:0;transform:translateY(.9cqw)}}
+#broadcast.look-v35:not(.landscape) .stage-read{top:45%;left:4.5cqi;max-width:23.5cqi;padding:.42cqi 1.25cqi;border-radius:1.8cqi;border:1px solid #ffffffeb;background:linear-gradient(135deg,#ffffffeb,#f2f6ffe0);color:#385dc4;font-size:1.85cqi;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 .6cqi 2cqi #30448020}
+#broadcast.look-v35:not(.landscape):is([data-programme=music],[data-programme=theatre]):not(:has(.stage-payslip)) .stage-read{display:block;z-index:24}
+#broadcast.look-v35:not(.landscape)[data-programme=theatre] .stage-read{top:13.2%;left:4%;max-width:44cqi}
+#broadcast.look-v35:not(.landscape)[data-programme=theatre]:has(.theatre-gift-banner:not([hidden])) .stage-read{top:18.2%}

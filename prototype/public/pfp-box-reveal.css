@@ -1,0 +1,91 @@
+/* 大肥鱼头像开盒动画 (public/pfp-box-reveal.js). Phases on .pfx[data-phase]: drop → charge → burst → card → fly.
+   Tier on [data-tier] (common … legendary), the climbing light on [data-glow]. Sizes in cqi of the broadcast stage.
+   Only transform and opacity move; glows are static per step. */
+.pfx { position: absolute; inset: 0; z-index: 48; pointer-events: none; overflow: hidden;
+  --glow: #ffffff; --tc: #c9d3df; --tc2: #8fa0b5; }
+.pfx[data-glow=blue] { --glow: #6fb4ff } .pfx[data-glow=purple] { --glow: #b98cff } .pfx[data-glow=gold] { --glow: #ffd257 } .pfx[data-glow=divine] { --glow: #fff1b8 }
+.pfx[data-tier=uncommon] { --tc: #6fb4ff; --tc2: #2f6fd1 } .pfx[data-tier=rare] { --tc: #b98cff; --tc2: #6a3fd4 }
+.pfx[data-tier=epic] { --tc: #ffd257; --tc2: #c98a14 } .pfx[data-tier=legendary] { --tc: #ffe08a; --tc2: #3b7be8 }
+
+/* the stage dims a little for every opening, more for SSR, most for SSSR */
+.pfx-dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, #0b1a3acc 0%, #040a1cf2 70%); opacity: 0; transition: opacity .6s ease }
+.pfx:is([data-phase=charge],[data-phase=burst],[data-phase=card]) .pfx-dim { opacity: .35 }
+.pfx[data-tier=epic]:is([data-phase=charge],[data-phase=burst],[data-phase=card]) .pfx-dim { opacity: .6 }
+.pfx[data-tier=legendary]:is([data-phase=charge],[data-phase=burst],[data-phase=card]) .pfx-dim { opacity: .85 }
+.pfx[data-phase=fly] .pfx-dim { opacity: 0; transition-duration: .7s }
+
+/* SSSR: a pillar of light comes down onto the box while it charges */
+.pfx-pillar { position: absolute; left: 50%; top: -5%; width: 34cqi; height: 62%; margin-left: -17cqi; opacity: 0; transform: scaleY(0); transform-origin: 50% 0;
+  background: linear-gradient(180deg, #fff8dd00 0%, #fff3c4cc 40%, #ffe48ae6 75%, #ffffff00 100%); -webkit-mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent) }
+.pfx[data-tier=legendary][data-phase=charge] .pfx-pillar { opacity: 1; transform: scaleY(1); transition: transform var(--charge) cubic-bezier(.3, 0, .2, 1), opacity .5s }
+.pfx[data-tier=legendary]:is([data-phase=burst],[data-phase=card]) .pfx-pillar { opacity: 0; transform: scaleY(1); transition: opacity 1.2s }
+
+/* the box */
+.pfx-box { position: absolute; left: 50%; top: 52%; width: 34cqi; aspect-ratio: 1; margin: -17cqi 0 0 -17cqi; filter: drop-shadow(0 0 2.4cqi var(--glow)) drop-shadow(0 1.6cqi 2cqi #0008) }
+.pfx-box svg { display: block; width: 100%; height: 100% }
+.pfx[data-phase=drop] .pfx-box { animation: pfx-drop .65s cubic-bezier(.2, 1.35, .45, 1) both }
+.pfx[data-phase=charge] .pfx-box { animation: pfx-shake .13s ease-in-out infinite alternate, pfx-swell var(--charge) ease-in both }
+.pfx[data-tier=epic][data-phase=charge] .pfx-box, .pfx[data-tier=legendary][data-phase=charge] .pfx-box { animation: pfx-shake-hard .1s ease-in-out infinite alternate, pfx-swell var(--charge) ease-in both }
+.pfx:is([data-phase=burst],[data-phase=card],[data-phase=fly]) .pfx-box { animation: pfx-pop .45s ease-out both }
+.pfx-leak { position: absolute; inset: 18% 8% 0; border-radius: 30%; background: radial-gradient(circle, var(--glow) 0%, transparent 65%); opacity: 0; mix-blend-mode: screen }
+.pfx[data-phase=charge] .pfx-leak { animation: pfx-leak var(--charge) ease-in both }
+@keyframes pfx-drop { 0% { transform: translateY(-70cqi) scale(.55); opacity: 0 } 60% { opacity: 1 } 100% { transform: none; opacity: 1 } }
+@keyframes pfx-shake { from { rotate: -2deg } to { rotate: 2deg } }
+@keyframes pfx-shake-hard { from { rotate: -4.5deg; translate: -.6cqi 0 } to { rotate: 4.5deg; translate: .6cqi 0 } }
+@keyframes pfx-swell { from { scale: 1 } to { scale: 1.16 } }
+@keyframes pfx-leak { 0% { opacity: 0 } 40% { opacity: .5 } 100% { opacity: 1 } }
+@keyframes pfx-pop { 0% { transform: scale(1.16); opacity: 1 } 100% { transform: scale(1.9); opacity: 0 } }
+
+/* burst: a flash and a ring of sparks */
+.pfx-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 52%, #ffffff 0%, var(--glow) 22%, transparent 62%); opacity: 0 }
+.pfx[data-phase=burst] .pfx-flash { animation: pfx-flash .55s ease-out both }
+.pfx[data-tier=legendary][data-phase=burst] .pfx-flash { animation-duration: .8s }
+@keyframes pfx-flash { 0% { opacity: 0 } 25% { opacity: .95 } 100% { opacity: 0 } }
+.pfx-burst { position: absolute; left: 50%; top: 52%; width: 0; height: 0 }
+.pfx-burst b { position: absolute; left: -1.1cqi; top: -1.1cqi; width: 2.2cqi; height: 2.2cqi; border-radius: 50%; background: radial-gradient(circle, #fff 0 30%, var(--tc) 60%, transparent 70%); opacity: 0 }
+.pfx:is([data-phase=burst],[data-phase=card]) .pfx-burst b { animation: pfx-spark .9s cubic-bezier(.15, .7, .3, 1) both }
+@keyframes pfx-spark { 0% { transform: rotate(var(--a)) translateX(0) scale(1.4); opacity: 1 } 100% { transform: rotate(var(--a)) translateX(var(--d)) scale(.3); opacity: 0 } }
+
+/* rays behind the card: SR and up */
+.pfx-rays { position: absolute; left: 50%; top: 44%; width: 150cqi; aspect-ratio: 1; margin: -75cqi 0 0 -75cqi; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--tc) 40%, transparent) 0deg 6deg, transparent 6deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 12%, transparent 62%); mask: radial-gradient(circle, #000 12%, transparent 62%) }
+.pfx:is([data-tier=rare],[data-tier=epic],[data-tier=legendary]):is([data-phase=card]) .pfx-rays { opacity: .9; transition: opacity .6s; animation: pfx-spin 18s linear infinite }
+.pfx[data-phase=fly] .pfx-rays { opacity: 0; transition: opacity .5s }
+@keyframes pfx-spin { to { rotate: 360deg } }
+
+/* SSSR: gold dust rising */
+.pfx-dust { position: absolute; inset: 0 }
+.pfx-dust b { position: absolute; left: var(--x); bottom: -4%; width: 1.2cqi; height: 1.2cqi; border-radius: 50%; background: radial-gradient(circle, #fff 0 25%, #ffd257 55%, transparent 70%); opacity: 0 }
+.pfx[data-phase=card] .pfx-dust b { animation: pfx-rise 3.2s ease-out var(--t) infinite }
+@keyframes pfx-rise { 0% { transform: translateY(0) scale(.6); opacity: 0 } 20% { opacity: 1 } 100% { transform: translateY(-95cqi) scale(1.1); opacity: 0 } }
+
+/* the card */
+.pfx-card { position: absolute; left: 50%; top: 44%; width: 62cqi; margin: 0; translate: -50% -50%; opacity: 0; transform-style: preserve-3d }
+.pfx-frame { position: relative; padding: 1.3cqi; border-radius: 3.4cqi; overflow: hidden;
+  background: linear-gradient(140deg, #ffffff, var(--tc) 35%, #ffffff 52%, var(--tc2) 78%, var(--tc));
+  box-shadow: 0 0 0 .35cqi #0d1f45, 0 0 5cqi color-mix(in srgb, var(--tc) 70%, transparent), 0 2cqi 6cqi #000a }
+.pfx-frame img { display: block; width: 100%; aspect-ratio: 1; border-radius: 2.4cqi; object-fit: cover }
+.pfx-sheen { position: absolute; inset: 1.3cqi; border-radius: 2.4cqi; background: linear-gradient(115deg, transparent 32%, #ffffff8a 47%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: screen }
+.pfx[data-phase=card] .pfx-sheen { animation: pfx-sheen 2.2s ease-in-out .7s 2 }
+@keyframes pfx-sheen { from { background-position: 130% 0 } to { background-position: -30% 0 } }
+.pfx-crown { position: absolute; left: 50%; top: -9cqi; width: 18cqi; translate: -50% 0; z-index: 2; filter: drop-shadow(0 0 1.6cqi #ffe08a) }
+.pfx-crown svg { display: block; width: 100%; height: auto }
+.pfx-card figcaption { margin-top: 2.2cqi; display: grid; justify-items: center; gap: .6cqi; text-align: center }
+.pfx-tier { padding: .5cqi 2.6cqi; border-radius: 99cqi; font: 900 3.6cqi/1.15 "Microsoft YaHei", sans-serif; letter-spacing: .08em; color: #10213f;
+  background: linear-gradient(180deg, #ffffff, var(--tc)); box-shadow: 0 0 2cqi var(--tc) }
+.pfx[data-tier=legendary] .pfx-tier { background: linear-gradient(180deg, #fffbe6, #ffd257 55%, #6fb4ff); }
+.pfx-card strong { font: 900 6cqi/1.2 "Microsoft YaHei", sans-serif; color: #fff; text-shadow: 0 0 1.4cqi var(--tc), 0 .4cqi .8cqi #000c }
+.pfx-card small { font: 700 3.1cqi/1.3 "Microsoft YaHei", sans-serif; color: #eaf3ff; text-shadow: 0 .3cqi .6cqi #000c }
+.pfx[data-phase=card] .pfx-card { animation: pfx-flip .75s cubic-bezier(.2, 1.1, .35, 1) both, pfx-float 3.4s ease-in-out .75s infinite alternate }
+.pfx[data-phase=fly] .pfx-card { animation: pfx-fly .8s cubic-bezier(.5, 0, .75, .3) both }
+@keyframes pfx-flip { 0% { opacity: 0; transform: perspective(90cqi) rotateY(95deg) scale(.45) } 60% { opacity: 1 } 100% { opacity: 1; transform: perspective(90cqi) rotateY(0) scale(1) } }
+@keyframes pfx-float { from { transform: translateY(0) } to { transform: translateY(-1.4cqi) } }
+@keyframes pfx-fly { 0% { opacity: 1; transform: none } 100% { opacity: 0; transform: translate(32cqi, -44cqi) scale(.28) } }
+
+/* while the box opens it has the stage: the corner card waits and lands as the picture flies into it */
+/* (visibility, not opacity: the card's own pop-in animation would override opacity) */
+.broadcast:has(.pfx:not([data-phase=fly])) .stage-bit { visibility: hidden }
+.broadcast:has(.pfx[data-phase=fly]) .stage-bit { animation: pfx-land .5s cubic-bezier(.2, 1.3, .4, 1) .45s both }
+@keyframes pfx-land { from { opacity: 0; transform: scale(.85) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .pfx * { animation-duration: .01ms !important; animation-iteration-count: 1 !important } }

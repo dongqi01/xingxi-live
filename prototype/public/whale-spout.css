@@ -1,0 +1,11 @@
+/* 头顶喷水 (whale-spout.js, 2026-11-19). The layer sits in #chat-loop (the loop's own 9:16 coordinates): the svg's bottom edge is the
+   top of her head behind the ahoge (≈49% height, x 50%); the jet rises to ≈25% (big) or ≈34% (small) and droplets fall to both sides. */
+.whale-spout{position:absolute;inset:0;pointer-events:none;--ws-ms:2600ms}
+.whale-spout .ws{position:absolute;left:36%;top:28.5%;width:28%;height:23.6%;overflow:visible;filter:drop-shadow(0 .3cqi .5cqi rgba(20,70,140,.25))}
+.whale-spout .ws-jet{transform-box:fill-box;transform-origin:50% 100%;animation:ws-jet var(--ws-ms) cubic-bezier(.2,.9,.3,1) both}
+.whale-spout .ws-drop{opacity:0;animation:ws-drop calc(var(--ws-ms) * .7) cubic-bezier(.25,.6,.45,1) both}
+.whale-spout .ws-mist{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:ws-mist calc(var(--ws-ms) * .8) ease-out .15s both}
+@keyframes ws-jet{0%{transform:scaleY(0);opacity:.2}18%{transform:scaleY(1.06);opacity:1}30%{transform:scaleY(.96)}45%{transform:scaleY(1.02)}70%{transform:scaleY(.9);opacity:.95}100%{transform:scaleY(0);opacity:0}}
+@keyframes ws-drop{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}60%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes ws-mist{0%{opacity:0;transform:scale(.4)}30%{opacity:.75}100%{opacity:0;transform:scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.whale-spout .ws *{animation-duration:1ms!important}}

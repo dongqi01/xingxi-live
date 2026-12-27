@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深海灯塔 · 试玩</title>
+<style>
+  html,body{margin:0;height:100%;background:#020a1c;color:#cfe6ff;font-family:"Microsoft YaHei",sans-serif}
+  body{display:flex;gap:24px;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+  .stage{height:min(96vh,1280px);aspect-ratio:9/16;position:relative;border-radius:10px;overflow:hidden;box-shadow:0 10px 40px #0009}
+  canvas{width:100%;height:100%;display:block;outline:none}
+  .side{max-width:280px;font-size:14px;line-height:1.7}
+  .side button{font:inherit;margin:4px 6px 4px 0;padding:6px 12px;border-radius:8px;border:1px solid #3b6aa8;background:#0d2a55;color:#fff;cursor:pointer}
+  .side code{background:#0d2a55;padding:1px 5px;border-radius:4px}
+  body.shot .side{display:none}
+  body.shot{padding:0}
+  body.shot .stage{height:100vh;border-radius:0}
+</style>
+</head>
+<body>
+<div class="stage"><canvas id="game" aria-label="深海灯塔：1左、2中、3右"></canvas></div>
+<div class="side">
+  <h3>深海灯塔 · 第一关（本机试玩）</h3>
+  <p>点画面开始。按 <code>1</code> <code>2</code> <code>3</code> 或点左中右投票，空格暂停，<code>R</code> 重来。</p>
+  <p>直播时是观众发弹幕「1 / 2 / 3」或「左 / 中 / 右」投票，每 2.4 秒结算一次；没人投，阿鲸自己挑安全的跳。</p>
+  <button id="bots">模拟观众：关</button><button id="restart">重来一局</button>
+</div>
+<script type="module">
+import {createLighthouseGame} from './lighthouse-game.js';
+import {mountLighthouseGame} from './lighthouse-game-view.js';
+const params = new URLSearchParams(location.search);
+if (params.has('shot')) document.body.classList.add('shot');
+const game = createLighthouseGame({seed: params.get('seed') || '鲸隙-深海灯塔'});
+const names = ['糯米阿宝', '紫檀七七', '沐颜', '深蓝', '沐尘', '劫', '蛋仔派对', '昂昂呀', '71m2'];
+let bots = params.has('bots'), botTimer = null;
+function botTick() {
+  if (!bots) return;
+  const s = game.getState();
+  if (s.status === 'running') {
+    const next = s.rows.find(r => r.i === s.row + 1);
+    for (let i = 0; i < 1 + Math.floor(Math.random() * 4); i++) {
+      // most bots aim for the pearl or a safe platform; a few just guess
+      const good = next ? next.p.filter(c => c !== next.crab) : [1];
+      const pick = Math.random() < .75 ? (next && next.pearl >= 0 ? next.pearl : good[Math.floor(Math.random() * good.length)]) : Math.floor(Math.random() * 3);
+      const n = Math.floor(Math.random() * names.length);
+      game.vote({userId: 'bot' + n, name: names[n], text: String(pick + 1)});
+    }
+  }
+  botTimer = setTimeout(botTick, 500 + Math.random() * 700);
+}
+document.getElementById('bots').onclick = e => { bots = !bots; e.target.textContent = `模拟观众：${bots ? '开' : '关'}`; if (bots) botTick(); else clearTimeout(botTimer); };
+document.getElementById('restart').onclick = () => { game.reset(); game.start(); };
+if (bots) { document.getElementById('bots').textContent = '模拟观众：开'; botTick(); }
+// ?at=秒 fast-forwards a running game (for screenshots); ?start begins at once.
+if (params.has('start') || params.has('at')) {
+  game.start();
+  const at = Number(params.get('at')) || 0;
+  for (let t = 0; t < at; t += .1) { if (bots && Math.round(t * 10) % 6 === 0) { const s = game.getState(), next = s.rows.find(r => r.i === s.row + 1); if (next) { const c = next.pearl >= 0 ? next.pearl : next.p.find(x => x !== next.crab) ?? 1; ['糯米阿宝', '紫檀七七', '沐颜'].forEach((n, i) => game.vote({userId: 'ff' + i, name: n, text: String(c + 1)})); } } game.update(.1); }
+}
+mountLighthouseGame(document.getElementById('game'), game, {autoUpdate: !params.has('freeze'), interactive: true});
+</script>
+</body>
+</html>

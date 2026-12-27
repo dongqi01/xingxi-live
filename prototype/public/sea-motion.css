@@ -1,0 +1,45 @@
+/* 海水流动 (2026-11-19, 播主：「直播间海水画面阔以增加海里面水流的效果，这样看起来更加真实和直播间画面带感」).
+   One layer between the sea picture (look-boxroom ::before) and her: rising bubbles,
+   plankton carried by the current and a little school of fish now and then. Only transforms and opacity animate (the
+   compositor does the work; the stage PC is short of GPU), only on the look-boxroom chat/singing stage. */
+.sea-motion{display:none}
+.broadcast.look-boxroom:is([data-programme=chat],[data-programme=music]) .sea-motion{display:block;position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.sea-motion i{position:absolute;display:block}
+.broadcast:has(.sw-root,.paw-root) .sea-motion i{animation-play-state:paused}
+
+/* 2026-11-19 播主：「这种纹路不行，看久了会让直播间的观众视频疲劳」：full-screen caustic net removed; only the soft motions below stay. */
+/* 2026-11-19 播主：「这三个光束阔以去掉，不需要那么亮」：light rays removed (here and in the sea picture). */
+/* bubbles rising and wobbling */
+.sea-motion .sm-bub{left:var(--x);bottom:-4%;width:calc(2.6cqi * var(--s));height:calc(2.6cqi * var(--s));border-radius:50%;
+  border:.3cqi solid #ffffffcc;background:radial-gradient(circle at 32% 30%,#ffffffee 0 18%,#ffffff22 30%,#ffffff10 70%);
+  animation:sm-rise var(--d) linear var(--t) infinite}
+@keyframes sm-rise{0%{transform:translate(0,0);opacity:0}8%{opacity:.9}25%{transform:translate(1.4cqi,-50cqi)}50%{transform:translate(-1.2cqi,-100cqi)}75%{transform:translate(1cqi,-150cqi);opacity:.8}100%{transform:translate(0,-196cqi);opacity:0}}
+
+/* plankton in the current */
+.sea-motion .sm-dot{left:-4%;top:var(--y);width:calc(.7cqi * var(--s));height:calc(.7cqi * var(--s));border-radius:50%;background:#ffffffb0;box-shadow:0 0 .8cqi #fff;
+  animation:sm-flow var(--d) linear var(--t) infinite}
+@keyframes sm-flow{0%{transform:translate(0,0);opacity:0}10%{opacity:.8}50%{transform:translate(55cqi,3cqi)}90%{opacity:.7}100%{transform:translate(112cqi,-2cqi);opacity:0}}
+
+/* a little school of fish crossing now and then */
+.sea-motion .sm-fish{left:-20%;top:var(--y);width:16cqi;height:5cqi;opacity:.55;animation:sm-swim var(--d) linear var(--t) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 50'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M10 20 q14 -12 30 0 q-16 12 -30 0z M40 20 l10 -8 v16z'/%3E%3Cpath d='M58 36 q12 -10 26 0 q-14 10 -26 0z M84 36 l8 -6 v12z'/%3E%3Cpath d='M100 14 q16 -12 34 0 q-18 12 -34 0z M134 14 l11 -8 v16z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.sea-motion .sm-fish2{animation-name:sm-swim2}
+/* the drawn fish face left: the right-going school is mirrored, the left-going one is not */
+@keyframes sm-swim{0%{transform:translate(0,0) scaleX(-1)}30%{transform:translate(42cqi,-2cqi) scaleX(-1)}60%{transform:translate(84cqi,1.5cqi) scaleX(-1)}100%{transform:translate(140cqi,0) scaleX(-1)}}
+@keyframes sm-swim2{0%{transform:translate(140cqi,0)}50%{transform:translate(70cqi,-2cqi)}100%{transform:translate(0,0)}}
+/* 2026-11-19 播主：「画面感觉阔以再加些海里的生物比如水母之类的」：three jellyfish drift in the open water (beside the gift menu,
+   under her speech bubble, right of her head), their bells pulsing; a little crab walks along the sand edge now and then.
+   2026-11-20 进房率：人物居中放大 — she is bigger and in the middle now, so two jellies moved out to the sides (broadcast.html: x 84% y 41%, x 3% y 47%). */
+.sea-motion .sm-jelly{width:calc(9cqi * var(--s));height:calc(15cqi * var(--s));left:var(--x);top:var(--y);background:center/contain no-repeat;opacity:.85;
+  animation:sm-bob var(--d) ease-in-out var(--t) infinite}
+.sea-motion .sm-jelly-pink{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%20100%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.5%27%20cy%3D%27.35%27%20r%3D%27.7%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%27.95%27/%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%23ffb3dc%27%20stop-opacity%3D%27.8%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ff7ac2%27%20stop-opacity%3D%27.55%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23ff7ac2%27%20stroke-opacity%3D%27.7%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M18%2038%20q-4%2014%202%2026%20q5%2012%20-1%2026%27/%3E%3Cpath%20d%3D%27M27%2040%20q4%2015%20-2%2028%20q-5%2012%202%2024%27/%3E%3Cpath%20d%3D%27M36%2040%20q-4%2013%202%2025%20q5%2012%20-1%2022%27/%3E%3Cpath%20d%3D%27M44%2038%20q4%2014%20-1%2024%20q-4%2010%201%2020%27/%3E%3C/g%3E%3Cpath%20d%3D%27M6%2038%20Q6%206%2030%206%20Q54%206%2054%2038%20Q48%2034%2042%2038%20Q36%2034%2030%2038%20Q24%2034%2018%2038%20Q12%2034%206%2038Z%27%20fill%3D%27url%28%23g%29%27/%3E%3Cellipse%20cx%3D%2722%27%20cy%3D%2718%27%20rx%3D%276%27%20ry%3D%273%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2727%27%20r%3D%271.8%27%20fill%3D%27%233a2b55%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2727%27%20r%3D%271.8%27%20fill%3D%27%233a2b55%27/%3E%3C/svg%3E")}
+.sea-motion .sm-jelly-lav{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%20100%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%27.5%27%20cy%3D%27.35%27%20r%3D%27.7%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%27.95%27/%3E%3Cstop%20offset%3D%27.5%27%20stop-color%3D%27%23c9b6ff%27%20stop-opacity%3D%27.8%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%239a7bff%27%20stop-opacity%3D%27.55%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%239a7bff%27%20stroke-opacity%3D%27.7%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M18%2038%20q-4%2014%202%2026%20q5%2012%20-1%2026%27/%3E%3Cpath%20d%3D%27M27%2040%20q4%2015%20-2%2028%20q-5%2012%202%2024%27/%3E%3Cpath%20d%3D%27M36%2040%20q-4%2013%202%2025%20q5%2012%20-1%2022%27/%3E%3Cpath%20d%3D%27M44%2038%20q4%2014%20-1%2024%20q-4%2010%201%2020%27/%3E%3C/g%3E%3Cpath%20d%3D%27M6%2038%20Q6%206%2030%206%20Q54%206%2054%2038%20Q48%2034%2042%2038%20Q36%2034%2030%2038%20Q24%2034%2018%2038%20Q12%2034%206%2038Z%27%20fill%3D%27url%28%23g%29%27/%3E%3Cellipse%20cx%3D%2722%27%20cy%3D%2718%27%20rx%3D%276%27%20ry%3D%273%27%20fill%3D%27%23fff%27%20opacity%3D%27.7%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2727%27%20r%3D%271.8%27%20fill%3D%27%233a2b55%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2727%27%20r%3D%271.8%27%20fill%3D%27%233a2b55%27/%3E%3C/svg%3E")}
+@keyframes sm-bob{0%,100%{transform:translate(0,0) scale(1,1)}20%{transform:translate(.6cqi,-2.2cqi) scale(.92,1.06)}40%{transform:translate(1.2cqi,-4cqi) scale(1.04,.96)}60%{transform:translate(.4cqi,-2.6cqi) scale(.94,1.05)}80%{transform:translate(-.6cqi,-.8cqi) scale(1.03,.97)}}
+.sea-motion .sm-crab{left:-12%;top:79.5%;width:9cqi;height:5.6cqi;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2080%2050%27%3E%3Cg%20fill%3D%27%23ff6b5a%27%20stroke%3D%27%23c2402f%27%20stroke-width%3D%272%27%3E%3Cellipse%20cx%3D%2740%27%20cy%3D%2732%27%20rx%3D%2720%27%20ry%3D%2712%27/%3E%3Cpath%20d%3D%27M14%2024%20q-10%20-6%20-6%20-14%20q8%202%208%2010z%27/%3E%3Cpath%20d%3D%27M66%2024%20q10%20-6%206%20-14%20q-8%202%20-8%2010z%27/%3E%3C/g%3E%3Cg%20stroke%3D%27%23c2402f%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M24%2038%20l-10%208%20M28%2042%20l-6%206%20M56%2038%20l10%208%20M52%2042%20l6%206%27/%3E%3Cpath%20d%3D%27M34%2022%20v-8%20M46%2022%20v-8%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%2712%27%20r%3D%274%27%20fill%3D%27%23fff%27%20stroke%3D%27%23c2402f%27%20stroke-width%3D%271.5%27/%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%2712%27%20r%3D%274%27%20fill%3D%27%23fff%27%20stroke%3D%27%23c2402f%27%20stroke-width%3D%271.5%27/%3E%3Ccircle%20cx%3D%2734%27%20cy%3D%2712%27%20r%3D%271.8%27%20fill%3D%27%23222%27/%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%2712%27%20r%3D%271.8%27%20fill%3D%27%23222%27/%3E%3Cpath%20d%3D%27M35%2034%20q5%204%2010%200%27%20stroke%3D%27%237a1d18%27%20stroke-width%3D%272%27%20fill%3D%27none%27/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:sm-crab 48s linear -10s infinite}
+@keyframes sm-crab{0%{transform:translate(0,0) rotate(0)}2%{transform:translate(1cqi,-.3cqi) rotate(-4deg)}4%{transform:translate(2cqi,0) rotate(4deg)}
+  30%{transform:translate(42cqi,0) rotate(-3deg)}31%{transform:translate(42.5cqi,-.3cqi) rotate(3deg)}55%{transform:translate(124cqi,0)}100%{transform:translate(124cqi,0)}}
+@media(prefers-reduced-motion:reduce){.sea-motion i{animation-play-state:paused}}
+/* singing: the singing loop is a full opaque picture, so the current goes on top of it (still under the cards and her words);
+   in an instrumental rest (data-sing-rest) the water keeps moving while she holds the mic. */
+.broadcast.look-boxroom[data-programme=music][data-sing-loop=on] .sea-motion{z-index:2}

@@ -1,0 +1,126 @@
+/* 深海个人盲盒图鉴墙 · 皇家藏品殿堂版（public/pfp-album-wall.js）。
+   9:16 竖屏舞台，严格收进 9:20 手机安全区（左右各留 11.8%，顶部 8.2%–68.6%，高于抖音 70% 评论区顶线）。
+   纯 transform / opacity 合成动画、零高开销模糊滤镜（直播推流机省内存省显卡）。 */
+.paw-root{position:absolute;inset:0;z-index:83;pointer-events:none;container-type:inline-size;overflow:hidden;
+  animation:paw-in .62s cubic-bezier(.16,1,.3,1) both;font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif}
+.paw-root.paw-leave{animation:paw-out .48s ease-in both}
+@keyframes paw-in{from{opacity:0}to{opacity:1}}
+@keyframes paw-out{to{opacity:0}}
+
+/* 深海藏品殿堂天幕：高质感宝蓝金辉多层渐变，不用 backdrop-filter 以省显存与离屏缓冲 */
+.paw-backdrop{position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 66% 30% at 50% 13%,rgba(255,218,122,.26),transparent 72%),
+    radial-gradient(ellipse 74% 50% at 50% 43%,rgba(38,158,236,.34),rgba(12,66,142,.56) 52%,transparent 80%),
+    radial-gradient(ellipse 96% 80% at 50% 45%,rgba(6,28,68,.975),rgba(3,15,38,.99) 68%,rgba(2,9,24,.996))}
+
+/* 轻量浮光星尘（最多 16 颗，仅跑 translate/opacity） */
+.paw-particles{position:absolute;inset:0}
+.paw-dot{position:absolute;left:var(--x);bottom:25%;width:var(--s);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff,rgba(135,235,255,.9) 44%,rgba(90,195,255,0) 74%);
+  animation:paw-rise var(--d) var(--delay) linear infinite;opacity:0}
+.paw-dot.paw-gold{background:radial-gradient(circle,#fffdf0,rgba(255,216,108,.95) 40%,rgba(255,190,70,0) 74%)}
+@keyframes paw-rise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}85%{opacity:.6}100%{opacity:0;transform:translateY(-128cqw) scale(.35)}}
+
+/* 顶部个人殿堂牌匾（严格收在 x: 11.8%–88.2%, y: 10.4%–19.8%，完全避开 10% 抖音顶栏线） */
+.paw-head{position:absolute;left:11.8%;right:11.8%;top:10.4%;text-align:center;z-index:10;animation:paw-drop .7s .06s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes paw-drop{from{opacity:0;transform:translateY(-2.2cqw)}to{opacity:1;transform:none}}
+.paw-crest{display:flex;align-items:center;justify-content:center;gap:1.3cqw;margin-bottom:.3cqw;opacity:.92}
+.paw-crest-line{width:7.6cqw;height:.22cqw;border-radius:1cqw;background:linear-gradient(90deg,transparent,#ffd978,#9beeff)}
+.paw-crest-line:last-child{background:linear-gradient(270deg,transparent,#ffd978,#9beeff)}
+.paw-crest-tag{font-family:"Microsoft YaHei",sans-serif;font-size:1.78cqw;font-weight:700;letter-spacing:.18em;color:#ffe7a3;text-shadow:0 .18cqw .6cqw rgba(0,0,0,.65)}
+
+.paw-owner{display:inline-flex;align-items:center;justify-content:center;gap:1.5cqw;max-width:100%}
+.paw-owner-av{width:6.0cqw;height:6.0cqw;flex:none;border-radius:50%;overflow:hidden;border:.34cqw solid #ffe596;
+  box-shadow:0 0 1.8cqw rgba(255,214,102,.72),0 .3cqw .8cqw rgba(0,0,0,.55);background:#0c2d59}
+.paw-owner-av img{width:100%;height:100%;object-fit:cover;display:block}
+.paw-title{font-size:6.0cqw;line-height:1.12;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66cqw;
+  background:linear-gradient(105deg,#ffd364 0%,#fff9db 28%,#ffe596 52%,#ffd466 76%,#fff2bf 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .38cqw 0 rgba(68,30,4,.75))}
+
+.paw-sub{margin:.5cqw auto 0;display:inline-flex;align-items:center;gap:.95cqw;max-width:100%;padding:.3cqw 2.1cqw;border-radius:9cqw;
+  background:linear-gradient(90deg,rgba(8,40,86,.72),rgba(14,64,126,.9),rgba(8,40,86,.72));
+  border:.22cqw solid rgba(255,222,138,.48);box-shadow:0 .35cqw 1.2cqw rgba(0,10,28,.55);
+  font-family:"Microsoft YaHei",sans-serif;font-weight:700;font-size:2.28cqw;color:#eef9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 .18cqw .5cqw rgba(0,0,0,.6)}
+.paw-sub-gem{font-size:2cqw;color:#ffd978;flex:none}
+
+/* 展柜主陈列区（x: 11.8%–88.2%, y: 20.8%–65.2%，自适应 1~12 张珍藏卡） */
+.paw-hall{position:absolute;left:11.8%;right:11.8%;top:20.8%;height:44.4%;z-index:6;
+  display:grid;align-content:center;justify-items:center;gap:1.5cqw}
+.paw-grid-1{grid-template-columns:minmax(0,42cqw);justify-content:center}
+.paw-grid-2{grid-template-columns:repeat(2,minmax(0,33cqw));justify-content:center;gap:2.8cqw}
+.paw-grid-4{grid-template-columns:repeat(2,minmax(0,28.5cqw));justify-content:center;gap:2.2cqw 2.8cqw}
+.paw-grid-6{grid-template-columns:repeat(3,minmax(0,23.2cqw));justify-content:center;gap:1.9cqw 2cqw}
+.paw-grid-9{grid-template-columns:repeat(3,minmax(0,20.8cqw));justify-content:center;gap:1.35cqw 2cqw}
+.paw-grid-12{grid-template-columns:repeat(4,minmax(0,17.4cqw));justify-content:center;gap:1.35cqw 1.55cqw}
+
+/* 单张盲盒造型宝石相框卡 */
+.paw-card{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;
+  animation:paw-pop .56s var(--delay,0s) cubic-bezier(.2,.92,.28,1.28) both}
+@keyframes paw-pop{from{opacity:0;transform:translateY(2.2cqw) scale(.76)}to{opacity:1;transform:none}}
+
+.paw-art{position:relative;width:100%;aspect-ratio:1;border-radius:2.8cqw;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 24%,#2f78c4,#10386c 64%,#081f42 100%);
+  border:var(--paw-rim,.42cqw) solid var(--paw-border,#8fdcff);
+  box-shadow:0 0 calc(var(--paw-glow-r,1.8) * 1cqw) var(--paw-glow,rgba(110,208,255,.42)),0 .55cqw 1.4cqw rgba(0,8,24,.62),inset 0 0 1.2cqw rgba(255,255,255,.32)}
+.paw-grid-9 .paw-art,.paw-grid-12 .paw-art{border-radius:2.2cqw}
+.paw-art img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.paw-art .paw-emblem{width:76%;height:76%;color:#9ee8ff;position:relative;z-index:1}
+
+.paw-glass{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(165deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 32%,transparent 54%)}
+.paw-shine{position:absolute;inset:0;overflow:hidden;z-index:3;pointer-events:none}
+.paw-shine::before{content:"";position:absolute;top:-25%;left:-75%;width:44%;height:150%;transform:rotate(24deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.68),transparent);
+  animation:paw-sweep 3.8s calc(var(--delay,0s) * 2 + .4s) ease-in-out infinite}
+@keyframes paw-sweep{0%,58%{transform:translateX(0) rotate(24deg)}88%,100%{transform:translateX(460%) rotate(24deg)}}
+
+/* 右上稀有度宝石铭牌（N / R / SR / SSR / SSSR） */
+.paw-badge{position:absolute;top:.65cqw;right:.65cqw;z-index:4;padding:.12cqw .82cqw;border-radius:9cqw;
+  font-family:"Microsoft YaHei",sans-serif;font-size:1.78cqw;font-weight:800;line-height:1.25;letter-spacing:.03em;
+  background:var(--paw-pill,rgba(10,36,74,.88));color:var(--paw-pill-fg,#e6f7ff);
+  border:.18cqw solid var(--paw-border,#8fdcff);box-shadow:0 .22cqw .6cqw rgba(0,6,18,.65)}
+.paw-grid-12 .paw-badge{font-size:1.52cqw;padding:.08cqw .62cqw;top:.48cqw;right:.48cqw}
+.paw-grid-1 .paw-badge,.paw-grid-2 .paw-badge{font-size:2.25cqw;padding:.2cqw 1.25cqw;top:1cqw;right:1cqw}
+
+/* 镇馆 C 位皇冠 */
+.paw-crown{position:absolute;top:-2.35cqw;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none}
+.paw-crown-svg{width:6.4cqw;height:2.4cqw;filter:drop-shadow(0 .22cqw .6cqw rgba(0,0,0,.65))}
+.paw-grid-1 .paw-crown{top:-3.4cqw}
+.paw-grid-1 .paw-crown-svg{width:9.8cqw;height:3.6cqw}
+.paw-grid-12 .paw-crown{top:-1.85cqw}
+.paw-grid-12 .paw-crown-svg{width:5.0cqw;height:1.9cqw}
+
+/* 款式名称胶囊 */
+.paw-name{margin-top:-.48cqw;max-width:104%;padding:.14cqw 1.05cqw;border-radius:9cqw;z-index:5;
+  background:linear-gradient(180deg,rgba(8,34,74,.94),rgba(4,18,44,.97));
+  border:.18cqw solid var(--paw-border,rgba(150,224,255,.48));box-shadow:0 .3cqw .8cqw rgba(0,6,18,.68);
+  color:#f2faff;font-size:2.05cqw;line-height:1.22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 .14cqw .45cqw rgba(0,0,0,.75)}
+.paw-grid-1 .paw-name{font-size:3.2cqw;padding:.28cqw 2.2cqw;margin-top:-.65cqw}
+.paw-grid-2 .paw-name{font-size:2.6cqw;padding:.22cqw 1.6cqw}
+.paw-grid-9 .paw-name{font-size:1.86cqw;padding:.1cqw .85cqw}
+.paw-grid-12 .paw-name{font-size:1.68cqw;padding:.08cqw .72cqw}
+
+.paw-tier-sub{margin-top:.38cqw;font-family:"Microsoft YaHei",sans-serif;font-weight:700;font-size:2.02cqw;color:#ffeab0;letter-spacing:.04em;text-shadow:0 .18cqw .5cqw rgba(0,0,0,.65)}
+
+/* 五档盲盒稀有度配色：N 珍珠蓝 · R 海萤青 · SR 星紫晶 · SSR 传世金 · SSSR 神话流彩金 */
+.paw-tier-common{--paw-border:rgba(152,218,255,.72);--paw-glow:rgba(104,198,255,.35);--paw-glow-r:1.4;--paw-rim:.38cqw;--paw-pill:rgba(12,44,88,.9);--paw-pill-fg:#dff5ff}
+.paw-tier-uncommon{--paw-border:#62f2ff;--paw-glow:rgba(72,238,255,.62);--paw-glow-r:2.2;--paw-rim:.42cqw;--paw-pill:rgba(6,68,94,.92);--paw-pill-fg:#dcffff}
+.paw-tier-rare{--paw-border:#d7a8ff;--paw-glow:rgba(192,132,255,.78);--paw-glow-r:2.9;--paw-rim:.46cqw;--paw-pill:linear-gradient(135deg,#4f238c,#7d38c7);--paw-pill-fg:#fbf0ff}
+.paw-tier-rare .paw-name{color:#faf0ff;background:linear-gradient(180deg,rgba(46,22,88,.94),rgba(24,12,52,.97))}
+.paw-tier-epic{--paw-border:#ffe082;--paw-glow:rgba(255,206,88,.9);--paw-glow-r:3.8;--paw-rim:.5cqw;--paw-pill:linear-gradient(135deg,#8c5206,#d48817);--paw-pill-fg:#fff9de}
+.paw-tier-epic .paw-name{color:#fff5cf;background:linear-gradient(180deg,rgba(78,46,8,.95),rgba(42,24,4,.98))}
+.paw-tier-legendary{--paw-border:#fff5b8;--paw-glow:rgba(255,222,112,1);--paw-glow-r:4.8;--paw-rim:.56cqw;--paw-pill:linear-gradient(120deg,#ff6fa8,#ffb347 48%,#66f0ff);--paw-pill-fg:#2c1202}
+.paw-tier-legendary .paw-name{color:#fffbe2;background:linear-gradient(90deg,rgba(98,54,8,.96),rgba(138,78,14,.96),rgba(98,54,8,.96))}
+
+/* 底部引导胶囊（固定在 top: 66.2%，严格高于抖音 70% 评论区顶线） */
+.paw-foot{position:absolute;left:11.8%;right:11.8%;top:66.2%;text-align:center;z-index:10;animation:paw-drop .72s .32s both}
+.paw-foot-pill{display:inline-block;max-width:100%;padding:.38cqw 2.6cqw;border-radius:9cqw;
+  background:linear-gradient(90deg,rgba(6,32,70,.82),rgba(12,56,112,.92),rgba(6,32,70,.82));
+  border:.24cqw solid rgba(255,222,136,.48);box-shadow:0 .45cqw 1.6cqw rgba(0,8,24,.55);
+  font-size:2.48cqw;color:#fff3c8;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 .2cqw .6cqw rgba(0,0,0,.65)}
+
+@media (prefers-reduced-motion:reduce){.paw-root *,.paw-root{animation-duration:.01s!important;animation-iteration-count:1!important}}

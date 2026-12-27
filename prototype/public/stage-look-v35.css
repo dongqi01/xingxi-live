@@ -1,0 +1,122 @@
+/* V35 look (2026-11-08, Beijing time; operator: 「画面感觉还是丑了些」). The default since 2026-11-08 (operator:
+   「把V35设成默认」): public/broadcast.js adds .look-v35 unless the address asks for another look
+   (broadcast.html?look=v31 shows the look before it). Portrait only: ?layout=landscape keeps its own layout.
+   The usable band is fixed by Douyin: its header covers the top ~10%, and the caption must end above 70%
+   (broadcast.js paginates against --caption-safe-bottom), where the comment stream begins. So:
+   - the programme card is one slim row, and she starts right under it;
+   - she is about 1.24x bigger: the face reads on a phone, and the desk top drops to 57%, the desk front
+     sinking into the comment stream's zone. The desk stays: she slaps it, sleeps on it, her coffee and
+     her bowl stand on it;
+   - the caption is a speech bubble between the desk top and 70%;
+   - side cards are narrow columns at the edges, clear of her face;
+   - one light visual language on a pastel room: frosted white, navy text, one teal accent. */
+
+/* Framing: was translateY(3.5%) scale(1.44), then 1.79. The canvas buffer follows the transformed size
+   (broadcast-stage.js reads getBoundingClientRect), so the zoom stays sharp.
+   2026-11-10 (operator: the title bar and the programme list sat 「隔着人物太近了」): 1.58 and a little lower. At 1.79 her
+   hair touched the title bar and filled the sides from 25% to 45%, so every side card lay on her hair. Now the hair
+   starts about 10% under the title bar and the side cards sit up beside her head, where she is narrow. */
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .avatar-window{transform:translateY(8.2%) scale(1.58);transform-origin:50% 55%}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .avatar-window::after{background:linear-gradient(180deg,#0523412a,transparent 16%,transparent 80%,#0523411f)}
+
+/* The programme card: one row. Title and status on the left, the wallet and the month's goal on the right. */
+.broadcast.look-v35:not(.landscape) .live-show-heading{top:10.4%;left:5%;right:5%;height:auto;flex-direction:row;align-items:center;gap:2cqw;color:#173a57;text-shadow:none}
+.broadcast.look-v35:not(.landscape) .live-show-heading::before{inset:-1cqw -2.2cqw;background:linear-gradient(100deg,#fffffff2,#f2f8fbe8);border:0;border-radius:4cqw;box-shadow:0 .8cqw 3cqw #0b2a442b}
+.broadcast.look-v35:not(.landscape) .live-show-hero{order:-1;flex:1;min-width:0;overflow:hidden;min-height:0;gap:2.4cqw}
+/* 标题区域在余额牌左侧截止：放不下时标题尾部用省略号截断（歌名在前，「· KTV 混音」这类后缀先被截掉），状态词和余额牌都不让位。 */
+.broadcast.look-v35:not(.landscape) .live-show-title{flex:0 1 auto;min-width:0;font-size:4.2cqw;color:#0e3a5c;letter-spacing:.06em}
+.broadcast.look-v35:not(.landscape) .live-show-status{flex:none;max-width:none;font-size:2.7cqw;color:#159482}
+.broadcast.look-v35:not(.landscape) .live-show-story{flex:none;padding-right:0;min-height:0;gap:1.4cqw;font-size:2.5cqw;color:#5a768a}
+.broadcast.look-v35:not(.landscape) .live-show-goal-label,.broadcast.look-v35:not(.landscape) .live-show-completed,.broadcast.look-v35:not(.landscape) .live-show-today,.broadcast.look-v35:not(.landscape) .live-show-objective,.broadcast.look-v35:not(.landscape) .live-show-ledger{display:none}
+.broadcast.look-v35:not(.landscape) .live-show-goal{order:2;font-size:2.3cqw;color:#7b93a4}
+.broadcast.look-v35:not(.landscape) .live-show-goal::before{content:'目标 '}
+.broadcast.look-v35:not(.landscape) .live-show-wallet{margin-left:0;background:#0e3a5c;border-color:#0e3a5c}
+
+/* The caption: a speech bubble under her, pointing up at her, two big lines before the 70% line. */
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .caption-card{top:58.4%;left:9.5%;right:9.5%;padding:1.7cqw 3.4cqw 1.9cqw;border:0;border-radius:3.4cqw;background:#ffffffeb;color:#14324c;box-shadow:0 1.2cqw 4cqw #071f3833}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .caption-card::before{content:'';position:absolute;top:-2.2cqw;left:44%;border:2.4cqw solid transparent;border-top:0;border-bottom:2.4cqw solid #ffffffeb}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .caption-card>span{display:inline-block;max-width:calc(100% - 14cqw);vertical-align:top;padding:.2cqw 1.8cqw;border-radius:2cqw;background:#e3f4f2;color:#137a6c;font-size:2.8cqw;font-weight:700}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .caption-card>p{font-size:4.4cqw;line-height:1.4;margin:.9cqw 0 0;font-weight:500}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .caption-card>div{display:none}
+
+/* How to join in: a small dark pill on the 70% edge, centred above the desk's brass slot. */
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .live-show-participation{top:auto;bottom:30%;left:50%;right:auto;display:block;width:max-content;max-width:82%;height:auto;transform:translateX(-50%);padding:1cqw 2.8cqw;border-radius:3cqw;background:#0b2a44ed;color:#f0f8ff;font-size:3.3cqw;font-weight:600;line-height:1.25;text-overflow:ellipsis;text-align:center;text-shadow:none}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .caption-card{top:55.8%;--caption-safe-bottom:.663}
+.broadcast.look-v35:not(.landscape)[data-theatre-kind=stage-clip] .live-show-participation{max-width:76%;padding:.6cqw 1.8cqw;font-size:3.3cqw}
+
+/* Left column: the gift legend, then who has been read. Narrow, clear of her hair. */
+/* Side cards stay inside the middle 82%: a 9:16 stream filling a 9:19.5 phone loses about 9% on each side. */
+.broadcast.look-v35:not(.landscape) .stage-gift-legend{left:6cqi;top:16.5%;width:22cqi;min-width:29.5cqi;padding:1.2cqi 1.5cqi;border-radius:2.2cqi;background:#ffffffd6;color:#23435a;font-size:1.95cqi;line-height:1.5;box-shadow:0 .8cqi 2.6cqi #0b2a4426}
+/* The side cards beside her head, 6% from the edges: a compromise between her hair and a tall phone's possible
+   9% side crop (unmeasured; the trial's ?guides=1 screenshots show it). The like card, then the wage board under it. */
+.broadcast.look-v35:not(.landscape) .stage-likegoal,.broadcast.look-v35:not(.landscape) .stage-wageboard{right:6cqi;width:22cqi;padding:1cqi 1.6cqi 1.1cqi}
+.broadcast.look-v35:not(.landscape) .stage-likegoal{top:15.5%}
+.broadcast.look-v35:not(.landscape) .stage-wageboard{top:23.8%}
+.broadcast.look-v35:not(.landscape) .stage-likegoal-title{font-size:1.72cqi}
+.broadcast.look-v35:not(.landscape) .stage-likegoal-count{font-size:2.6cqi}
+.broadcast.look-v35:not(.landscape) .stage-gift-legend-title{color:#137a6c;font-size:2.15cqi}
+.broadcast.look-v35:not(.landscape) .stage-gift-legend li{gap:1.6cqi;white-space:nowrap}
+.broadcast.look-v35:not(.landscape) .stage-gift-legend b{color:#d9772b}
+.broadcast.look-v35:not(.landscape) .stage-gift-legend-next{border-top-color:#2a4a6230;color:#137a6c}
+.broadcast.look-v35:not(.landscape) .stage-read{top:45.5%;left:1.6cqi;max-width:21cqi;padding:.9cqi 1.5cqi;border-radius:2.2cqi;white-space:normal;background:#ffffffd9;border:0;color:#2a4a62;font-size:2cqi;line-height:1.4;box-shadow:0 .8cqi 2.6cqi #0b2a4426}
+.broadcast.look-v35:not(.landscape) .stage-read b{background:#159482;color:#fff}
+.broadcast.look-v35:not(.landscape) .stage-read i{color:#6b8597}
+
+/* Right column: a show's card while it plays. */
+.broadcast.look-v35:not(.landscape) .stage-bit{top:15.5%;right:5cqi;width:26cqi;padding:1.6cqi 1.6cqi 1.8cqi;background:#ffffffeb;border:0;color:#173a57;box-shadow:0 1cqi 3cqi #0b2a442e}
+.broadcast.look-v35:not(.landscape):has(.stage-bit) .stage-likegoal,.broadcast.look-v35:not(.landscape):has(.stage-bit) .stage-wageboard{display:none}
+.broadcast.look-v35:not(.landscape):has(.stage-poll) .stage-likegoal,.broadcast.look-v35:not(.landscape):has(.stage-poll) .stage-wageboard,.broadcast.look-v35:not(.landscape):has(.stage-poll) .stage-bit,.broadcast.look-v35:not(.landscape):has(.stage-rollcall) .stage-likegoal,.broadcast.look-v35:not(.landscape):has(.stage-rollcall) .stage-wageboard,.broadcast.look-v35:not(.landscape):has(.stage-rollcall) .stage-bit{display:none}
+.broadcast.look-v35:not(.landscape) .stage-payslip{top:12.6%;width:60cqi;padding:1.8cqi 2.6cqi 1.6cqi;font-size:2.25cqi;line-height:1.34}
+.broadcast.look-v35:not(.landscape) .stage-payslip h3{margin:0 0 .8cqi;font-size:3cqi}
+.broadcast.look-v35:not(.landscape) .stage-payslip-total{margin:.9cqi 0 0;padding-top:.8cqi;font-size:2.65cqi}
+.broadcast.look-v35:not(.landscape) .stage-payslip-remark{margin:.7cqi 0 0;padding:.7cqi 1.1cqi;font-size:2cqi}
+.broadcast.look-v35:not(.landscape) .stage-payslip.stage-diary{top:12.6%;width:66cqi;padding:1.8cqi 2.5cqi 1.5cqi 4.8cqi}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-poll,.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-rollcall{left:auto;right:3cqi;top:15%;width:29cqi;min-width:0;max-height:20%;box-sizing:border-box;padding:1.5cqi 1.8cqi;border-radius:2cqi;overflow:hidden}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-poll{font-size:2.3cqi;line-height:1.3}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-poll-host{font-size:2.2cqi}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-poll-question{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:2.8cqi;line-height:1.3;margin:.3cqi 0 .8cqi!important}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-poll-option{grid-template-columns:2.8cqi minmax(0,1fr) auto;grid-template-areas:"key label count" ". bar bar";gap:.3cqi .8cqi;margin:.7cqi 0}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-poll-key{grid-area:key;width:2.8cqi;height:2.8cqi;font-size:1.9cqi}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-poll-label{grid-area:label}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-poll-count{grid-area:count}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-poll-bar{grid-area:bar;height:1cqi}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-poll-hint{font-size:2cqi;margin-top:.6cqi!important}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-rollcall-title{font-size:2.2cqi}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-rollcall-count{font-size:3.6cqi;margin:.3cqi 0!important}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .stage-rollcall-hint{font-size:2cqi}
+.broadcast.look-v35:not(.landscape)[data-programme=music] .caption-card>.caption-quote{color:#9fe3d6}
+.broadcast.look-v35:not(.landscape) .stage-bit .stage-bit-who,.broadcast.look-v35:not(.landscape) .stage-bit .stage-bit-line{color:#4d6a80}
+.broadcast.look-v35:not(.landscape) .stage-bit .stage-bit-item{font-size:4.2cqi;color:#0e3a5c;text-shadow:none}
+.broadcast.look-v35:not(.landscape) .stage-bit .stage-bit-line{font-size:1.9cqi}
+.broadcast.look-v35:not(.landscape) .stage-bit[data-kind=blindbox] .stage-bit-title{color:#1d7fb8}
+.broadcast.look-v35:not(.landscape) .stage-bit .stage-bit-album{color:#c2701c}
+.broadcast.look-v35:not(.landscape) .stage-bit[data-kind=voice] .stage-bit-title{color:#b4527c}
+.broadcast.look-v35:not(.landscape) .stage-bit[data-kind=riddle] .stage-bit-title{color:#159482}
+.broadcast.look-v35:not(.landscape) .stage-firewall{top:18.5%;left:1.6cqi;background:#ffffffe0;color:#173a57;border-color:#15948255}
+/* Stage 3.3 thank-you card: while she thanks a gift the bubble's label is "@昵称 · 礼物 · 节目" (gift-reactions.js
+   thanksLabel). Same place as the bubble, never at the bottom, where Douyin's comments and bottom bar sit. */
+.broadcast.look-v35:not(.landscape) .caption-card.caption-thanks>span{color:#d0582c}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .caption-card.caption-thanks{background:#fffaf2f2;box-shadow:0 0 0 .5cqw #ffa25a70,0 1.2cqw 4cqw #071f3833}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .caption-card.caption-thanks::before{border-bottom-color:#fffaf2f2}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .caption-card.caption-thanks>span{max-width:calc(100% - 14cqw);box-sizing:border-box;background:#ff8150;color:#fff;font-size:2.8cqw;padding:.3cqw 2cqw}
+/* V50/V54 送礼与关注亮眼看板：竖屏 V35 悬停在字幕气泡正下方安全带（top: 21.4% / 带引用时 23.0%），出现时临时让出互动引导胶囊、催租横条与侧卡，零遮挡。 */
+.broadcast.look-v35:not(.landscape) .stage-gift-spotlight{top:21.4%;width:min(82cqi,88%)}
+.broadcast.look-v35:not(.landscape):has(.caption-card>.caption-quote:not([hidden])) .stage-gift-spotlight{top:23%}
+.broadcast.look-v35:not(.landscape):has(.stage-gift-spotlight) .story-ribbon{display:none!important}
+.broadcast.look-v35:not(.landscape):has(.stage-gift-spotlight) .live-show-participation,.broadcast.look-v35:not(.landscape):has(.stage-gift-spotlight) .live-show-floats,.broadcast.look-v35:not(.landscape):has(.stage-gift-spotlight) .stage-perkcard,.broadcast.look-v35:not(.landscape):has(.stage-gift-spotlight) .stage-wageboard,.broadcast.look-v35:not(.landscape):has(.stage-gift-spotlight) .stage-likegoal{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+/* Rent/bill ribbon in V35 sits in the upper wall safe slot (top: 19.6%, left: 5%), never crossing Ajing's face or buried under Douyin's bottom bar. */
+.broadcast.look-v35:not(.landscape):not([data-programme=chat]) .story-ribbon{display:none!important}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .story-ribbon{top:19.6%;bottom:auto;left:5%;transform:none;z-index:5;box-sizing:border-box;width:max-content;max-width:61%;overflow:hidden;padding:.58cqw 2cqw;font-size:2.25cqw}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .story-ribbon span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .story-ribbon i{width:8.6cqw;min-width:8.6cqw}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .story-ribbon.settled{background:linear-gradient(100deg,#0b3d36f2,#11584df2);border-color:#6fe0a099;color:#eafff3;box-shadow:0 .8cqw 2.8cqw #071f3840}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .story-ribbon.settled i{width:4.4cqw;min-width:4.4cqw}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .story-ribbon.settled b{background:linear-gradient(90deg,#6fe0a0,#ffe08a)}
+.broadcast.look-v35:not(.landscape)[data-programme=chat] .story-ribbon.settled em{color:#ffe08a;font-weight:700}
+/* Stage-clip, piano & dance-film top bar in V35 portrait: sits below Douyin's top-right rank badge, so right:5% + 64cqw hero tag keeps clip/MV titles intact even when [偏紧]/[快见底] shows on the wallet. */
+.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-scenery=film] .live-show-heading,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=piano] .live-show-heading,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=stage-clip] .live-show-heading{right:5%;gap:1.6cqw}
+.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-scenery=film] .live-show-hero,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=piano] .live-show-hero,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=stage-clip] .live-show-hero{max-width:64cqw;height:auto;padding:.38cqw 1.5cqw}
+.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-scenery=film] .live-show-wallet,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=piano] .live-show-wallet,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=stage-clip] .live-show-wallet{padding:.3cqw 1.35cqw;border-radius:2.2cqw;background:linear-gradient(135deg,#fff7e6,#fdebc8);border:1px solid #f0cb85;color:#7c5420}
+.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-scenery=film] .live-show-wallet-label,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=piano] .live-show-wallet-label,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=stage-clip] .live-show-wallet-label,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-scenery=film] .live-show-wallet-unit,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=piano] .live-show-wallet-unit,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=stage-clip] .live-show-wallet-unit{color:#8a6029;font-weight:600}
+.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-scenery=film] .live-show-wallet-value,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=piano] .live-show-wallet-value,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=stage-clip] .live-show-wallet-value{color:#c47414}
+.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-scenery=film] .live-show-wallet-level,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=piano] .live-show-wallet-level,.broadcast.look-v35:not(.landscape)#broadcast.look-v35:not(.landscape)[data-programme=theatre][data-theatre-kind=stage-clip] .live-show-wallet-level{font-size:.7em;padding:.05cqw .5cqw;border-radius:1cqw;background:#df851d;color:#fff}

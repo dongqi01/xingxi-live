@@ -1,0 +1,13 @@
+{
+  "package": "@pixiv/three-vrm-animation",
+  "version": "3.5.5",
+  "registry": "https://registry.npmjs.org",
+  "archiveUrl": "https://registry.npmjs.org/@pixiv/three-vrm-animation/-/three-vrm-animation-3.5.5.tgz",
+  "integrity": "sha512-Q0kEtmftxfv0iCUHQkJH2jAr1zmT9ywYXnAzhxnLPMYCsx0Kken3J3U2GJF9PdGZmLlKpoK0LFEXVdD/L7ZA4Q==",
+  "license": "MIT",
+  "sourceSha256": "8b3985e9420efb549a1dc8f72bc88fd3b257979f769e0b23ff9f723b61ca3ecf",
+  "vendoredSha256": "50d48679ac0d62ac217e8130a2556de0f1e1ea729ffa5fea0db49b12a59242ab",
+  "patch": "Only replace external bare three imports with ./three.module.js to share the existing r180 runtime.",
+  "peerThree": ">=0.137",
+  "localThree": "0.180.0"
+}

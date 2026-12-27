@@ -1,0 +1,137 @@
+/* 盲盒变身 (public/blind-box-transform.js): chest, puff, the creature taking her place, and each creature's move. */
+.bbf-stage { position: absolute; inset: 0; pointer-events: none; z-index: 2; container-type: size; }
+/* she fades out while she is the creature: the looping chat video or the 3D avatar; the room behind stays */
+.broadcast.bbf-on .chat-loop video, .broadcast.bbf-on .chat-loop canvas.vc-mirror, .broadcast.bbf-on #broadcast-avatar, .broadcast.bbf-on #avatar-fallback { opacity: 0 !important; transition: opacity .25s ease !important; }
+
+/* tier frames: SR sparkles in violet, SSR shines gold with light rays, SSSR runs a rainbow */
+.bbf-stage[data-rarity=rare] .bbf-form img { filter: drop-shadow(0 0 .6cqw #fff) drop-shadow(0 0 1.6cqw #b48cff); }
+.bbf-stage[data-rarity=epic] .bbf-form img { filter: drop-shadow(0 0 .7cqw #fff7d0) drop-shadow(0 0 2.2cqw #ffc83d); }
+/* 2026-11-16 播主：「SSSR 的蓝鲸为什么是绿色……应该只有一种颜色且是蓝色」: no hue cycling on her; a blue breathing glow. */
+.bbf-stage[data-rarity=legendary] .bbf-form img { animation: bbf-blue-glow 2.4s ease-in-out infinite alternate; }
+@keyframes bbf-blue-glow { from { filter: drop-shadow(0 0 1.2cqw #4fb4ff) drop-shadow(0 0 3cqw #1d6fd6aa); } to { filter: drop-shadow(0 0 2.2cqw #8fd2ff) drop-shadow(0 0 5cqw #2a7fe8cc); } }
+.bbf-sparkle { position: absolute; left: 50%; bottom: 6%; width: 62%; aspect-ratio: 1; translate: -50% 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle at 18% 30%, #fff 0 .5%, transparent .9%), radial-gradient(circle at 82% 22%, #fff 0 .6%, transparent 1%), radial-gradient(circle at 72% 70%, #fff 0 .5%, transparent .9%),
+    radial-gradient(circle at 28% 78%, #fff 0 .45%, transparent .85%), radial-gradient(circle at 50% 12%, #fff 0 .55%, transparent .95%), radial-gradient(circle at 90% 50%, #fff 0 .4%, transparent .8%); }
+.bbf-stage:not([data-rarity=common]):not([data-rarity=uncommon])[data-phase=form] .bbf-sparkle { opacity: 1; animation: bbf-twinkle 1.1s ease-in-out infinite alternate; }
+.bbf-stage[data-rarity=epic][data-phase=form] .bbf-sparkle, .bbf-stage[data-rarity=legendary][data-phase=form] .bbf-sparkle {
+  background: conic-gradient(from 0deg, transparent 0 8%, #fff5c860 10%, transparent 12% 33%, #fff5c860 35%, transparent 37% 58%, #fff5c860 60%, transparent 62% 83%, #fff5c860 85%, transparent 87%);
+  border-radius: 50%; animation: bbf-rays 6s linear infinite; }
+@keyframes bbf-twinkle { from { opacity: .35; scale: .96; } to { opacity: 1; scale: 1.04; } }
+@keyframes bbf-rays { to { rotate: 360deg; } }
+
+/* the chest: pops up in the middle of her, shakes, glows by rarity */
+.bbf-chest { position: absolute; left: 50%; top: 52%; width: 26%; transform: translate(-50%, -50%) scale(.2); opacity: 0; filter: drop-shadow(0 0 1.2cqw var(--bbf-glow, #ffffffcc)); }
+.bbf-chest svg { width: 100%; display: block; }
+.bbf-stage[data-rarity=rare] { --bbf-glow: #b48cff; }
+.bbf-stage[data-rarity=epic] { --bbf-glow: #ffd45e; }
+.bbf-stage[data-rarity=legendary] { --bbf-glow: #5fb8ff; }
+.bbf-stage[data-rarity=legendary] .bbf-chest { animation-name: bbf-chest-in, bbf-chest-shake, bbf-blue-glow; animation-duration: .35s, .18s, 1.2s; animation-iteration-count: 1, 7, infinite; animation-delay: 0s, .45s, 0s; }
+.bbf-stage[data-phase=chest] .bbf-chest { animation: bbf-chest-in .35s cubic-bezier(.3, 1.6, .5, 1) forwards, bbf-chest-shake .18s ease-in-out .45s 7 alternate; }
+.bbf-stage[data-phase=form] .bbf-chest, .bbf-stage[data-phase=back] .bbf-chest { opacity: 0; transition: opacity .15s; }
+.bbf-stage:is([data-rarity=epic],[data-rarity=legendary])[data-phase=chest]::before { content: ''; position: absolute; left: 50%; top: 52%; width: 60%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, #fff6c0aa 0, #ffd45e44 35%, transparent 70%); animation: bbf-glow 1.8s ease-in-out forwards; }
+@keyframes bbf-chest-in { to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+@keyframes bbf-chest-shake { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes bbf-glow { 0% { opacity: 0; scale: .4; } 80% { opacity: 1; scale: 1.1; } 100% { opacity: 1; scale: 1.2; } }
+
+/* the puff of bubbles between her and the creature */
+.bbf-puff { position: absolute; left: 50%; top: 58%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0; border-radius: 50%;
+  background: radial-gradient(circle at 30% 35%, #ffffffee 0 7%, transparent 8%), radial-gradient(circle at 68% 30%, #ffffffdd 0 9%, transparent 10%),
+    radial-gradient(circle at 55% 65%, #e6f4ffee 0 12%, transparent 13%), radial-gradient(circle at 25% 70%, #ffffffcc 0 8%, transparent 9%),
+    radial-gradient(circle, #ffffffcc 0, #cfe8ff88 40%, transparent 70%); }
+.bbf-puff.go { animation: bbf-puff .7s ease-out; }
+@keyframes bbf-puff { 0% { opacity: 0; scale: .3; } 25% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.35; } }
+
+/* the creature stands where she stands */
+.bbf-form { position: absolute; left: 50%; bottom: 7%; height: 50%; aspect-ratio: 1; translate: -50% 0; transform-origin: 50% 90%; opacity: 0; }
+.bbf-form img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bbf-stage[data-phase=form] .bbf-form { opacity: 1; transition: opacity .2s ease .1s; }
+.bbf-stage[data-phase=back] .bbf-form { opacity: 0; transition: opacity .2s ease; }
+
+/* each creature's move */
+.bbf-bob { animation: bbf-bob 1.6s ease-in-out infinite; }
+.bbf-side { animation: bbf-side 1.1s ease-in-out infinite; }
+.bbf-waddle { animation: bbf-waddle .7s ease-in-out infinite; }
+.bbf-inflate { animation: bbf-inflate 2.2s ease-in-out infinite; }
+.bbf-clap { animation: bbf-clap .45s ease-in-out infinite; }
+.bbf-wiggle { animation: bbf-wiggle 1s ease-in-out infinite; }
+.bbf-jump { animation: bbf-jump 1.4s cubic-bezier(.3, .7, .4, 1) infinite; }
+.bbf-swim { animation: bbf-swim 2s ease-in-out infinite; }
+@keyframes bbf-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8%) rotate(3deg); } }
+@keyframes bbf-side { 0%, 100% { transform: translateX(-12%); } 50% { transform: translateX(12%); } }
+@keyframes bbf-waddle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes bbf-inflate { 0%, 30%, 100% { transform: scale(.85); } 55%, 75% { transform: scale(1.12); } 80% { transform: scale(.8); } }
+@keyframes bbf-clap { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-4%) scaleY(.96); } }
+@keyframes bbf-wiggle { 0%, 100% { transform: rotate(-5deg) scaleX(1); } 50% { transform: rotate(5deg) scaleX(.95); } }
+@keyframes bbf-jump { 0%, 100% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-20%) rotate(-10deg); } 60% { transform: translateY(-20%) rotate(-20deg); } }
+@keyframes bbf-swim { 0%, 100% { transform: translateX(-6%) rotate(-2deg); } 50% { transform: translateX(6%) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .bbf-form, .bbf-chest, .bbf-puff { animation: none !important; } }
+
+/* SSR / SSSR collectible card: flips in, gold (SSR) or rainbow (SSSR) frame, a sheen runs across, then folds away */
+.bbf-card { position: absolute; left: 50%; top: 47%; width: 62%; aspect-ratio: 3 / 4; margin: 0; translate: -50% -50%; opacity: 0; pointer-events: none;
+  border-radius: 3cqw; padding: 1.1cqw; background: linear-gradient(135deg, #fff3b0, #e0a628 30%, #fff8d6 50%, #c98a14 70%, #ffe9a0); box-shadow: 0 0 4cqw #ffd45e99, 0 2cqw 5cqw #0006; transform-style: preserve-3d; }
+.bbf-stage[data-rarity=legendary] .bbf-card { background: linear-gradient(135deg, #0b2a6b, #3a8dff, #bfe6ff, #1d5fd0, #0b2a6b); background-size: 300% 300%; animation: bbf-holo 3s linear infinite; }
+.bbf-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 2.2cqw; display: block; }
+.bbf-card-sheen { position: absolute; inset: 1.1cqw; border-radius: 2.2cqw; overflow: hidden; background: linear-gradient(115deg, transparent 35%, #ffffff8c 48%, transparent 60%); background-size: 260% 100%; mix-blend-mode: screen; }
+.bbf-card-tier { position: absolute; left: 3cqw; top: 2.4cqw; padding: .3cqw 1.6cqw; border-radius: 2cqw; font: 900 4.2cqw/1.2 "Microsoft YaHei", sans-serif; color: #5a3500; background: linear-gradient(#fff6c8, #ffc83d); box-shadow: 0 0 1.6cqw #ffd45e; letter-spacing: .1em; }
+.bbf-card figcaption { position: absolute; left: 0; right: 0; bottom: 2.6cqw; text-align: center; font: 800 4cqw/1.2 "Microsoft YaHei", sans-serif; color: #fff; text-shadow: 0 0 1cqw #000a, 0 0 2cqw #ffd45e; }
+.bbf-stage[data-phase=card] .bbf-card { animation: bbf-card-in .7s cubic-bezier(.2, 1.3, .4, 1) forwards; }
+.bbf-stage[data-phase=card] .bbf-card-sheen { animation: bbf-sheen 1.6s ease-in-out .5s 2; }
+.bbf-stage[data-phase=form] .bbf-card, .bbf-stage[data-phase=back] .bbf-card { animation: bbf-card-out .35s ease-in forwards; }
+@keyframes bbf-card-in { from { opacity: 0; transform: perspective(80cqw) rotateY(-100deg) scale(.6); } to { opacity: 1; transform: perspective(80cqw) rotateY(0) scale(1); } }
+@keyframes bbf-card-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.4) translateY(20%); } }
+@keyframes bbf-sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+@keyframes bbf-holo { to { background-position: 300% 300%; } }
+/* 2026-11-16 SR also flips a card: her shimmer form on a painted silver-violet card (no drawn art needed); SSR / SSSR
+   creatures without a drawn card use the same layout in their own frame colours. */
+.bbf-card-portrait img { object-fit: contain; padding: 9% 7% 15%; box-sizing: border-box;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef4ff 30%, #b9cdf5 62%, #6f8fd8 100%); }
+.bbf-card-portrait::after { content: ''; position: absolute; inset: 1.1cqw; border-radius: 2.2cqw; pointer-events: none;
+  background: radial-gradient(circle at 18% 22%, #ffffffcc 0 .5cqw, transparent .7cqw), radial-gradient(circle at 82% 30%, #ffffffaa 0 .4cqw, transparent .6cqw),
+    radial-gradient(circle at 26% 74%, #ffffff99 0 .35cqw, transparent .55cqw), radial-gradient(circle at 76% 70%, #ffffffbb 0 .45cqw, transparent .65cqw); }
+.bbf-stage[data-rarity=rare] .bbf-card { background: linear-gradient(135deg, #f4f7ff, #a9b8e8 28%, #ffffff 50%, #9aa9dc 72%, #eef2ff); box-shadow: 0 0 4cqw #9fb4ff99, 0 2cqw 5cqw #0006; }
+.bbf-stage[data-rarity=rare] .bbf-card-tier { color: #2c2f6b; background: linear-gradient(#ffffff, #c6d0f5); box-shadow: 0 0 1.6cqw #a9b8ff; }
+.bbf-stage[data-rarity=rare] .bbf-card figcaption { color: #23306b; text-shadow: 0 0 1cqw #fff, 0 0 2cqw #b9c8ff; }
+/* 2026-11-16 至尊 SSSR card, nobler: a midnight-blue card in a silver-and-pale-gold engraved frame, a crescent crown
+   on top, filigree corners, a serif name plate, slow light rays and star dust behind, a moonlight sheen across. */
+.bbf-stage[data-rarity=legendary] .bbf-card.bbf-card-noble { top: 53%; width: 64%; padding: 1.6cqw; border-radius: 2.6cqw; overflow: visible;
+  background: linear-gradient(160deg, #f6fbff 0%, #9cc4f2 18%, #e9d3a0 34%, #6f9ad8 52%, #f4e6c2 70%, #8db8ee 86%, #ffffff 100%);
+  box-shadow: 0 0 0 .35cqw #0b1d4a, 0 0 0 .6cqw #e9cf8f88, 0 0 6cqw #6fb4ffaa, 0 0 14cqw #2a6fd655, 0 2cqw 6cqw #000a; }
+.bbf-card-noble > img { border-radius: 1.6cqw; box-shadow: inset 0 0 0 .3cqw #e9cf8f; outline: .25cqw solid #0b1d4a; }
+.bbf-card-noble .bbf-card-sheen { inset: 1.6cqw; border-radius: 1.6cqw; background: linear-gradient(115deg, transparent 30%, #ffffff40 42%, #dff0ffcc 48%, #ffffff40 54%, transparent 66%); background-size: 280% 100%; }
+.bbf-card-rays { position: absolute; left: 50%; top: 50%; width: 190%; aspect-ratio: 1; translate: -50% -50%; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #bfe3ff38 0deg 5deg, transparent 5deg 15deg); -webkit-mask: radial-gradient(circle, #000 18%, transparent 66%); mask: radial-gradient(circle, #000 18%, transparent 66%);
+  animation: bbf-rays 14s linear infinite; }
+.bbf-card-dust { position: absolute; inset: -14%; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle at 12% 20%, #fff 0 .35cqw, transparent .6cqw), radial-gradient(circle at 88% 14%, #dff0ff 0 .3cqw, transparent .55cqw),
+    radial-gradient(circle at 6% 62%, #f3dca0 0 .28cqw, transparent .5cqw), radial-gradient(circle at 94% 56%, #fff 0 .4cqw, transparent .7cqw),
+    radial-gradient(circle at 20% 92%, #bfe3ff 0 .3cqw, transparent .55cqw), radial-gradient(circle at 80% 90%, #f3dca0 0 .32cqw, transparent .6cqw),
+    radial-gradient(circle at 50% 2%, #fff 0 .3cqw, transparent .55cqw);
+  animation: bbf-dust 3.2s ease-in-out infinite alternate; }
+.bbf-card-crown { position: absolute; left: 50%; top: -6.4cqw; width: 17cqw; translate: -50% 0; filter: drop-shadow(0 0 1.4cqw #bfe3ff) drop-shadow(0 .4cqw .6cqw #0008); z-index: 3; }
+.bbf-card-crown svg, .bbf-card-corner svg { display: block; width: 100%; height: auto; }
+.bbf-card-corner { position: absolute; width: 8cqw; z-index: 2; pointer-events: none; filter: drop-shadow(0 0 .6cqw #e9cf8f99); }
+.bbf-card-corner-tl { left: .4cqw; top: .4cqw; } .bbf-card-corner-tr { right: .4cqw; top: .4cqw; transform: scaleX(-1); }
+.bbf-card-corner-bl { left: .4cqw; bottom: .4cqw; transform: scaleY(-1); } .bbf-card-corner-br { right: .4cqw; bottom: .4cqw; transform: scale(-1, -1); }
+.bbf-card-noble .bbf-card-tier { left: 50%; top: 3.2cqw; translate: -50% 0; padding: .2cqw 2.4cqw; border-radius: 0; z-index: 2; box-shadow: none;
+  font: 900 4.6cqw/1.1 "Times New Roman", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif; letter-spacing: .5em; text-indent: .5em;
+  color: transparent; background: linear-gradient(180deg, #ffffff 10%, #cfe6ff 50%, #e9cf8f 90%); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 0 .8cqw #6fb4ff) drop-shadow(0 .2cqw .3cqw #0b1d4acc); }
+.bbf-card-noble figcaption { left: 12%; right: 12%; bottom: 2.6cqw; padding: 1cqw 0 .9cqw; z-index: 2; border-radius: .8cqw;
+  background: linear-gradient(90deg, transparent, #071a44e6 18%, #0b2a66f2 50%, #071a44e6 82%, transparent); border-top: .2cqw solid #e9cf8fcc; border-bottom: .2cqw solid #e9cf8fcc;
+  font: 700 4.2cqw/1.25 "Noto Serif SC", "Source Han Serif SC", "SimSun", serif; letter-spacing: .3em; color: #f6efd9; text-shadow: 0 0 1.2cqw #6fb4ff; }
+.bbf-card-noble figcaption small { display: block; margin-top: .3cqw; font: 600 2.4cqw/1 "Times New Roman", serif; letter-spacing: .4em; color: #cfe6ff; }
+.bbf-stage[data-rarity=legendary][data-phase=card] .bbf-card-noble { animation: bbf-noble-in 1.3s cubic-bezier(.2, .9, .3, 1) forwards, bbf-noble-float 3.6s ease-in-out 1.3s infinite alternate; }
+.bbf-stage[data-rarity=legendary][data-phase=card] .bbf-card-noble .bbf-card-sheen { animation: bbf-sheen 2.4s ease-in-out .9s 2; }
+@keyframes bbf-noble-in { 0% { opacity: 0; transform: perspective(90cqw) rotateY(-120deg) scale(.5); filter: brightness(3); } 55% { opacity: 1; filter: brightness(1.6); } 100% { opacity: 1; transform: perspective(90cqw) rotateY(0) scale(1); filter: brightness(1); } }
+@keyframes bbf-noble-float { from { translate: -50% -50%; } to { translate: -50% calc(-50% - 1.2cqw); } }
+@keyframes bbf-rays { to { rotate: 360deg; } }
+@keyframes bbf-dust { from { opacity: .45; scale: .98; } to { opacity: 1; scale: 1.03; } }
+/* While the 至尊 card is up it has the stage to itself: the info card (top right) waits, it comes back as she turns. */
+.broadcast:has(.bbf-stage[data-rarity=legendary][data-phase=card]) .stage-bit { opacity: 0; transition: opacity .3s; }
+/* 2026-11-16 五级稀有度: 优秀 (uncommon) is her plain form with a soft white-and-green rim; the badge colours follow the usual
+   game colours (稀有 blue, 史诗 purple and gold, 传奇 gold), the art itself stays in the room's blues. */
+.bbf-stage[data-rarity=uncommon] .bbf-form img { filter: drop-shadow(0 0 .5cqw #fff) drop-shadow(0 0 1.3cqw #8fe3b0); }
+.bbf-stage[data-rarity=uncommon] { --bbf-glow: #9fe8bd; }
+.bbf-stage[data-rarity=rare] .bbf-card-tier { color: #0f3c7a; background: linear-gradient(#ffffff, #b9dbff); box-shadow: 0 0 1.6cqw #7fbfff; }
+.bbf-stage[data-rarity=epic] .bbf-card-tier { color: #3b1466; background: linear-gradient(#fff3d0, #d8b6ff); box-shadow: 0 0 1.6cqw #b98cff; }

@@ -1,0 +1,31 @@
+.broadcast[data-programme=chat] .avatar-window,.broadcast:not(.landscape)[data-programme=chat] .avatar-window{inset:0;width:100%;height:100%;transition:none;z-index:0}
+.broadcast[data-programme=chat] .moon-disc,.broadcast[data-programme=chat] .stage-floor,.broadcast[data-programme=chat] .sea-light,.broadcast[data-programme=chat] .orbit,.broadcast[data-programme=chat] .stars{display:none}
+.broadcast:not([data-programme=chat]) .room-hud{display:none}
+.broadcast-brand,.programme-heading,.programme-status,footer{z-index:2}.broadcast-brand{pointer-events:none}.broadcast:not(.landscape) .broadcast-brand{top:3%;left:7%;right:8%;gap:2cqw}.broadcast:not(.landscape) .broadcast-brand strong{font-size:3.2cqw}.broadcast:not(.landscape) .broadcast-brand small{font-size:1.1cqw}.broadcast:not(.landscape) .broadcast-mark{font-size:6cqw}.broadcast:not(.landscape) .ai-label{font-size:1.5cqw;padding:1cqw 1.5cqw;background:#1024387d}
+.broadcast:not(.landscape) .programme-heading{top:7.2%;left:7%;right:12%}.broadcast:not(.landscape) .programme-heading>span{font-size:1.3cqw}.broadcast:not(.landscape) .programme-heading h1{font:500 5cqw/1.4 'Microsoft YaHei',sans-serif;color:#f4e6ce;letter-spacing:.08em;margin:1cqw 0}.broadcast:not(.landscape) .programme-heading p{display:none}.broadcast:not(.landscape) .programme-status{top:auto;bottom:3%;font-size:1.5cqw;border:0;padding:0;left:7%;right:12%}.broadcast:not(.landscape) footer{display:none}
+.broadcast:not(.landscape) .caption-card{top:auto;bottom:8%;left:7%;right:14%;min-height:0;padding:2.3cqw 3cqw;background:#fff5e9f0;border:1px solid #d8c7a655;border-radius:2cqw;box-shadow:0 6px 28px #091b2f38}.broadcast:not(.landscape) .caption-card>p{font-size:2.8cqw;line-height:1.6;min-height:0;margin:1.1cqw 0}.broadcast:not(.landscape) .caption-card>span{font-size:1.7cqw}.broadcast:not(.landscape) .caption-card>div{font-size:1.5cqw}
+.broadcast.landscape[data-programme=chat]{background:radial-gradient(ellipse at 50% 50%,#224d67,#0a192c 78%)}
+.landscape[data-programme=chat] .room-hud{left:34.18%;width:31.64%;right:auto}.landscape[data-programme=chat] .programme-heading{left:5%;right:70%;top:30%}.landscape[data-programme=chat] .programme-heading h1{font-size:3.4cqw}.landscape[data-programme=chat] .caption-card{left:70%;right:4%;bottom:29%;padding:1.5cqw;max-height:52%;border-radius:1cqw}.landscape[data-programme=chat] .caption-card>p{font-size:1.3cqw;line-height:1.8}.landscape[data-programme=chat] .caption-card>span{font-size:.85cqw}.landscape[data-programme=chat] .caption-card>div{font-size:.7cqw}.landscape[data-programme=chat] .broadcast-brand{right:71%}.landscape[data-programme=chat] .ai-label{display:none}.landscape[data-programme=chat] .broadcast-brand strong{font-size:2.1cqw}
+
+/* Modern everyday room; keep the bottom 18% free for platform controls. */
+.broadcast:not(.landscape)[data-programme=chat] .broadcast-brand{top:2%;color:#365a77}
+.broadcast:not(.landscape)[data-programme=chat] .broadcast-brand strong,.broadcast:not(.landscape)[data-programme=chat] .broadcast-mark{color:#365a77}
+.broadcast:not(.landscape)[data-programme=chat] .broadcast-brand small{color:#67869b}
+.broadcast:not(.landscape)[data-programme=chat] .ai-label{color:#50718b;background:#edf4f680;border-color:#83a1b333}
+.broadcast:not(.landscape)[data-programme=chat] .programme-heading{top:4.8%}
+.broadcast:not(.landscape)[data-programme=chat] .programme-heading>span{display:none}
+.broadcast:not(.landscape)[data-programme=chat] .programme-heading h1{font-size:3.8cqw;color:#365a77;margin:0}
+.broadcast:not(.landscape)[data-programme=chat] .caption-card{bottom:19%;background:#f9fcfdf0;border-color:#91afc04a;box-shadow:0 8px 28px #25496816}
+.broadcast:not(.landscape)[data-programme=chat] .programme-status{color:#7594a6;bottom:2%}
+.cozy-overlay[data-effect=steam] .cozy-accent{left:calc(80% + var(--cozy-i)*1.6%);top:48.3%;stroke:#dcebf4}
+.cozy-overlay[data-effect=letter] .cozy-accent{left:18%;top:49%}
+.cozy-overlay[data-effect=rest] .cozy-accent{left:calc(61% + var(--cozy-i)*3%);top:38%}
+.broadcast:not(.landscape)[data-programme=chat] .broadcast-brand{left:26%;right:8%}
+.broadcast:not(.landscape)[data-programme=chat] .programme-heading{left:26%}
+.broadcast:not(.landscape)[data-programme=music] .avatar-window{top:18%;height:54%;left:0;right:0;width:100%}
+.broadcast:not(.landscape)[data-programme=game] .game-window{top:25%;height:42%}
+.broadcast:not(.landscape)[data-programme=game] .avatar-window{top:39%;height:28%}
+.broadcast:not(.landscape):not([data-programme=chat]) .caption-card{bottom:19%}
+.landscape[data-programme=chat] .cozy-overlay{left:34.18%;width:31.64%;right:auto}
+/* Story power cut (V26): above the avatar (z 0) and game/theatre windows (z 1), below captions (z 3), so she keeps working in the dark and her replies stay readable. */
+.story-blackout{z-index:2}

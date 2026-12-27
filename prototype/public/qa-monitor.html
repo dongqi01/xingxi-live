@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate"><head><meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直播评论落盘与问答实时监控大盘 · 大肥鱼</title>
+<style>
+:root{
+  --bg:#f2f6fa;--card:#ffffff;--ink:#182635;--muted:#5a6b7c;--line:#d8e2ec;
+  --accent:#0d847c;--accent-soft:#e5f5f3;--blue:#1d65b8;--blue-soft:#e8f1fc;
+  --warn:#b5541e;--warn-soft:#fdf0e7;--danger:#c23030;--danger-soft:#fdecec;
+  --good:#18794e;--good-soft:#e6f6ee;--sub:#5b4699;--sub-soft:#f2effb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1440px;margin:0 auto;padding:16px 16px 64px}
+h1{font-size:20px;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2{font-size:15px;margin:0}
+select,button,textarea,input{font:inherit;color:inherit}
+select,input[type="search"],input[type="text"],textarea{
+  padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);outline:none;
+}
+select:focus,input:focus,textarea:focus{border-color:var(--accent)}
+.topbar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+}
+.topbar-controls,.export-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+  font-size:12px;font-weight:600;background:#edf2f7;color:var(--muted);
+}
+.pill.live{background:var(--good-soft);color:var(--good)}
+.pill.paused{background:var(--warn-soft);color:var(--warn)}
+.btn{
+  display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border:1px solid var(--line);
+  border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px;cursor:pointer;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{opacity:.92;color:#fff}
+.subbar{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  margin-top:10px;color:var(--muted);font-size:13px;
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card b{display:block;font-size:20px;line-height:1.25;margin-bottom:2px}
+.card .label{font-weight:600;font-size:13px;color:var(--ink)}
+.card .sub{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.card.alert b{color:var(--danger)}
+.card.good b{color:var(--good)}
+.drawer{
+  margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+}
+.drawer summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--ink);user-select:none}
+.drawer-body{margin-top:10px;display:grid;gap:8px}
+.drawer-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.drawer code{background:#edf2f7;padding:1px 6px;border-radius:4px;font-size:12px}
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0;
+}
+.filter-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{
+  padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+  font-size:12px;cursor:pointer;color:var(--muted);
+}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.chip.flag{background:var(--danger-soft);border-color:#f5c2c2;color:var(--danger)}
+.chip.flag.active{background:var(--danger);border-color:var(--danger);color:#fff}
+.viewer-focus{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+  background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:600;
+}
+.viewer-focus button{border:0;background:transparent;color:inherit;cursor:pointer;font-weight:700;padding:0 2px}
+.workbench{display:grid;grid-template-columns:390px minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:1024px){.workbench{grid-template-columns:1fr}}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.panel-head{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:1px solid var(--line);background:#f8fafc;
+}
+.tabs{display:flex;gap:6px}
+.tab{
+  padding:4px 10px;border:1px solid transparent;border-radius:6px;background:transparent;
+  font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;
+}
+.tab.active{background:var(--card);border-color:var(--line);color:var(--ink)}
+.scroll-list{max-height:76vh;overflow-y:auto;divide-y:1px solid var(--line)}
+.c-row{padding:9px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.c-row:last-child{border-bottom:0}
+.c-row.unanswered{background:#fffaf5}
+.c-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:3px;font-size:12px;color:var(--muted)}
+.v-btn{
+  border:0;background:transparent;padding:0;color:var(--blue);font-weight:600;cursor:pointer;text-align:left;
+}
+.v-btn:hover{text-decoration:underline}
+.c-text{word-break:break-word;color:var(--ink)}
+.tag{display:inline-flex;align-items:center;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;white-space:nowrap}
+.tag.played{background:var(--good-soft);color:var(--good)}
+.tag.replied{background:var(--blue-soft);color:var(--blue)}
+.tag.command{background:var(--blue-soft);color:var(--blue)}
+.tag.stage{background:var(--accent-soft);color:var(--accent)}
+.tag.missed{background:var(--warn-soft);color:var(--warn)}
+.tag.trivial{background:#edf2f7;color:var(--muted)}
+.tag.high{background:var(--danger-soft);color:var(--danger)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.natural{background:var(--accent-soft);color:var(--accent)}
+.tag.cont{background:var(--good-soft);color:var(--good)}
+.tag.drop{background:#f3f4f6;color:var(--muted)}
+.tag.fb{background:var(--sub-soft);color:var(--sub)}
+.mini-link{border:0;background:transparent;color:var(--accent);font-size:12px;cursor:pointer;padding:0}
+.mini-link:hover{text-decoration:underline}
+.qa-list{padding:12px;display:grid;gap:12px;max-height:76vh;overflow-y:auto}
+.qa-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card);display:grid;gap:8px}
+.qa-card.risk-high{border-left:4px solid var(--danger)}
+.qa-card.risk-warn{border-left:4px solid var(--warn)}
+.qa-card.continued{border-left:4px solid var(--good)}
+.stage-card{
+  border:1px dashed var(--accent);border-left:4px solid var(--accent);border-radius:10px;
+  padding:9px 14px;background:#f4fbfa;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  font-size:13px;
+}
+.stage-card b{color:var(--ink)}
+.qa-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+.qa-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.qa-q{background:#f7fafc;border-radius:8px;padding:8px 10px;font-size:13px}
+.qa-q b{color:var(--ink)}
+.qa-subtext{
+  background:var(--sub-soft);color:var(--sub);border-radius:7px;padding:5px 10px;font-size:12px;
+}
+.qa-a{font-size:14px;line-height:1.6;color:var(--ink);word-break:break-word}
+.qa-aside{color:var(--accent);font-size:13px;margin-top:3px}
+.qa-rewrite-saved{
+  background:var(--good-soft);border:1px solid #b7e4cc;color:var(--good);
+  border-radius:8px;padding:7px 10px;font-size:13px;
+}
+.qa-next{
+  background:var(--blue-soft);color:var(--blue);border-radius:7px;padding:6px 10px;font-size:12px;
+}
+.qa-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding-top:4px;border-top:1px dashed var(--line)}
+.qa-actions{display:flex;flex-wrap:wrap;gap:6px}
+.qa-actions button{
+  padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:12px;cursor:pointer;
+}
+.qa-actions button:hover{border-color:var(--accent);color:var(--accent)}
+.editor{display:grid;gap:7px;margin-top:6px;padding:10px;background:#f8fafc;border:1px solid var(--line);border-radius:8px}
+.editor textarea{width:100%;min-height:60px}
+.editor-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.editor-row input{flex:1;min-width:180px}
+.empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:13px}
+#toast{
+  position:fixed;right:18px;bottom:18px;max-width:calc(100% - 36px);
+  background:var(--ink);color:#fff;padding:9px 15px;border-radius:8px;
+  opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;
+}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <div>
+      <h1>
+        <span>💬 直播评论落盘与问答实时监控大盘</span>
+        <span class="pill" id="live-pill">读取中…</span>
+      </h1>
+    </div>
+    <div class="topbar-controls">
+      <label>数据源 <select id="session" aria-label="选择问答日志或直播场次"></select></label>
+      <button type="button" class="btn" id="follow-live" hidden>切回实时落盘</button>
+      <label class="btn"><input type="checkbox" id="auto-refresh" checked> 2.5s 自动同步</label>
+      <button type="button" class="btn" id="btn-refresh">立即刷新</button>
+      <a class="btn" href="/review.html">← 综合下播复盘</a>
+      <a class="btn" href="/" target="_blank" rel="noopener">演播台 ↗</a>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <span id="status-line">正在连接本机问答账本…</span>
+    <div class="export-row">
+      <a class="btn" id="export-csv" href="#" download>导出问答表 (CSV)</a>
+      <button type="button" class="btn" id="copy-md">复制复盘报告 (MD)</button>
+      <a class="btn primary" id="export-dpo" href="#" download>导出训练对 (DPO JSONL)</a>
+    </div>
+  </div>
+
+  <section class="cards" id="kpi-cards" aria-label="核心监控指标"></section>
+
+  <details class="drawer" id="teach-drawer">
+    <summary>➕ 主动喂一条真人感示范（把观众常问的话和你最满意的接法直接塞进示范库，立即生效）</summary>
+    <form class="drawer-body" id="teach-form">
+      <input type="text" id="teach-viewer" maxlength="200" placeholder="观众提问或弹幕（例：阿鲸我今天穿卫衣出门好看吗）" aria-label="示范观众提问">
+      <textarea id="teach-reply" maxlength="120" rows="2" placeholder="大肥鱼怎么回最像真人（1–120 字，例：卫衣配运动鞋最省心了，只要别选那种显脸黄的荧光色就行。你穿的什么颜色？）" aria-label="示范大肥鱼回答"></textarea>
+      <div class="drawer-row">
+        <input type="text" id="teach-aside" maxlength="20" style="flex:1;min-width:200px" placeholder="小声嘀咕（选填，20 字内，例：肯定已经在镜子前照半天了）" aria-label="示范小声嘀咕">
+        <select id="teach-business" aria-label="业务场景">
+          <option value="mailbox">日常闲聊 / 深海信箱</option>
+          <option value="companionship">深夜陪聊</option>
+          <option value="roleplay">角色扮演</option>
+          <option value="exam">答题悬赏</option>
+          <option value="writing">代写委托</option>
+          <option value="commercial">外快商单</option>
+        </select>
+        <button type="submit" class="btn primary">存入本机示范库</button>
+      </div>
+    </form>
+  </details>
+
+  <details class="drawer">
+    <summary>📁 本机持久化落盘说明与离线挖掘命令（仅存本机，手机号/微信号自动脱敏，Git 自动忽略）</summary>
+    <div class="drawer-body" style="color:var(--muted);font-size:13px">
+      <div>1. <b>全量评论与问答实时账本</b>：<code>prototype/.runtime/qa-monitor/18766/qa-YYYYMMDD.jsonl</code>（无论抖音开播弹幕还是演播室试聊，每条评论与每次回复、潜台词、实播状态、人工打标全部实时追加保存）。</div>
+      <div>2. <b>开播场次日志</b>：<code>prototype/.runtime/live-logs/18766/*.jsonl</code>（上方下拉框可随时切换按天全量账本或单场直播）。</div>
+      <div>3. <b>人工质检与改写训练库</b>：<code>prototype/data/reply-feedback.jsonl</code>（点「像真人 / 像AI / 现场改写」立即写入并热加载进当前服务；下播后也可运行 <code>node tools/live-log/mine-ai-replies.mjs</code> 批量扫描 AI 腔并导出 DPO 训练对）。</div>
+    </div>
+  </details>
+
+  <section class="toolbar" aria-label="筛选与搜索">
+    <div class="filter-group" id="pair-filters"></div>
+    <div class="filter-group" id="ai-flag-chips"></div>
+    <div class="filter-group">
+      <span class="viewer-focus" id="viewer-chip" hidden>
+        <span id="viewer-chip-label"></span>
+        <button type="button" id="clear-viewer" title="清除观众筛选">×</button>
+      </span>
+      <input type="search" id="search" placeholder="搜昵称 / 提问 / 潜台词 / 回复…" aria-label="搜索评论和问答">
+    </div>
+  </section>
+
+  <section class="workbench">
+    <aside class="panel" aria-label="直播间评论落盘流与观众榜">
+      <div class="panel-head">
+        <div class="tabs">
+          <button type="button" class="tab active" id="tab-comments">实时评论流</button>
+          <button type="button" class="tab" id="tab-viewers">多轮互动榜</button>
+        </div>
+        <label style="font-size:12px;color:var(--muted)" id="comment-filter-wrap">
+          <input type="checkbox" id="only-missed"> 只看未接住
+        </label>
+      </div>
+      <div class="scroll-list" id="left-list"></div>
+    </aside>
+
+    <div class="panel" aria-label="观众提问与大肥鱼回答对照质检台">
+      <div class="panel-head">
+        <h2 id="qa-pane-title">观众提问 ↔ 大肥鱼回答 逐轮对照与改写台</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <label style="font-size:12px;color:var(--muted)"><input type="checkbox" id="interleave-stages" checked> 时间轴穿插舞台歌舞</label>
+          <span style="font-size:12px;color:var(--muted)" id="qa-count-note"></span>
+        </div>
+      </div>
+      <div class="qa-list" id="qa-list"></div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/qa-monitor.js?v=3"></script>
+</body></html>

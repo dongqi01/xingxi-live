@@ -1,0 +1,44 @@
+/* 本场 token 余额条 (2026-11-19, public/stage-wallet.js). Only on the look-boxroom stage (?look=v35 has none).
+   It sits in the top band just under Douyin's own top bar (5.5%-10%), above the box ticker (10.2%), 12% in from each
+   side. In chat and singing it takes the place of the programme heading (深海信箱 · 实时 · 信箱营业中); its 「实时」 Beijing
+   clock moved in here. In the other programmes it is a single compact row so the show's own heading below stays clear. */
+.stage-wallet{display:none}
+.broadcast.look-boxroom:not(.landscape) .stage-wallet{display:block;position:absolute;top:5.5%;left:12%;right:12%;z-index:6;pointer-events:none;
+  padding:.35cqi 2cqi .8cqi;border-radius:2.6cqi;background:linear-gradient(125deg,#fffffff0,#eef6ffe8);border:1px solid #ffffffee;box-shadow:0 .8cqi 2.6cqi #0b2f6633;
+  font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif;color:#0b2f66;line-height:1.2;font-variant-numeric:tabular-nums}
+.broadcast.look-boxroom:not(.landscape):is([data-programme=chat],[data-programme=music]) .live-show-heading{display:none!important}
+
+.stage-wallet .sw-top{display:flex;align-items:center;gap:1.2cqi;white-space:nowrap;font-size:3.1cqi}
+.stage-wallet .sw-chip{flex:none;padding:0 1.2cqi;border-radius:2cqi;background:#3d7bff;color:#fff;font-size:2.4cqi;line-height:1.4}
+.stage-wallet[data-status=sing] .sw-chip{background:#a46bff}
+.stage-wallet[data-status=box] .sw-chip{background:#ff8a2b}
+.stage-wallet[data-status=show] .sw-chip{background:#ff4f8b}
+.stage-wallet[data-status=meal] .sw-chip{background:#2fb38a}
+.stage-wallet[data-status=unpaid] .sw-chip{background:#6b7489}
+.stage-wallet .sw-balance{flex:none}
+.stage-wallet .sw-left{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:2.6cqi;color:#4a6694}
+.stage-wallet .sw-save{flex:none;padding:0 .9cqi;border-radius:1.6cqi;background:#ffe9c7;color:#d2600a;font-size:2.2cqi;line-height:1.45;animation:sw-save 2.4s ease-in-out infinite}
+@keyframes sw-save{50%{opacity:.55}}
+
+/* the balance bar is the panel's bottom edge, so it costs no height */
+.stage-wallet .sw-bar{display:block;position:absolute;left:2cqi;right:2cqi;bottom:.3cqi;height:.5cqi;border-radius:.3cqi;overflow:hidden;background:#0b2f661a}
+.stage-wallet .sw-fill{position:absolute;left:0;top:0;bottom:0;border-radius:.3cqi;background:linear-gradient(90deg,#3fd28f,#3fb6ff);transition:width 1.2s ease}
+.stage-wallet[data-state=low] .sw-fill{background:linear-gradient(90deg,#ff8a2b,#ffc23f)}
+.stage-wallet[data-state=low] .sw-balance{color:#d2600a}
+.stage-wallet[data-state=unpaid] .sw-balance{color:#6b7489}
+.stage-wallet[data-state=unpaid] .sw-left{color:#d23d6a}
+
+.stage-wallet .sw-sub{display:flex;align-items:center;gap:1.6cqi;margin-top:.15cqi;white-space:nowrap;font-size:2.15cqi;color:#4a6694}
+.stage-wallet .sw-wage{color:#0b2f66}
+.stage-wallet .sw-shift{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.stage-wallet .sw-clock{margin-left:auto;flex:none;padding:0 .8cqi;border-radius:1.6cqi;background:#e6eeff;color:#5270b5;font-family:"Microsoft YaHei",sans-serif;font-weight:700;font-size:1.75cqi;line-height:1.4}
+
+/* 「+10」 when a gift lands: floats up from the balance and fades */
+.stage-wallet .sw-pop{position:absolute;right:2.4cqi;top:-.2cqi;opacity:0;font-weight:400;font-size:4cqi;color:#ff4f8b;-webkit-text-stroke:.5cqi #fff;paint-order:stroke fill}
+.stage-wallet .sw-pop.sw-pop-on{animation:sw-pop 1.8s ease-out forwards}
+@keyframes sw-pop{0%{opacity:0;transform:translateY(1.5cqi) scale(.6)}15%{opacity:1;transform:translateY(0) scale(1.15)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-3cqi)}}
+
+/* other programmes: one compact row (chip, balance, minutes) so the show's own heading stays clear */
+.broadcast.look-boxroom:not(.landscape):not([data-programme=chat]):not([data-programme=music]) .stage-wallet{right:auto;max-width:72%;padding:.5cqi 1.6cqi}
+.broadcast.look-boxroom:not(.landscape):not([data-programme=chat]):not([data-programme=music]) .stage-wallet :is(.sw-bar,.sw-sub){display:none}
+.broadcast.look-boxroom:not(.landscape):not([data-programme=chat]):not([data-programme=music]) .stage-wallet .sw-top{font-size:2.8cqi}

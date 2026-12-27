@@ -1,0 +1,17 @@
+/* 2026-11-20 进房率：舞台大字牌（public/now-strip.js）。推荐流小窗里能看清的只有大字，牌子告诉划到的人她此刻在干嘛。
+   位置：她脚前（舞台 68% 往下），飘屏两条道（58%、63.8%）之下；左右收进 14% 安全区。只在竖屏 look-boxroom 显示。 */
+.now-strip{display:none}
+.broadcast.look-boxroom:not(.landscape) .now-strip:not([hidden]){display:flex}
+.now-strip{position:absolute;left:50%;top:68%;translate:-50% 0;z-index:6;max-width:72%;flex-direction:column;align-items:center;gap:.5cqi;
+  padding:1.1cqi 4.2cqi 1.3cqi;border-radius:3.2cqi;background:linear-gradient(180deg,#123f86,#0a2a5e);border:.75cqi solid #ffe36e;
+  box-shadow:0 1.1cqi 0 #061a3d,0 0 4cqi #0a2a5e66;color:#fff;text-align:center;pointer-events:none;white-space:nowrap;
+  font-family:"ZCOOL KuaiLe","Microsoft YaHei","PingFang SC",sans-serif}
+.now-strip .ns-head{display:block;font-weight:400;color:#ffe36e;line-height:1.12;letter-spacing:.04em;
+  font-size:min(8.4cqi,calc(64cqi / var(--ns-len,4)));text-shadow:0 .5cqi 0 #061a3d}
+.now-strip .ns-sub{display:block;font-size:3.1cqi;line-height:1.2;color:#e8f3ff;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-weight:700}
+.now-strip .ns-dot{position:absolute;left:2.2cqi;top:2.4cqi;width:2cqi;height:2cqi;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 .5cqi #ff4d6d55;display:none;animation:ns-blink 1.2s ease-in-out infinite}
+.now-strip:is([data-kind=sing],[data-kind=dance],[data-kind=theatre],[data-kind=learning]) .ns-dot{display:block}
+.now-strip.ns-in{animation:ns-pop .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes ns-pop{from{scale:.7;opacity:0}to{scale:1;opacity:1}}
+@keyframes ns-blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.now-strip.ns-in,.now-strip .ns-dot{animation:none}}

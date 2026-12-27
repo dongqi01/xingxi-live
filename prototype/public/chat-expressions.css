@@ -1,0 +1,142 @@
+/* 聊天循环片上的表情层（chat-expressions.js，2026-11-18）。
+   2026-11-18 晚换成阿鲸 v2（两头身包子脸）：呆毛尖仍在 41%，但脸更大更低——两颊约 66%–68%、嘴约 67.6%，腮红、叹气、汗滴跟着下移。
+   .chat-marks 铺满 #chat-loop，坐标就是循环片的 9:16 画面（v2 实测，说话那条）：呆毛 x 42%–56%、y 42%–49%，头饰白边顶 49%–52%，头发左右 29%–72%，眼睛约 62%–67%，两颊约 67%–69%，脚底 90.8%。
+   2026-11-19 符号整体随 v2 下移、收窄：look-boxroom 里左边的对话框在循环片坐标约 x<37%、y 43%–52%，头顶上方 y<39% 是盲盒卡和等级条，所以左侧的小件只放在对话框和呆毛之间（x 38%–44%），其余放呆毛右边、头饰右上。
+   动作片段在播时 live-show-layout.css 把 #chat-loop 里除片段以外的都藏起来，这一层也跟着藏。
+   每个符号是一个 .cm 的 SVG：外层 cm-life 管整段的弹出和淡出（时长 --cm-ms 由脚本按表情给），里面的小件各自晃、飘、闪。 */
+.chat-marks{position:absolute;inset:0;pointer-events:none;--cm-ms:3400ms}
+.chat-marks .cm{position:absolute;display:block;height:auto;overflow:visible;filter:drop-shadow(0 .3cqi .45cqi rgba(24,32,84,.32));animation:cm-life var(--cm-ms) cubic-bezier(.3,1.2,.5,1) both}
+/* 只给会动的小件定支点：带 transform 属性的摆位用的 <g> 不能套，否则花瓣、甩出去的汗滴会被摆歪。 */
+:is(.chat-marks,.chat-aura) :is(.cm-wob,.cm-tw,.cm-flash,.cm-rise,.cm-slide,.cm-fling,.cm-throb,.cm-z,.cm-dot,.cm-drift,.cm-spin,.cm-pop){transform-box:fill-box;transform-origin:center}
+@keyframes cm-life{0%{opacity:0;transform:scale(.3)}9%{opacity:1;transform:scale(1.14)}16%{transform:scale(1)}84%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.94) translateY(-5%)}}
+@keyframes cm-fade{0%{opacity:0}14%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.cm-d1{animation-delay:.28s!important}.cm-d2{animation-delay:.56s!important}.cm-d3{animation-delay:.84s!important}.cm-d4{animation-delay:1.1s!important}
+
+/* 字形：问号、Z。深蓝描边和她的发色一致，在浅墙和深发上都看得清。 */
+.cm-glyph{font:900 74px/1 "Arial Rounded MT Bold","Segoe UI","Microsoft YaHei",sans-serif;stroke:#27326b;stroke-width:9px;stroke-linejoin:round;paint-order:stroke}
+.cm-ask{fill:#ffe98a}
+.cm-z{fill:#e3e9ff;stroke-width:5px;opacity:0;animation:cm-zfloat 2.2s ease-out infinite}
+.cm-z1{font-size:17px}.cm-z2{font-size:22px}.cm-z3{font-size:28px}
+@keyframes cm-zfloat{0%{opacity:0;transform:translate(-3px,5px) scale(.6)}25%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translate(4px,-7px) scale(1.08)}}
+
+/* 疑问：头的右上方，弹出来以后左右晃两下。 */
+.cm-question{left:62%;top:41.8%;width:11%;transform-origin:25% 85%}
+.cm-wob{animation:cm-wob 1.15s ease-in-out .4s 2}
+@keyframes cm-wob{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}70%{transform:rotate(9deg)}}
+
+/* 星星：眼睛一亮（头顶两侧四颗）和得意（右上一颗大的，闪一下）。 */
+.cm-star{fill:#fff6b8;stroke:#f0a534;stroke-width:1.3px;stroke-linejoin:round}
+.cm-tw{animation:cm-twinkle .95s ease-in-out infinite}
+@keyframes cm-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.42) rotate(45deg)}}
+.cm-sparkle{left:37.5%;top:37.3%;width:36%}
+.cm-glint{left:64%;top:45%;width:10.5%}
+.cm-flash{animation:cm-flash 1.3s cubic-bezier(.2,.8,.3,1) both,cm-twinkle 1s ease-in-out 1.3s infinite}
+@keyframes cm-flash{0%{transform:scale(0) rotate(-90deg)}35%{transform:scale(1.35) rotate(0)}55%{transform:scale(.9) rotate(20deg)}100%{transform:scale(1) rotate(0)}}
+
+/* 爱心：从头的右侧一颗接一颗往上飘。 */
+.cm-hearts{left:65%;top:40%;width:15.5%}
+.cm-heart{fill:#ff7fa9;stroke:#fff;stroke-width:2.4px;stroke-linejoin:round;paint-order:stroke}
+.cm-rise{opacity:0;animation:cm-rise 1.7s ease-out infinite}
+@keyframes cm-rise{0%{opacity:0;transform:translateY(7px) scale(.5)}22%{opacity:1;transform:translateY(2px) scale(1)}70%{opacity:1}100%{opacity:0;transform:translateY(-13px) scale(1.05)}}
+
+/* 汗滴：害羞是右额角一颗慢慢滑下来；慌张是右边甩出三颗、左边三道惊讶线。 */
+.cm-halo{fill:#fff;stroke:#fff;stroke-width:4.4px;stroke-linejoin:round}
+.cm-drop{fill:#a6daff;stroke:#4a8fd8;stroke-width:1.5px;stroke-linejoin:round}
+.cm-shine{fill:none;stroke:#fff;stroke-width:1.8px;stroke-linecap:round}
+.cm-sweat{left:66%;top:52%;width:4.6%}
+.cm-slide{animation:cm-slide var(--cm-ms) ease-in both}
+@keyframes cm-slide{0%,18%{transform:translateY(-3px)}100%{transform:translateY(9px)}}
+.cm-panic{left:38.2%;top:41.2%;width:30%}
+.cm-fling{opacity:0;animation:cm-fling .85s ease-out infinite}
+@keyframes cm-fling{0%{opacity:0;transform:translateY(8px) scale(.6)}25%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(1)}}
+.cm-shock-halo,.cm-shock{fill:none;stroke-linecap:round}
+.cm-shock-halo{stroke:#fff;stroke-width:6.5px}
+.cm-shock{stroke:#ffab2e;stroke-width:3.6px}
+
+/* 怒气：右额角的十字青筋，一下一下地鼓。 */
+.cm-anger{left:60%;top:48.5%;width:9%}
+.cm-vein-halo,.cm-vein{fill:none;stroke-linecap:round}
+.cm-vein-halo{stroke:#fff;stroke-width:7px}
+.cm-vein{stroke:#ff4b5c;stroke-width:3.8px}
+.cm-throb{animation:cm-throb .55s ease-in-out infinite}
+@keyframes cm-throb{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+/* 委屈：头的左上方垂下几道阴影线，一道一道画出来。 */
+/* 线后面是蓝色海窗，靛蓝的线会融进去：加一圈白边。 */
+.chat-marks .cm-gloom{left:39.5%;top:50.5%;width:17%;filter:drop-shadow(0 0 .22cqi #fff) drop-shadow(0 0 .22cqi #fff) drop-shadow(0 .3cqi .45cqi rgba(24,32,84,.32))}
+.cm-rain{fill:none;stroke:#454f9e;stroke-width:2.8px;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:cm-draw .5s ease-out forwards}
+@keyframes cm-draw{to{stroke-dashoffset:0}}
+
+/* 打瞌睡：三个 Z 由小到大往右上飘。 */
+.cm-sleep{left:62%;top:38%;width:17%}
+
+/* 无语：三个点一个一个冒出来。 */
+.cm-dots{left:59%;top:46%;width:13%}
+.cm-dot{fill:#27326b;stroke:#fff;stroke-width:2.6px;paint-order:stroke;opacity:0;animation:cm-dot .4s cubic-bezier(.3,1.5,.5,1) .15s forwards}
+@keyframes cm-dot{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+
+/* 叹气：嘴边一小团气往右下飘散。 */
+.cm-sigh{left:56.5%;top:67.8%;width:11%}
+.cm-puff{fill:#f6f8ff;stroke:#b7c1ee;stroke-width:1.4px;stroke-linejoin:round}
+.cm-drift{animation:cm-drift var(--cm-ms) ease-out both}
+@keyframes cm-drift{0%{transform:translate(-9px,-4px) scale(.55)}100%{transform:translate(9px,4px) scale(1.12)}}
+
+/* 小花：开心时头顶两侧冒四朵，慢慢转。 */
+.cm-flowers{left:37%;top:37.8%;width:34%}
+.cm-petal{stroke:#fff;stroke-width:.9px}
+.cm-pink{fill:#ffb1ce}.cm-cream{fill:#fff0b0}.cm-white{fill:#fff;stroke:#ffc9dc}
+.cm-pistil{fill:#ffcf4a;stroke:#fff;stroke-width:.8px}
+.cm-spin{opacity:0;animation:cm-bloom .5s cubic-bezier(.3,1.5,.5,1) forwards,cm-turn 3.2s linear infinite}
+@keyframes cm-bloom{0%{opacity:0;scale:.2}100%{opacity:1;scale:1}}
+@keyframes cm-turn{to{transform:rotate(360deg)}}
+
+/* 晕：三颗星绕着呆毛转圈（SVG 自带的 animateMotion）。 */
+.cm-dizzy{left:39%;top:41.5%;width:22%}
+
+/* 腮红：两颊各一团加三道斜线。只淡入淡出，不缩放、不带投影。
+   只在「说话」那条循环片上出：那条里头几乎不动（左右 ±0.6%）；待机和在想那两条里她会歪头、凑近，腮红会贴到脸外面（播主 2026-11-18 截图指出）。 */
+.chat-marks .cm-blush{left:36.3%;top:66.3%;width:27.6%;filter:none;animation-name:cm-fade;animation-timing-function:ease-in-out}
+.broadcast:not([data-chat-mood=talk]) .chat-marks .cm-blush{display:none}
+.cm-cheek{fill:url(#cm-blush-fill)}
+.cm-hatch{fill:none;stroke:#ff6f91;stroke-width:1.5px;stroke-linecap:round;opacity:.7}
+
+/* 身体反应：只动人物（循环片的 video 和它的镜像画布），房间不动。支点在脚底，幅度很小，播完回到原位。
+   三条循环同时套同一个动画，切到说话那条时不跳。符号层跟着套同一个动画：人物晃的时候符号和腮红跟着走，不留在原地。 */
+.broadcast[data-chat-react] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){transform-origin:50% 90.8%}
+.broadcast[data-chat-react=tilt] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){animation:cr-tilt 2.8s ease-in-out both}
+.broadcast[data-chat-react=startle] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){animation:cr-startle .9s ease-out both}
+.broadcast[data-chat-react=huff] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){animation:cr-huff .9s linear both}
+.broadcast[data-chat-react=bounce] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){animation:cr-bounce 1.3s ease-in-out both}
+.broadcast[data-chat-react=droop] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){animation:cr-droop 3.4s ease-in-out both}
+.broadcast[data-chat-react=sway] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){animation:cr-sway 3.2s ease-in-out both}
+.broadcast[data-chat-react=proud] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){animation:cr-proud 2.4s ease-in-out both}
+.broadcast[data-chat-react=perk] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){animation:cr-perk 1.1s ease-out both}
+.broadcast[data-chat-react=wobble] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){animation:cr-wobble 3s ease-in-out both}
+@keyframes cr-tilt{0%,100%{transform:rotate(0)}22%,70%{transform:rotate(2.4deg)}}
+@keyframes cr-startle{0%,100%{transform:scale(1)}14%{transform:scale(.972,1.05)}34%{transform:scale(1.02,.976)}56%{transform:scale(.993,1.012)}}
+@keyframes cr-huff{0%,100%{transform:translateX(0)}10%{transform:translateX(-.55%)}25%{transform:translateX(.55%)}40%{transform:translateX(-.45%)}55%{transform:translateX(.45%)}70%{transform:translateX(-.25%)}85%{transform:translateX(.2%)}}
+@keyframes cr-bounce{0%,100%{transform:scale(1)}15%{transform:scale(1.015,.976)}32%{transform:scale(.986,1.034)}50%{transform:scale(1.012,.981)}68%{transform:scale(.99,1.022)}84%{transform:scale(1.004,.995)}}
+@keyframes cr-droop{0%,100%{transform:scale(1) rotate(0)}25%,75%{transform:scale(1.006,.978) rotate(.7deg)}}
+@keyframes cr-sway{0%,100%{transform:rotate(0)}20%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}80%{transform:rotate(-1deg)}}
+@keyframes cr-proud{0%,100%{transform:rotate(0) scale(1)}20%,70%{transform:rotate(-1.6deg) scale(1.012)}}
+@keyframes cr-perk{0%,100%{transform:scale(1)}18%{transform:scale(.985,1.036)}40%{transform:scale(1.01,.99)}}
+@keyframes cr-wobble{0%,100%{transform:rotate(0)}15%{transform:rotate(2.2deg)}35%{transform:rotate(-1.8deg)}55%{transform:rotate(1.3deg)}75%{transform:rotate(-.7deg)}}
+/* 氛围特效（mountChatAura）：跟着动作片段出，整层铺满 9:16 画面，小件都摆在人物两侧和头顶上方，不贴脸。
+   片段开头半秒还是待机姿势，所以晚 0.45 秒淡入；片段 6 秒，特效 4.6 秒，赶在片段收回站姿前淡出。
+   动作片段在播时 live-show-layout.css 把 #chat-loop 里别的都藏起来，这一层除外。 */
+.chat-aura{position:absolute;inset:0;pointer-events:none}
+.chat-aura .ca{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .3cqi .45cqi rgba(24,32,84,.3));opacity:0;animation:ca-life 4.6s ease-in-out .45s both}
+@keyframes ca-life{0%{opacity:0}9%{opacity:1}82%{opacity:1}100%{opacity:0}}
+.ca-orb{opacity:0}.ca-rose{fill:#ffc4d8}.ca-gold{fill:#ffe9a8}
+.chat-aura .ca-warm{filter:drop-shadow(0 0 .5cqi rgba(255,214,228,.9))}
+.chat-aura .ca-gloom{filter:drop-shadow(0 0 .22cqi #fff) drop-shadow(0 0 .22cqi #fff)}
+/* 这一层的画布比符号层的小画布大，线要画细一点才和符号层一样粗。 */
+.chat-aura .cm-rain{stroke-width:1.5px}.chat-aura .cm-shock{stroke-width:2.4px}.chat-aura .cm-shock-halo{stroke-width:4.4px}
+.cm-pop{animation:cm-pop .5s cubic-bezier(.3,1.6,.5,1) both,cm-wob 1.15s ease-in-out .6s 2}
+@keyframes cm-pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+/* 系统关了动画：符号照出（只淡入淡出），里面的小件不动，身体反应不做。 */
+@media(prefers-reduced-motion:reduce){
+ .chat-marks .cm{animation-name:cm-fade}
+ .chat-marks .cm *,.chat-aura .ca *{animation:none!important;opacity:1;stroke-dashoffset:0}
+ .broadcast[data-chat-react] .chat-loop>:is(video,canvas.vc-mirror,.chat-marks){animation:none}
+}

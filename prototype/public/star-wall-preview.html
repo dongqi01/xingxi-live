@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深海星光墙 · 预览</title>
+<link rel="stylesheet" href="/star-wall.css?v=5">
+<style>
+  @font-face{font-family:"ZCOOL KuaiLe";src:url("/fonts/ZCOOLKuaiLe-Regular.ttf")}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#041525;color:#e6f4ff;font-family:"Microsoft YaHei",sans-serif;display:flex;gap:24px;align-items:flex-start;justify-content:center;padding:20px}
+  .stage{position:relative;width:min(432px,calc((100vh - 40px) * 9 / 16));aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0a3b66 url("/art/boxroom-sea-v1.webp") center/cover;box-shadow:0 14px 48px rgba(0,0,0,.55)}
+  .stage.guides::after{content:"";position:absolute;inset:0;z-index:90;pointer-events:none;
+    background:linear-gradient(90deg,rgba(255,80,80,.18) 0 11%,transparent 11% 89%,rgba(255,80,80,.18) 89% 100%),
+      linear-gradient(180deg,rgba(255,200,80,.14) 0 9.5%,transparent 9.5% 70%,rgba(255,80,80,.2) 70% 100%);
+    border-top:1px dashed rgba(255,210,100,.45)}
+  .panel{width:300px;display:flex;flex-direction:column;gap:10px}
+  .panel h1{font-size:18px;margin:0 0 2px;color:#ffe69b}
+  .panel p{font-size:13px;line-height:1.6;color:#a9cbe0;margin:0}
+  button{padding:10px 12px;border-radius:10px;border:1px solid #2f6f99;background:#0f3653;color:#e6f4ff;font-size:14px;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+  button:hover,button.active{background:#19537d;border-color:#7ce8ff}
+  label.check{font-size:13px;color:#bde3fa;display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:2px}
+  .say{min-height:68px;padding:10px 12px;border-radius:10px;background:#09263c;border:1px solid rgba(120,210,255,.22);font-size:14px;line-height:1.6}
+  .say b{color:#ffd76a}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="panel">
+  <h1>深海星光墙 · 圣殿星盘版</h1>
+  <p>点击切换展示时机，下方是阿鲸同步播报的感谢词。正式直播间仅在聊天时段出现，自动收起。</p>
+  <button data-mode="real">⑤ 真实数据（全部场次送礼粉丝 + 真实头像）</button>
+  <button data-mode="tour">① 满编 33 人巡展（每 15 分钟空闲 10 秒）</button>
+  <button data-mode="focus">② 观众发「星光墙 / 我在哪」（圣殿聚光放大）</button>
+  <button data-mode="arrive">③ 送礼：彗星从左下深海跃入星位爆星</button>
+  <button data-mode="few">④ 只有 3 位送礼海友时的对称排布</button>
+  <button data-mode="off">收起星光墙</button>
+  <label class="check"><input type="checkbox" id="guides"> 显示 9:20 手机裁边与底部评论安全线</label>
+  <div class="say" id="say">阿鲸：……</div>
+</div>
+<script type="module">
+import {buildStarWall, renderStarWall, starWallTourLine, starWallFocusLine, starWallArriveLine} from '/star-wall.js?v=5';
+const pfps = ['l1-7','e1-1','c1-1','e2-1','c2-1','e3-1','c3-1','l10-1','c4-1','e4-1','c5-1','c6-1','e5-3','c7-1','c8-1','e6-1','l11-1','c9-2','e7-6','c10-2','e8-1','c11-1','c12-1','e9-1','c13-1','c14-1','l12-2'];
+const names = ['金小鱼','岛一','紫檀七七','可可布呜','啊派','空心人','小幸','鲸小汐','海盐柠檬','星星眨眼','凉音','张小满','阿杰','小林','南风','布丁','月半','松果','七七','水母君','晚风','豆豆','听海','白桃','汽水','小鹿','阿森','橘子','鱼丸','栗子','雪糕','海苔','云朵'];
+const points = [620, 230, 180, 96, 60, 52, 40, 30, 24, 18, 15, 12, 11, 10, 9, 8, 7, 6, 5, 5, 4, 4, 3, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1];
+const all = names.map((name, i) => ({key: 'k' + i, name, points: points[i], ...(i % 4 !== 3 ? {pfp: pfps[i % pfps.length]} : {})}));
+const stream = new Set(['k1', 'k4', 'k9', 'k20']);
+const stage = document.getElementById('stage'), say = document.getElementById('say'), guides = document.getElementById('guides');
+let handle = null, serial = 0;
+guides.addEventListener('change', () => stage.classList.toggle('guides', guides.checked));
+function show(mode) {
+  document.querySelectorAll('button[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  const line = text => { say.innerHTML = text ? `阿鲸：<b>${text}</b>` : '阿鲸：……'; };
+  if (mode === 'real') {
+    fetch('/api/star-wall').then(r => r.json()).then(data => {
+      const entries = (data.items || []).map(i => ({key: i.viewerKey, name: i.name, points: i.points, avatar: i.avatar, pfp: i.pfp}));
+      if (!entries.length) { line('（当前服务还没有送礼记录）'); return; }
+      const w = buildStarWall(entries, {serial: ++serial});
+      handle = renderStarWall(stage, w.model, handle);
+      const avatarCount = entries.filter(e => e.avatar).length, pfpCount = entries.filter(e => !e.avatar && e.pfp).length;
+      line(starWallTourLine(w.model.items.filter(i => i.ring <= 1).slice(0, 3).map(i => i.name)) + `（共 ${entries.length} 位送礼粉丝：${avatarCount} 位真实头像${pfpCount ? `、${pfpCount} 位盲盒头像` : ''}）`);
+    }).catch(() => line('（读不到真实数据）'));
+    return;
+  }
+  if (mode === 'off') { handle = renderStarWall(stage, null, handle); line(''); return; }
+  if (mode === 'few') { const w = buildStarWall(all.slice(0, 3), {stream, serial: ++serial}); handle = renderStarWall(stage, w.model, handle); line(starWallTourLine(all.slice(0, 3).map(e => e.name))); return; }
+  if (mode === 'tour') { const w = buildStarWall(all, {stream, serial: ++serial}); handle = renderStarWall(stage, w.model, handle); line(starWallTourLine(w.model.items.filter(i => i.ring <= 1).slice(0, 3).map(i => i.name))); return; }
+  if (mode === 'focus') { const w = buildStarWall(all, {stream, focus: 'k5', mode: 'focus', serial: ++serial}); handle = renderStarWall(stage, w.model, handle); line(starWallFocusLine('空心人', w.places.get('k5'))); return; }
+  if (mode === 'arrive') {
+    const before = buildStarWall(all).places.get('k9');
+    const after = all.map(e => e.key === 'k9' ? {...e, points: 52} : e);
+    const w = buildStarWall(after, {stream, arrive: 'k9', mode: 'arrive', serial: ++serial});
+    handle = renderStarWall(stage, w.model, handle); line(starWallArriveLine('星星眨眼', before, w.places.get('k9')));
+  }
+}
+document.querySelectorAll('button[data-mode]').forEach(b => b.addEventListener('click', () => show(b.dataset.mode)));
+const initialMode = new URLSearchParams(location.search).get('mode') || 'real';
+if (new URLSearchParams(location.search).get('guides') === '1') { guides.checked = true; stage.classList.add('guides'); }
+show(initialMode);
+</script>
+</body>
+</html>

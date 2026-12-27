@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate"><head><meta name="google" content="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阿鲸 · 表情验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#eaf0f3;color:#153349;font:14px/1.6 "Microsoft YaHei",sans-serif}main{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start}h1{font-size:22px;margin-top:0}label{display:block;margin:12px 0}button{font:inherit;padding:8px 10px;background:#174f66;color:white;border:0;border-radius:5px;cursor:pointer;text-align:left}button small{display:block;opacity:.75;font-size:11px}button.on{background:#c2562c}#faces,#moves{display:grid;grid-template-columns:1fr 1fr;gap:6px}h2{font-size:15px;margin:16px 0 6px}#viewport{width:405px;max-width:100%;aspect-ratio:9/16;position:relative;background:#08263c}iframe{display:block;width:100%;height:100%;border:0}.note{color:#466173}#status{font-weight:bold}@media(max-width:760px){main{grid-template-columns:1fr}body{padding:12px}}
+</style></head><body><main><section><h1>阿鲸 · 表情验收</h1><p class="note">右边就是直播的观众页。本页只发本地样例帧，不开播、不调模型、不生成语音。点一个表情，看头边的符号、腮红和身体反应；约 4 秒后自动回到平静脸。按钮下面写着「片段」的表情有专属动作片段（6 秒，脸和身体真的变），点了播的是片段，人物两侧同时飘它配的氛围特效（爱心、星星、小花、问号……）。同一个表情有两条片段时轮流播。这里不限次数；正式直播里同一种符号说话时 12 秒、安静时 40 秒只出一次，同一条片段 45 秒只播一次，一条片段播完 8 秒内表情再换也不播片段（改出符号）。腮红只在「说话中」出。</p>
+<label><input id="speaking" type="checkbox"> 说话中（切到说话的循环片）</label>
+<div id="faces"></div><h2>回复里做的动作</h2><div id="moves"></div><p id="status">正在加载预览</p><p class="note">动作片段播放时不出符号；唱歌、跳舞、才艺片段、加餐特写、盲盒变身时也不出。</p></section>
+<section id="viewport"><iframe id="preview" title="直播观众页预览" src="/broadcast.html?preview=1&amp;markcheck=1"></iframe></section></main>
+<script type="module">
+import {EXPRESSION_MARKS} from './chat-expressions.js';
+import {CHAT_GESTURES,gesturesForExpression} from './chat-gestures.js';
+import {auraFor} from './chat-expressions.js';
+const $=id=>document.getElementById(id);
+const NAMES={E02:'无语',E03:'生气',E04:'害羞',E05:'得意',E06:'累了',E07:'慌张',E08:'委屈',E09:'大笑',E10:'打瞌睡',E12:'温柔',E13:'疑问',E14:'开心',E15:'眼睛一亮',E16:'心动',E17:'晕'};
+const MARKS={dots:'省略号',anger:'怒气',sweat:'汗滴',glint:'一闪',sigh:'叹气',panic:'惊讶线和汗',gloom:'阴影线',flowers:'小花',sleep:'Zzz',question:'问号',sparkle:'星星',hearts:'爱心',dizzy:'转圈星'};
+const REACTS={huff:'抖',sway:'左右晃',proud:'后仰',droop:'蔫一下',startle:'一缩一弹',bounce:'弹两下',tilt:'歪身',perk:'一挺',wobble:'晃晕'};
+let expression='E01',action='idle',serial=1,ready=false,timer=null;
+const AURAS={hearts:'爱心',flutter:'小爱心',sparkles:'星星',glint:'一闪',flowers:'小花',question:'问号',shock:'感叹号',panic:'汗滴和惊讶线',zzz:'Zzz',dots:'省略号',anger:'怒气',gloom:'阴影线',warm:'暖光'};
+const fx=clip=>auraFor(clip.id)?`（${AURAS[auraFor(clip.id)]||auraFor(clip.id)}）`:'';
+// 和直播通道清洗后的聊天帧同样的形状（lib/live-hub.mjs 的 sanitizeBroadcastFrame）。
+const pose=()=>({actionId:action,expressionId:expression,time:0,actionElapsed:0,actionSerial:serial,actionPaused:false,phase:'idle',speaking:$('speaking').checked,sleeping:false,atDesk:false,chewing:false,eyes:{},brows:{},cheeks:{},mouth:{shape:'closed'},faceSmile:0,headDrop:0,props:{calculator:{},letter:{},money:{},box:{},desk:{},bowl:{},chopsticks:{},coffee:{},microphone:{visible:false,hand:'right',hold:0}},effects:{spout:{active:false,burstId:0,amount:0,particles:[]}}});
+function publish(){if(!ready)return;$('preview').contentWindow?.postMessage({type:'ajing-preview-frame',frame:{programme:'chat',avatarMode:'illustration',who:'阿鲸 · 表情验收',subtitle:expression==='E01'?'点左边的表情看效果。':`${NAMES[expression]}（${expression}）`,subtitleOffset:null,caption:'本地表情验收样例',pose:pose()}},location.origin);}
+function mark(){for(const b of $('faces').children)b.classList.toggle('on',b.dataset.id===expression);for(const b of $('moves').children)b.classList.toggle('on',b.dataset.action===action);}
+function move(id){clearTimeout(timer);expression='E01';action=id;serial++;mark();publish();timer=setTimeout(()=>{action='idle';mark();publish();},6400);}
+function play(id){clearTimeout(timer);action='idle';expression=id;serial++;mark();publish();timer=setTimeout(()=>{expression='E01';mark();publish();},gesturesForExpression(id).length?6400:EXPRESSION_MARKS[id].ms+400);}
+for(const [id,plan] of Object.entries(EXPRESSION_MARKS)){
+  const b=document.createElement('button');b.type='button';b.dataset.id=id;
+  const clips=gesturesForExpression(id).map(c=>c.title+fx(c));
+  const parts=(clips.length?['片段：'+clips.join(' / '),'间隔内改出：'+(plan.mark?MARKS[plan.mark]:'腮红')]:[plan.mark?MARKS[plan.mark]:'',plan.blush?'腮红（说话时）':'',plan.react?REACTS[plan.react]:'']).filter(Boolean).join(' · ');
+  b.append(`${NAMES[id]} ${id}`);const s=document.createElement('small');s.textContent=parts;b.append(s);
+  b.onclick=()=>play(id);$('faces').append(b);
+}
+for(const clip of CHAT_GESTURES)if(clip.actions.length){
+  const b=document.createElement('button');b.type='button';b.dataset.action=clip.actions[0];
+  b.append(clip.title);const s=document.createElement('small');s.textContent=[clip.quiet?'闭嘴的，只在没说话时播':'',fx(clip)?'特效'+fx(clip):''].filter(Boolean).join(' · ')||'不配特效';b.append(s);
+  b.onclick=()=>move(clip.actions[0]);$('moves').append(b);
+}
+function loaded(){try{if(new URL($('preview').contentWindow.location.href).pathname!=='/broadcast.html')return;}catch{return;}ready=true;$('status').textContent='预览已载入，点表情看效果';publish();}
+setInterval(publish,100);$('preview').addEventListener('load',loaded);
+if($('preview').contentDocument?.readyState==='complete')loaded();
+</script></body></html>

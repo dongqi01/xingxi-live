@@ -1,0 +1,13 @@
+{
+  "package": "@pixiv/three-vrm",
+  "version": "3.5.5",
+  "registry": "https://registry.npmjs.org",
+  "archiveUrl": "https://registry.npmjs.org/@pixiv/three-vrm/-/three-vrm-3.5.5.tgz",
+  "integrity": "sha512-RPXy7jYAXs704NIpZlosB0U2ENu21G9DrqGWdQgRe8dShaCo1ugpj+6BVPRCy91nt+MPMA96j5rbsSzEl0HlQA==",
+  "license": "MIT",
+  "sourceSha256": "bfc0f3bd49ee5b706b3055d366759e881f20dee32be344c4c8f586600f223434",
+  "vendoredSha256": "e6d4f0625d9a45c013a3604f0690c9ad080e99a49f84e9b1f8361d220651b6e7",
+  "patch": "Only replace external bare three imports with ./three.module.js to share the existing r180 runtime.",
+  "peerThree": ">=0.137",
+  "localThree": "0.180.0"
+}

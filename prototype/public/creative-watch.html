@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head><meta name="google" content="notranslate">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>创意观察站 · 阿鲸工作室</title>
+  <link rel="stylesheet" href="/creative-watch.css">
+</head>
+<body>
+  <a class="skip-link" href="#ideas">跳到创意列表</a>
+  <header class="site-header page-width">
+    <a class="brand" href="/" aria-label="阿鲸工作台"><span class="brand-mark" aria-hidden="true">≈</span><span>鲸隙<small>AJING CREATIVE STUDIO</small></span></a>
+    <a class="back-link" href="/">返回工作台 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="page-width">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">IDEA OBSERVATORY <span></span> 创意观察站</p>
+        <h1 id="page-title">把好灵感，<br>变成阿鲸的下一场好戏。</h1>
+        <p class="hero-description">从原帖线索到角色改编。看清查到了什么，也看清距离真正上台，还差哪一步。</p>
+        <div class="hero-tags"><span>X · @kenzoma1995</span><span>各平台手动调研素材</span><span>候选创意 ≠ 已具备才艺</span></div>
+      </div>
+      <aside class="latest-check" aria-label="最近来源检查">
+        <span class="small-label">最近一次来源检查</span>
+        <p id="overall-status" class="overall-status" role="status" aria-live="polite">正在读取本地记录…</p>
+        <p id="latest-at" class="latest-at">尚未取得检查时间</p>
+        <p id="overall-description" class="check-description">页面刷新只读取本地结果，不会发起来源采集。</p>
+        <button type="button" id="refresh" class="refresh-button"><span aria-hidden="true">↻</span><span id="refresh-label">刷新本地结果</span></button>
+        <p class="refresh-note">每分钟更新页面记录 · 不自动播放或下载媒体</p>
+      </aside>
+    </section>
+
+    <div id="load-notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="overview" aria-label="创意整理概况">
+      <div><span>已收录线索</span><strong id="total-count">—</strong><small>包含尚未提炼的原帖</small></div>
+      <div><span>已有改编方案</span><strong id="adapted-count">—</strong><small>仍需制作与验收</small></div>
+      <div><span>制作 / 审片阶段</span><strong id="production-count">—</strong><small>不代表已经可以上台</small></div>
+    </section>
+
+    <section id="featured" class="featured" aria-labelledby="featured-title" hidden>
+      <div class="featured-index" aria-hidden="true">01</div>
+      <div class="featured-copy"><p class="eyebrow">优先评估 · 策划参考</p><h2 id="featured-title"></h2><p id="featured-hook"></p><span id="featured-proof" class="featured-proof"></span></div>
+      <button type="button" id="featured-open" class="outline-button">查看改编方案 <span aria-hidden="true">↓</span></button>
+    </section>
+
+    <section class="sources-section" aria-labelledby="sources-title">
+      <div class="section-heading"><div><p class="eyebrow">SOURCE CHECK</p><h2 id="sources-title">来源检查</h2></div><p>覆盖范围指本轮检查，<br class="desktop-break">不代表看完账号全部历史。</p></div>
+      <div id="sources" class="source-grid"><p class="muted">正在读取来源状态…</p></div>
+    </section>
+
+    <section id="ideas" class="ideas-section" aria-labelledby="ideas-title">
+      <div class="section-heading"><div><p class="eyebrow">THE IDEA SHELF</p><h2 id="ideas-title">值得带回工作室的灵感</h2></div><p id="result-count" class="result-count">等待本地记录</p></div>
+      <div class="filter-panel">
+        <div id="categories" class="category-filters" role="group" aria-label="按创意分类筛选"></div>
+        <div class="filter-fields">
+          <label class="search-field"><span>搜索创意</span><input id="search" type="search" maxlength="100" placeholder="标题、改编方案、拟定口令…" autocomplete="off"></label>
+          <label><span>来源平台</span><select id="platform-filter"><option value="all">全部平台</option><option value="x">X</option><option value="bilibili">B 站</option><option value="youtube">YouTube</option><option value="douyin">抖音</option><option value="xiaohongshu">小红书</option><option value="web">网页</option></select></label>
+          <label><span>标签</span><select id="tag-filter"><option value="all">全部标签</option></select></label>
+          <label><span>证据层级</span><select id="evidence-filter"><option value="all">全部证据</option><option value="link-only">仅链接线索</option><option value="metadata">文字与元数据</option><option value="frames-reviewed">画面抽样已核查</option><option value="video-reviewed">视频已核查</option></select></label>
+          <label><span>制作阶段</span><select id="stage-filter"><option value="all">全部阶段</option><option value="candidate">候选创意</option><option value="planned">方案阶段</option><option value="in-production">制作中</option><option value="review">待审片</option><option value="rejected">不采用</option></select></label>
+          <label><span>排序</span><select id="sort-order"><option value="score">综合分（四项合计）</option><option value="fit">适配度</option><option value="hook">钩子</option><option value="interaction">互动</option><option value="feasibility">可行性</option><option value="recent">最近收录</option></select></label>
+        </div>
+      </div>
+      <p class="reading-note">证据描述的是原帖核查程度；阶段描述的是阿鲸改编进度。参考分是策划判断，不是平台热度或质量验收。</p>
+      <div id="idea-list" class="idea-grid"></div>
+      <div id="empty-state" class="empty-state" hidden><span class="empty-mark" aria-hidden="true">≈</span><h3 id="empty-title"></h3><p id="empty-description"></p></div>
+      <div class="more-row"><button type="button" id="show-more" class="outline-button" hidden>继续显示</button></div>
+    </section>
+  </main>
+  <footer class="page-width page-footer"><p>只整理灵感与证据，不自动授权素材、不把候选当成已完成节目。</p><p id="snapshot-time">检查时间按本机时区显示</p></footer>
+  <script type="module" src="/creative-watch.js"></script>
+</body>
+</html>

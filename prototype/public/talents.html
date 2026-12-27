@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head><meta name="google" content="notranslate">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>才艺视频管理后台 · 鲸隙工作室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='50'%3E🐳%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/talents.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">跳到视频列表</a>
+  <header class="site-header page-width">
+    <a class="brand" href="/" aria-label="返回阿鲸直播间工作台">
+      <span class="brand-mark" aria-hidden="true">≈</span>
+      <span>鲸隙<small>AJING TALENT STUDIO</small></span>
+    </a>
+    <nav class="header-links" aria-label="后台导航">
+      <a class="back-link" href="/">直播间工作台 <span aria-hidden="true">↗</span></a>
+      <a class="back-link" href="/creative-watch.html">创意观察站 <span aria-hidden="true">↗</span></a>
+      <a class="back-link" href="/review.html">下播复盘 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="page-width">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">TALENT VIDEO CONSOLE <span></span> 才艺视频审片与排播后台</p>
+        <h1 id="page-title">统一看清全部才艺视频，<br>随时屏蔽下架、标注优化与删除。</h1>
+        <p class="hero-description">
+          集中展示当前直播间全部在册才艺短片、点舞 MV、小剧场钢琴、日常常驻底片以及目录冗余文件。勾选屏蔽或标为「待删除」会<strong>立即同步到直播间</strong>，不再被「表演个才艺」、自动轮播或弹幕点播抽中。
+        </p>
+        <div class="hero-tags">
+          <span id="hero-tag-show">「表演个才艺」仅抽 ≥18s 的 5 条 show-*</span>
+          <span>10s 短片仅点名 / 收礼触发</span>
+          <span>支持 9:16 舞台裁切与评论遮挡预览</span>
+        </div>
+      </div>
+      <aside class="hero-actions" aria-label="审片快捷操作">
+        <span class="small-label">本机审片记录状态</span>
+        <p id="sync-status" class="sync-status" role="status" aria-live="polite">正在读取才艺片库与审片记录…</p>
+        <p id="sync-detail" class="sync-detail">审片标注保存在本机 prototype/data/talent-curation.json，跨页实时同步。</p>
+        <div class="action-buttons">
+          <button type="button" id="copy-report" class="primary-button">复制「待优化 / 待删除」清单</button>
+          <button type="button" id="pause-all" class="ghost-button">暂停全部预览</button>
+          <button type="button" id="refresh-all" class="ghost-button">↻ 刷新状态</button>
+        </div>
+        <p id="action-feedback" class="action-feedback" role="status" aria-live="polite"></p>
+      </aside>
+    </section>
+
+    <div id="load-notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="overview" aria-label="才艺视频总览统计">
+      <div><span>在册才艺与节目</span><strong id="stat-active-total">—</strong><small id="stat-active-sub">8 才艺 · 5 舞蹈MV · 2 小剧场</small></div>
+      <div><span>「来个才艺」轮播池</span><strong id="stat-random-pool">—</strong><small>≥18s 精品才艺启用数</small></div>
+      <div><span>当前直播启用</span><strong id="stat-enabled">—</strong><small>观众可点播或自动触发</small></div>
+      <div data-tone="muted"><span>已从直播屏蔽</span><strong id="stat-disabled">—</strong><small>直播间已即时停播</small></div>
+      <div data-tone="warn"><span>标注「待优化」</span><strong id="stat-optimize">—</strong><small>需重拍 / 修音画 / 调构图</small></div>
+      <div data-tone="danger"><span>标注「待删除」</span><strong id="stat-delete">—</strong><small>自动从直播间屏蔽</small></div>
+    </section>
+
+    <section class="rules-strip" aria-label="直播间才艺触发规则速查">
+      <div class="rule-item">
+        <strong>① 精品才艺 <code id="rule-show-count">show-*（5 条，20–30s）</code></strong>
+        <p>发「表演个才艺 / 来个才艺 / 整个活」及每 150 秒冷场自动轮播<strong>只会从这 <span id="rule-show-inline">5</span> 条里抽</strong>（45 秒总间隔、10 分钟同片不重播）。</p>
+      </div>
+      <div class="rule-item">
+        <strong>② 10 秒短才艺 <code id="rule-clip-count">clip-*（3 条，~10s）</code></strong>
+        <p>因时长 &lt;18 秒<strong>不进随机才艺池</strong>；仅在观众按片名点播（催喝水、房东催租）或收到礼物自动谢礼（比心谢礼）时触发。</p>
+      </div>
+      <div class="rule-item">
+        <strong>③ 点舞 MV <code>film-*</code>（5 支）与小剧场（2 段）</strong>
+        <p>点舞 MV 只在送礼后解锁：爱你哟（52钻）或心愿池满池放阿鲸两支，520钻+ 献舞放汐姐三支；免费弹幕「跳个舞」只回一段短才艺，不放 MV；「片场 一掌开工」「弹钢琴」单独点名触发。</p>
+      </div>
+      <div class="rule-item">
+        <strong>④ 常驻底片（4 条）与未引用文件</strong>
+        <p>唱歌握麦与聊天三态（待机/在想/说话）是直播间常驻背景人物层；未引用文件是 <code>public/theatre/</code> 里被新版本替代的旧文件。</p>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-section" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">UNIFIED VIDEO REVIEW</p>
+          <h2 id="catalog-title">全部视频预览与审片台</h2>
+        </div>
+        <div class="framing-controls">
+          <label class="toggle-pill">
+            <input type="checkbox" id="stage-framing" checked>
+            <span>模拟直播间 9:16 舞台裁切与安全区参考线</span>
+          </label>
+          <p id="result-count" class="result-count">正在载入…</p>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div id="category-tabs" class="category-tabs" role="group" aria-label="按视频类别筛选"></div>
+        <div class="filter-fields">
+          <label class="search-field">
+            <span>搜索视频</span>
+            <input id="search-input" type="search" maxlength="100" placeholder="搜索片名、ID、触发词、文件名或问题备注…" autocomplete="off">
+          </label>
+          <label>
+            <span>触发池 / 分组</span>
+            <select id="pool-filter">
+              <option value="all">全部触发场景</option>
+              <option value="random-show">★「表演个才艺」&amp; 150s 自动轮播池</option>
+              <option value="dance">dance · 舞蹈类才艺 / MV</option>
+              <option value="nag">nag · 叮嘱 / 哄睡 / 干饭 / 下班</option>
+              <option value="duo">duo · 双人互动梗</option>
+              <option value="cute">cute · 可爱氛围</option>
+              <option value="gag">gag · 搞笑短梗（含点赞目标）</option>
+              <option value="thanks">thanks · 礼物比心谢礼</option>
+              <option value="signoff">signoff · 下班收工闪身步</option>
+            </select>
+          </label>
+          <label>
+            <span>审片与启用状态</span>
+            <select id="decision-filter">
+              <option value="all">全部状态</option>
+              <option value="enabled">🟢 直播启用中</option>
+              <option value="disabled">🚫 已从直播屏蔽</option>
+              <option value="optimize">🛠️ 待优化</option>
+              <option value="delete">🗑️ 待删除</option>
+              <option value="keep">✓ 保留</option>
+              <option value="noted">📝 已写问题备注</option>
+            </select>
+          </label>
+          <label>
+            <span>排序方式</span>
+            <select id="sort-order">
+              <option value="catalog">默认片库顺序</option>
+              <option value="review-first">待删除 / 待优化优先</option>
+              <option value="duration-desc">时长：从长到短</option>
+              <option value="duration-asc">时长：从短到长</option>
+              <option value="size-desc">文件体积：从大到小</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="video-grid" class="video-grid"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <span class="empty-mark" aria-hidden="true">≈</span>
+        <h3 id="empty-title">没有符合当前筛选条件的视频</h3>
+        <p id="empty-description">可以切换上方分类标签或清空搜索词查看全部才艺视频。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-width page-footer">
+    <p>提示：本后台的「屏蔽」与「待删除」会即时阻断直播间播放，但不会直接删除磁盘上的 MP4/WebM 原文件；确认清单后可批量下架清理或重制替换。</p>
+    <p id="footer-meta">本地离线片库 · prototype/public/theatre/</p>
+  </footer>
+
+  <script type="module" src="/talents.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* 许愿漂流瓶 (2026-11-16, public/wish-bottle-view.js). 7.6 s: glows up in her hands, the note slips in and the cork
+   goes on, rises into the round porthole behind her (about 50% / 37% of the portrait stage), shrinks and drifts off
+   into the sea; bubbles rise where it left, a glint in the glass at the end. Only transform and opacity animate. */
+.wish-stage{position:absolute;inset:0;pointer-events:none;z-index:46;overflow:hidden}
+.wish-stage .wb-bottle{position:absolute;left:50%;top:73%;width:12.5cqi;height:20.8cqi;margin:-10.4cqi 0 0 -6.25cqi;opacity:0;transform-origin:50% 60%;
+  animation:wb-path 7.6s cubic-bezier(.45,.05,.4,1) forwards;will-change:transform,opacity}
+.wish-stage .wb-bottle svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 1.2cqi #fff6c8) drop-shadow(0 .6cqi 1cqi #0b2a4455);
+  animation:wb-rock 1.6s ease-in-out 1.4s infinite alternate}
+.wish-stage .wb-glow{position:absolute;left:50%;top:55%;width:30cqi;height:30cqi;margin:-15cqi 0 0 -15cqi;border-radius:50%;
+  background:radial-gradient(circle,#fff8d6d9 0%,#ffe9a066 32%,#9fdcff33 55%,transparent 70%);animation:wb-glow 2.4s ease-in-out forwards}
+.wish-stage .wb-note{transform:translateY(-34px);opacity:0;animation:wb-note .9s ease-out .7s forwards}
+.wish-stage .wb-cork{transform:translateY(-14px);opacity:0;animation:wb-cork .5s cubic-bezier(.3,1.6,.6,1) 1.6s forwards}
+.wish-stage .wb-bubbles{position:absolute;left:50%;top:66%;width:0;height:0}
+.wish-stage .wb-bubbles i{position:absolute;left:calc((var(--i) - 2.5) * 2.4cqi);top:0;width:calc(1.2cqi + var(--i) * .25cqi);height:calc(1.2cqi + var(--i) * .25cqi);
+  border-radius:50%;border:.3cqi solid #ffffffcc;background:#dff6ff55;opacity:0;animation:wb-bubble 2.6s ease-out calc(2.3s + var(--i) * .18s) forwards}
+.wish-stage .wb-glint{position:absolute;left:58%;top:31%;width:6cqi;height:6cqi;margin:-3cqi 0 0 -3cqi;opacity:0;
+  background:radial-gradient(circle,#fff 0%,#fff9 22%,transparent 60%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  animation:wb-glint 1.1s ease-out 6.2s forwards}
+@keyframes wb-path{
+  0%{opacity:0;transform:translate(0,2cqi) scale(.35)}
+  9%{opacity:1;transform:translate(0,0) scale(1.1)}
+  15%{transform:translate(0,0) scale(1)}
+  30%{transform:translate(0,-1cqi) scale(1)}
+  70%{opacity:1;transform:translate(1cqi,-64cqi) scale(.5) rotate(-8deg)}
+  86%{opacity:.95;transform:translate(6cqi,-69cqi) scale(.3) rotate(10deg)}
+  100%{opacity:0;transform:translate(13cqi,-73cqi) scale(.14) rotate(-6deg)}}
+@keyframes wb-rock{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes wb-glow{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes wb-note{to{transform:translateY(0);opacity:1}}
+@keyframes wb-cork{to{transform:translateY(0);opacity:1}}
+@keyframes wb-bubble{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translateY(-22cqi) scale(1.1)}}
+@keyframes wb-glint{0%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1;transform:scale(1.2) rotate(30deg)}100%{opacity:0;transform:scale(.6) rotate(60deg)}}
+/* The wish card: a wish is longer than a creature's name, so a smaller line keeps it on one or two short lines. */
+.broadcast.look-v35:not(.landscape) .stage-bit[data-kind=wish] .stage-bit-item{font-size:2.7cqi;line-height:1.35;text-wrap:balance}
+.broadcast.look-v35:not(.landscape) .stage-bit[data-kind=wish] .stage-bit-title{color:#2b8fb8}
+/* The 深海连载 card (public/deep-sea-serial.js) shares the long-line style: 「窗台上的小珠子」. */
+.broadcast.look-v35:not(.landscape) .stage-bit[data-kind=serial] .stage-bit-item{font-size:2.7cqi;line-height:1.35;text-wrap:balance}
+.broadcast.look-v35:not(.landscape) .stage-bit[data-kind=serial] .stage-bit-title{color:#6a52b8}
+/* 2026-11-17 深夜信箱电台 card (public/radio-letter.js): the letter's first words on a quiet night-blue line. */
+.broadcast.look-v35:not(.landscape) .stage-bit[data-kind=radio] .stage-bit-title{color:#3a5fb0}
+.broadcast.look-v35:not(.landscape) .stage-bit[data-kind=radio] .stage-bit-item{font-size:3.2cqi}
+.broadcast.look-v35:not(.landscape) .stage-bit[data-kind=radio] .stage-bit-line{font-size:2.3cqi;line-height:1.45;text-wrap:balance;color:#2f4a6b}

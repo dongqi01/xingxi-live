@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate"><head><meta name="google" content="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阿鲸 · 字幕验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#eaf0f3;color:#153349;font:14px/1.6 "Microsoft YaHei",sans-serif}main{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}h1{font-size:22px;margin-top:0}label{display:block;margin:12px 0}select,input,textarea,button{font:inherit}select,input{margin-left:10px;padding:5px}textarea{width:100%;height:150px;padding:10px}button{padding:8px 12px;background:#174f66;color:white;border:0;border-radius:5px;cursor:pointer;margin:4px 3px 4px 0}pre{white-space:pre-wrap;font-size:11px;max-height:340px;overflow:auto;background:white;padding:12px}#viewport{width:318px;max-width:100%;aspect-ratio:9/16;position:relative;background:#08263c}#viewport.wide{aspect-ratio:16/9}iframe{display:block;width:100%;height:100%;border:0}.note{color:#466173}#status{font-weight:bold}@media(max-width:680px){main{grid-template-columns:1fr}body{padding:12px}}
+button:disabled{opacity:.55;cursor:wait}
+</style></head><body><main><section><h1>阿鲸 · 字幕验收</h1><p class="note">同一直播预览页面。本页只发送本地样例，不开播、不点歌、不生成语音。</p>
+<label>节目<select id="programme"><option value="chat">聊天</option><option value="music">唱歌</option><option value="game">游戏</option><option value="comedy">下班开麦</option></select></label>
+<label>画幅<select id="layout"><option value="portrait">竖屏 9:16</option><option value="landscape">横屏 16:9</option></select></label>
+<label>预览宽度<input id="width" type="number" min="200" max="1080" value="318" style="width:80px"></label>
+<label>样例<select id="sample"><option value="chinese">长中文</option><option value="wide">长英文 W</option><option value="lines">换行与空行</option><option value="unicode">Emoji 与组合字符</option></select></label>
+<textarea id="text" aria-label="测试字幕"></textarea><div><button id="apply">应用文本</button><button id="previous">上一页</button><button id="next">下一页</button><button id="verify" disabled>检查全部分页</button></div><p id="status">正在加载预览</p><pre id="report">选择节目和文字，然后检查全部分页。</pre></section>
+<section id="viewport"><iframe id="preview" title="实际直播字幕预览" src="/broadcast.html?preview=1"></iframe></section></main>
+<script type="module">
+const $=id=>document.getElementById(id),samples={chinese:'每一封来自海面的信，我们都会认真读完。今天没有赶上公交也没关系，先喝口水，再把这一天慢慢讲给阿鲸听。明天，我们一起早点出发。',wide:'W'.repeat(120),lines:'第一行，听到啦。\n\n第二行，慢慢说。\r\n第三行，不着急。\n\n第四行，我在呢。\n第五行，收到。',unicode:'🐳👨‍👩‍👧‍👦🇨🇳e\u0301👍🏽 今天也陪你一会儿。\n'.repeat(5)};
+let text=samples.chinese,offset=0,revision=0,frameReady=false,checking=false; $('text').value=text;
+function controls(){$('verify').disabled=!frameReady||checking;}
+controls();
+function invalidate(){revision++;checking=false;controls();}
+function publish(){if(!frameReady)return;const programme=$('programme').value;const frame={programme,avatarMode:'illustration',who:'阿鲸 · 回应海盐与很长很长的观众名字',subtitle:text,subtitleOffset:offset,caption:'本地字幕验收样例',pose:null,externalGame:{mode:'external',title:'字幕验收 · 游戏',phase:'准备'},game:{lane:1,items:[],score:0,collected:0,lives:3,status:'ready',active:false,timeRemaining:60,voteCounts:[0,0,0]},comedy:programme==='comedy'?{phase:'performing',title:'本地验收',beatIndex:0,totalBeats:1}:null};$('preview').contentWindow?.postMessage({type:'ajing-preview-frame',frame},location.origin);}
+function loaded(){
+ try{const url=new URL($('preview').contentWindow.location.href),wide=$('layout').value==='landscape';if(url.pathname!=='/broadcast.html'||(url.searchParams.get('layout')==='landscape')!==wide)return;}catch{return;}
+ frameReady=true;controls();$('status').textContent='预览已载入，可以检查';publish();
+}
+const timer=setInterval(publish,100);$('preview').addEventListener('load',loaded);
+// A cached iframe may finish before this module installs its load listener.
+if($('preview').contentDocument?.readyState==='complete')loaded();
+function reset(){invalidate();text=$('text').value;offset=0;publish();$('status').textContent=frameReady?'样例已更新':'正在加载预览';}
+$('apply').onclick=reset;$('programme').onchange=reset;
+$('sample').onchange=()=>{$('text').value=samples[$('sample').value];reset();};
+$('layout').onchange=()=>{frameReady=false;invalidate();$('status').textContent='正在加载新画幅';const wide=$('layout').value==='landscape';$('viewport').classList.toggle('wide',wide);$('width').value=wide?720:318;$('viewport').style.width=$('width').value+'px';$('preview').src='/broadcast.html?preview=1'+(wide?'&layout=landscape':'');offset=0;};
+$('width').onchange=()=>{invalidate();$('viewport').style.width=Math.max(200,Math.min(1080,Number($('width').value)||318))+'px';};
+function card(){return $('preview').contentDocument?.querySelector('.caption-card');}
+$('previous').onclick=()=>{invalidate();offset=Math.max(0,Number(card()?.dataset.pageStart||0)-1);publish();};
+$('next').onclick=()=>{invalidate();const end=Number(card()?.dataset.pageEnd||0);offset=end<text.length?end:0;publish();};
+async function appliedPage(ticket,pageNumber,expectedCount){
+ const until=performance.now()+4000,programme=$('programme').value,wide=$('layout').value==='landscape',wantedText=text,wantedOffset=offset;let stable='';
+ while(ticket===revision&&performance.now()<until){
+  const doc=$('preview').contentDocument,c=card(),p=doc?.getElementById('broadcast-subtitle'),root=doc?.getElementById('broadcast'),indicator=c?.querySelector('.caption-page');
+  const start=Number(c?.dataset.pageStart),end=Number(c?.dataset.pageEnd),count=Number(c?.dataset.pageCount),safe=Number(c?.dataset.safeBottom);
+  const viewport=$('preview').getBoundingClientRect(),expectedWidth=Math.min(viewport.width,viewport.height*(wide?16/9:9/16));
+  const matches=frameReady&&root?.dataset.programme===programme&&root.classList.contains('landscape')===wide&&doc.fonts?.status!=='loading'
+   &&Math.abs(root.getBoundingClientRect().width-expectedWidth)<1&&start===wantedOffset&&Number.isInteger(end)&&end>start&&end<=wantedText.length
+   &&Number.isInteger(count)&&count>0&&(!expectedCount||count===expectedCount)&&['true','false'].includes(c.dataset.layoutFits)&&safe>0&&safe<1
+   &&p?.textContent===wantedText.slice(start,end)&&indicator&&(count===1?indicator.hidden:!indicator.hidden&&indicator.textContent===`${pageNumber} / ${count}`);
+  const signature=matches?`${start}:${end}:${count}:${safe}:${root.getBoundingClientRect().width}`:'';
+  if(matches&&signature===stable)return {doc,c,p,root,start,end,count};
+  stable=signature;await new Promise(resolve=>setTimeout(resolve,30));
+ }
+ return null;
+}
+$('verify').onclick=async()=>{
+ if(!frameReady||checking)return;
+ const ticket=++revision,rows=[];offset=0;let recovered='',count=null;checking=true;controls();$('status').textContent='正在逐页测量';
+ try{
+ for(let n=0;n<=text.length;n++){
+  publish();const applied=await appliedPage(ticket,n+1,count);if(ticket!==revision)return;
+  if(!applied){$('status').textContent='等待对应字幕应用超时，请确认预览已加载后重试';$('report').textContent=JSON.stringify({error:'preview-not-applied',programme:$('programme').value,layout:$('layout').value,offset},null,2);return;}
+  const {doc,c,p,root,start,end}=applied;count=applied.count;
+  const r=root.getBoundingClientRect(),b=c.getBoundingClientRect(),pr=p.getBoundingClientRect(),safe=r.top+r.height*Number(c.dataset.safeBottom);
+  const who=doc.getElementById('broadcast-who'),page=c.querySelector('.caption-page'),whoRight=who.getBoundingClientRect().right-parseFloat(getComputedStyle(who).paddingRight),headerClear=page.hidden||whoRight<=page.getBoundingClientRect().left+.5;
+  const valid=c.dataset.layoutFits==='true'&&b.bottom<=safe+.5&&pr.right<=b.right+.5&&p.scrollWidth<=p.clientWidth+1&&headerClear;
+  rows.push({start,end,text:p.textContent,cardBottom:+b.bottom.toFixed(2),safeBottom:+safe.toFixed(2),headerClear,valid});recovered+=p.textContent;
+  if(end>=text.length)break;offset=end;
+ }
+ const passed=rows.length>0&&rows.every(r=>r.valid)&&recovered===text; $('status').textContent=passed?`通过 · ${rows.length} 页，全文无缺字`:'发现布局或文本问题';
+ $('report').textContent=JSON.stringify({programme:$('programme').value,layout:$('layout').value,width:$('viewport').getBoundingClientRect().width,passed,lossless:recovered===text,rows},null,2);offset=0;publish();
+ }finally{if(ticket===revision){checking=false;controls();}}
+};
+window.addEventListener('pagehide',()=>{revision++;clearInterval(timer);});
+</script></body></html>

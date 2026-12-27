@@ -1,0 +1,18 @@
+/* V55 手机安全区（2026-11-15，lucky 开播实测）：抖音在 9:20 的手机上把 9:16 画面铺满全屏，左右各裁掉约 10%~12%，
+   「深海信箱」顶栏、字幕框和右上卡片的边被切掉。竖屏舞台上所有文字和卡片收进左右各约 14% 的安全区；
+   背景、阿鲸和墙上装饰不动。只作用于竖屏，横屏不受影响。最后加载，覆盖前面的定位。
+   前提：直播伴侣里的窗口画面要居中铺满画布（同晚实测画面偏右时，手机上右边会多切到约 15%，在伴侣里手动校准后正常）。 */
+#broadcast.look-v35:not(.landscape) .live-show-hud{inset:0 10.5%}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) .caption-card{left:14%!important;right:14%!important}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]):has(.stage-poll,.stage-rollcall,.stage-likegoal,.stage-wageboard,.stage-perkcard,.stage-bit) .caption-card{right:40%!important}
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]) :is(.stage-perkcard,.stage-wageboard,.stage-likegoal){width:23cqi}
+#broadcast.look-v35:not(.landscape) :is(.stage-poll,.stage-rollcall,.stage-likegoal,.stage-wageboard,.stage-perkcard,.stage-bit){translate:-11cqi 0}
+/* 投票 / 报数卡（29cqi 宽）比右上其他卡宽：字幕框多让一点；投票时右上互动榜卡让位，不叠在投票卡后面。 */
+#broadcast.look-v35:not(.landscape):is([data-programme=chat],[data-programme=music]):has(.stage-poll,.stage-rollcall) .caption-card{right:45%!important}
+/* 2026-11-16 复盘: hiding the 点节目 card whenever a vote was up left it off screen most of the night. During a vote or a
+   roll call it shrinks to its title, a small pill just under the vote card. */
+#broadcast.look-v35:not(.landscape):has(.stage-poll,.stage-rollcall) .stage-perkcard{top:32.2%;z-index:7;padding:.5cqi 1.6cqi;width:auto;max-width:30cqi;border-radius:3cqi}
+#broadcast.look-v35:not(.landscape):has(.stage-poll,.stage-rollcall) .stage-perkcard > :not(.stage-perkcard-title){display:none}
+/* 点赞 / 礼物致谢横幅和左侧「已读」小标签也收进安全区。 */
+#broadcast.look-v35:not(.landscape) .stage-gift-spotlight{width:min(72cqi,72%)}
+#broadcast.look-v35:not(.landscape) .stage-read{translate:10cqi 0}

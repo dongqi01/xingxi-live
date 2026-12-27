@@ -1,0 +1,196 @@
+/* 深海星光墙 · 圣殿星盘版 V2（public/star-wall.js）。
+   9:16 竖屏舞台，严格收进 9:20 手机安全区（左右各留 12%，底部评论区 70% 以上），导演台预览、纯净输出页、手机观看完全一致。
+   全部动画仅驱动 transform / opacity（推流机省显卡）；五档深海宝石光效 + 镇海星主王冠星盘 + 彗星轨迹 + 专属聚光灯。 */
+.sw-root{position:absolute;inset:0;z-index:82;pointer-events:none;container-type:inline-size;overflow:hidden;
+  animation:sw-in .75s cubic-bezier(.16,1,.3,1) both;font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif}
+.sw-root.sw-leave{animation:sw-out .6s ease-in both}
+@keyframes sw-in{from{opacity:0}to{opacity:1}}
+@keyframes sw-out{to{opacity:0}}
+
+/* 深海星宫天幕：柔和遮蔽后方常驻挂件，中间透亮宝蓝星云、四周深海靛蓝殿堂暗角 */
+.sw-backdrop{position:absolute;inset:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  background:
+    radial-gradient(ellipse 68% 34% at 50% 13%,rgba(255,220,130,.24),transparent 72%),
+    radial-gradient(ellipse 72% 48% at 50% 44%,rgba(44,172,242,.38),rgba(14,74,152,.52) 50%,transparent 78%),
+    radial-gradient(ellipse 95% 75% at 50% 45%,rgba(5,28,68,.97),rgba(3,15,38,.985) 68%,rgba(2,9,24,.992))}
+
+/* 开场星盘脉冲光环 */
+.sw-root::before{content:"";position:absolute;left:50%;top:42.5%;width:150cqw;aspect-ratio:1;transform:translate(-50%,-50%) scale(.08);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,248,210,.82),rgba(110,226,255,.34) 32%,transparent 64%);animation:sw-burst 1.15s cubic-bezier(.16,1,.3,1) both;mix-blend-mode:screen}
+@keyframes sw-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.06)}24%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+
+/* 海面斜照下来的丁达尔圣光束（冰青 + 香槟金双色交替） */
+.sw-rays{position:absolute;left:-25%;right:-25%;top:-18%;height:96%;mix-blend-mode:screen;opacity:.62}
+.sw-ray{position:absolute;top:0;left:var(--l);width:var(--w);height:100%;transform-origin:50% 0;transform:rotate(var(--r));
+  background:linear-gradient(180deg,rgba(185,244,255,.52),rgba(95,205,255,.16) 46%,transparent 82%);filter:blur(1.1cqw);animation:sw-sway var(--d) ease-in-out infinite alternate}
+.sw-ray.sw-ray-gold{background:linear-gradient(180deg,rgba(255,236,170,.42),rgba(255,205,110,.12) 44%,transparent 80%)}
+@keyframes sw-sway{from{transform:rotate(var(--r)) translateX(-1.8cqw);opacity:.32}to{transform:rotate(calc(var(--r) + 5deg)) translateX(1.8cqw);opacity:.88}}
+
+/* 往上飘的深海萤光微粒与碎金星尘 */
+.sw-particles{position:absolute;inset:0}
+.sw-dot{position:absolute;left:var(--x);bottom:24%;width:var(--s);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff,rgba(135,235,255,.92) 42%,rgba(90,195,255,0) 72%);
+  animation:sw-rise var(--d) var(--delay) linear infinite;opacity:0}
+.sw-dot.sw-gold{background:radial-gradient(circle,#fffdf0,rgba(255,216,108,.96) 38%,rgba(255,190,70,0) 72%)}
+.sw-dot.sw-violet{background:radial-gradient(circle,#fff,rgba(198,168,255,.92) 40%,rgba(160,120,255,0) 72%)}
+@keyframes sw-rise{0%{opacity:0;transform:translate(0,0) scale(.55)}14%{opacity:.95}55%{transform:translate(var(--drift),-72cqw) scale(1)}88%{opacity:.65}100%{opacity:0;transform:translate(calc(var(--drift) * -.4),-135cqw) scale(.35)}}
+
+/* 顶部殿堂牌匾（严格收在 y: 8.2%–17.0%，避开抖音左上主播栏与两侧裁切区） */
+.sw-head{position:absolute;left:12%;right:12%;top:8.2%;text-align:center;animation:sw-drop .85s .1s cubic-bezier(.2,.9,.3,1.18) both;z-index:10}
+.sw-crest{display:flex;align-items:center;justify-content:center;gap:1.4cqw;margin-bottom:.3cqw;opacity:.92}
+.sw-crest-line{width:9cqw;height:.22cqw;border-radius:1cqw;background:linear-gradient(90deg,transparent,#ffd978,#9beeff)}
+.sw-crest-line:last-child{background:linear-gradient(270deg,transparent,#ffd978,#9beeff)}
+.sw-crest-tag{font-family:"Microsoft YaHei",sans-serif;font-size:1.95cqw;font-weight:700;letter-spacing:.22em;color:#ffe7a3;text-shadow:0 0 1.4cqw rgba(255,208,96,.7)}
+.sw-title-wrap{position:relative;display:inline-block}
+.sw-title{position:relative;display:inline-block;font-size:8.4cqw;line-height:1.08;letter-spacing:.14em;
+  background:linear-gradient(105deg,#ffd364 0%,#fff9db 22%,#ffe596 38%,#ffffff 48%,#ffd466 58%,#f59f35 78%,#fff0b8 100%);background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sw-shimmer 3.6s linear infinite;
+  filter:drop-shadow(0 .45cqw 0 rgba(72,32,4,.72)) drop-shadow(0 0 2.8cqw rgba(255,208,92,.72))}
+@keyframes sw-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+.sw-sub{margin:.7cqw auto 0;display:inline-flex;align-items:center;gap:1.1cqw;padding:.35cqw 2.6cqw;border-radius:9cqw;
+  background:linear-gradient(90deg,rgba(8,40,86,.55),rgba(14,62,122,.78),rgba(8,40,86,.55));
+  border:.22cqw solid rgba(158,232,255,.42);box-shadow:0 0 2cqw rgba(80,195,255,.28);
+  font-size:2.85cqw;color:#e8f8ff;text-shadow:0 .2cqw .6cqw rgba(0,0,0,.55)}
+.sw-sub-gem{font-size:2.2cqw;color:#ffd978}
+@keyframes sw-drop{from{opacity:0;transform:translateY(-2.6cqw)}to{opacity:1;transform:none}}
+
+/* 底部引导胶囊（固定在 top: 67.1%，严格高于抖音 70% 评论区顶线） */
+.sw-foot{position:absolute;left:12%;right:12%;top:67.1%;text-align:center;z-index:10;animation:sw-drop .8s .45s both}
+.sw-foot-pill{display:inline-block;padding:.4cqw 2.8cqw;border-radius:9cqw;
+  background:linear-gradient(90deg,rgba(6,32,70,.78),rgba(12,56,112,.9),rgba(6,32,70,.78));
+  border:.24cqw solid rgba(255,222,136,.48);box-shadow:0 .5cqw 1.8cqw rgba(0,8,24,.5),0 0 1.8cqw rgba(110,210,255,.3);
+  font-size:2.65cqw;color:#fff3c8;letter-spacing:.04em;text-shadow:0 .2cqw .6cqw rgba(0,0,0,.65);
+  animation:sw-breathe 2.8s 1.2s ease-in-out infinite}
+@keyframes sw-breathe{50%{opacity:.76;transform:scale(.985)}}
+
+/* 星盘主圣殿区域：x 11.2%–88.8%，y 18.8%–66.4%，全员头像与名字 100% 落在手机安全区内且圈层分明 */
+.sw-sea{position:absolute;left:11.2%;right:11.2%;top:18.8%;height:47.6%;z-index:6}
+.sw-astrolabe{position:absolute;inset:0;width:100%;height:100%;opacity:.92}
+
+/* 三层星轨与巡游彗星 */
+.sw-orbit{position:absolute;left:50%;top:49%;width:calc(var(--rx) * 2);height:calc(var(--ry) * 2);transform:translate(-50%,-50%);border-radius:50%}
+.sw-comet{position:absolute;inset:0;border-radius:50%;animation:sw-spin var(--d,10s) linear infinite}
+.sw-comet::before{content:"";position:absolute;left:50%;top:0;width:1.9cqw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,#fff 0,#bbf2ff 38%,rgba(110,210,255,0) 72%);box-shadow:0 0 2.4cqw .8cqw rgba(150,232,255,.85)}
+.sw-comet::after{content:"";position:absolute;left:50%;top:0;width:11cqw;height:.55cqw;transform:translate(-100%,-50%);border-radius:1cqw;
+  background:linear-gradient(90deg,rgba(150,232,255,0),rgba(205,245,255,.72));filter:blur(.15cqw)}
+.sw-orbit-2 .sw-comet{--d:14s;animation-direction:reverse}
+.sw-orbit-2 .sw-comet::after{transform:translate(0,-50%);background:linear-gradient(270deg,rgba(255,220,130,0),rgba(255,232,165,.75))}
+.sw-orbit-2 .sw-comet::before{background:radial-gradient(circle,#fff 0,#ffe8a6 38%,rgba(255,208,100,0) 72%);box-shadow:0 0 2.6cqw .85cqw rgba(255,214,108,.88)}
+.sw-orbit-3 .sw-comet{--d:19s}
+@keyframes sw-spin{to{transform:rotate(360deg)}}
+
+/* 星位徽章节点 */
+.sw-bubble{position:absolute;left:var(--x);top:var(--y);width:calc(var(--size) * 1cqw);transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;
+  animation:sw-pop .68s var(--delay,0s) cubic-bezier(.2,.92,.28,1.35) both,sw-bob 4.4s calc(var(--delay,0s) + .7s) ease-in-out infinite}
+@keyframes sw-pop{from{opacity:0;transform:translate(-50%,-50%) scale(.15)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes sw-bob{0%,100%{translate:0 0}50%{translate:0 -.95cqw}}
+
+.sw-frame{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center}
+.sw-face{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#9ee8ff;z-index:2;
+  background:radial-gradient(circle at 32% 26%,#3c8fd8,#154985 58%,#0a2750 100%);
+  border:var(--rim,.42cqw) solid var(--ring,#9be6ff);
+  box-shadow:0 0 calc(var(--glow-r,1.8) * 1cqw) var(--glow,rgba(120,215,255,.45)),0 .45cqw 1.2cqw rgba(0,8,24,.55),inset 0 0 1.4cqw rgba(255,255,255,.42)}
+.sw-face img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.sw-face .sw-emblem{width:84%;height:84%;position:relative;z-index:1;filter:drop-shadow(0 .25cqw .6cqw rgba(0,18,45,.45))}
+/* 水晶球面顶部柔和高光弧，让真实头像和兜底小鲸都像镶在深海宝珠里 */
+.sw-glass{position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 72% 42% at 50% 16%,rgba(255,255,255,.36),rgba(255,255,255,0) 70%)}
+
+/* 月光、鲸光与聚光态：掠过头像的流光镜面 */
+.sw-shine{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:3;pointer-events:none}
+.sw-shine::before{content:"";position:absolute;top:-20%;left:-70%;width:42%;height:140%;transform:rotate(24deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);animation:sw-sweep 3.6s calc(var(--delay,0s) * 2) ease-in-out infinite}
+@keyframes sw-sweep{0%,56%{transform:translateX(0) rotate(24deg)}86%,100%{transform:translateX(460%) rotate(24deg)}}
+
+/* 星光及以上：绕头像旋转的宝石星环 */
+.sw-halo{position:absolute;inset:-13%;border-radius:50%;z-index:1;
+  background:conic-gradient(from 0deg,var(--h1,#7ce8ff),transparent 22%,var(--h2,#ffffff) 50%,transparent 72%,var(--h1,#7ce8ff));
+  -webkit-mask:radial-gradient(circle,transparent 59%,#000 61%,#000 71%,transparent 73%);
+  mask:radial-gradient(circle,transparent 59%,#000 61%,#000 71%,transparent 73%);
+  animation:sw-turn 4.2s linear infinite}
+@keyframes sw-turn{to{transform:rotate(360deg)}}
+
+/* 星光/月光顶部小宝石冠饰 */
+.sw-gem{position:absolute;top:-14%;left:50%;transform:translateX(-50%);z-index:4;font-style:normal;font-size:max(2.1cqw,calc(var(--size) * .24cqw));
+  line-height:1;color:#fff6cc;text-shadow:0 0 1.2cqw var(--glow,#8ce8ff),0 .2cqw .4cqw rgba(0,0,0,.6)}
+
+/* 昵称铭牌：精致深海胶囊，紧贴头像下沿，绝不遮挡外圈头像 */
+.sw-name{margin-top:-.35cqw;max-width:calc(var(--size) * 1.42cqw + 1.8cqw);padding:.12cqw .95cqw;border-radius:9cqw;
+  background:linear-gradient(180deg,rgba(8,34,72,.9),rgba(4,20,46,.95));
+  border:.18cqw solid rgba(155,225,255,.4);box-shadow:0 .3cqw .8cqw rgba(0,6,18,.65);
+  color:#eef9ff;font-size:max(1.92cqw,calc(var(--size) * .21cqw));line-height:1.22;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 .15cqw .5cqw rgba(0,0,0,.75);position:relative;z-index:4}
+.sw-ring-3 .sw-name{font-size:1.82cqw;padding:.1cqw .78cqw;max-width:10.4cqw}
+
+/* 五档深海宝石光效：微光、萤光、星光、月光、鲸光（层次分明） */
+.sw-glow-0{--ring:rgba(155,222,255,.68);--glow:rgba(110,205,255,.38);--glow-r:1.5;--rim:.38cqw}
+.sw-glow-1{--ring:#6bf5ff;--glow:rgba(76,238,255,.68);--glow-r:2.6;--rim:.44cqw}
+.sw-glow-1 .sw-name{border-color:rgba(107,245,255,.55);color:#e4ffff}
+.sw-glow-2{--ring:#e6f6ff;--glow:rgba(155,215,255,.88);--glow-r:3.4;--rim:.48cqw;--h1:#72e8ff;--h2:#d7b8ff}
+.sw-glow-2 .sw-name{border-color:rgba(195,185,255,.62);background:linear-gradient(180deg,rgba(24,38,92,.88),rgba(12,22,58,.94))}
+.sw-glow-3{--ring:#ffe28a;--glow:rgba(255,210,102,.92);--glow-r:4.2;--rim:.52cqw;--h1:#ffd264;--h2:#ffc2e2}
+.sw-glow-3 .sw-name{color:#fff3c8;border-color:rgba(255,218,120,.68);background:linear-gradient(180deg,rgba(72,44,10,.88),rgba(38,22,4,.94))}
+.sw-glow-4{--ring:#fff5bd;--glow:rgba(255,222,115,1);--glow-r:5.4;--rim:.58cqw;--h1:#ffcf54;--h2:#7ef4ff}
+.sw-glow-4 .sw-name{color:#fff8d8;border-color:rgba(255,228,138,.85);background:linear-gradient(90deg,rgba(98,58,6,.9),rgba(52,32,6,.94),rgba(98,58,6,.9))}
+
+/* 正中心镇海星主 C 位：黄金鲸尾王冠、双层逆旋星环、十二道太阳芒、扩散潮汐波、双伴星、皇家铭牌 */
+.sw-ring-0{z-index:9}
+.sw-ring-0 .sw-face{border-width:.68cqw;border-color:#fff2ae;
+  box-shadow:0 0 5.6cqw rgba(255,218,108,.95),0 0 2.2cqw rgba(120,240,255,.75),inset 0 0 1.8cqw rgba(255,255,255,.55)}
+.sw-ring-0 .sw-halo{inset:-18%;--h1:#ffd258;--h2:#7ef3ff;animation-duration:3.4s}
+.sw-ring-0 .sw-halo.sw-halo-b{inset:-11%;--h1:#7ef3ff;--h2:#ffe9a6;animation-direction:reverse;animation-duration:5.4s}
+.sw-rays-c{position:absolute;inset:-46%;border-radius:50%;z-index:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,228,140,.42) 0deg 6deg,rgba(255,228,140,0) 6deg 30deg);
+  -webkit-mask:radial-gradient(circle,#000 26%,transparent 68%);mask:radial-gradient(circle,#000 26%,transparent 68%);
+  animation:sw-turn 20s linear infinite}
+.sw-wave{position:absolute;inset:0;border-radius:50%;z-index:0;border:.38cqw solid rgba(255,224,132,.78);animation:sw-wave 3.3s var(--w,0s) ease-out infinite}
+@keyframes sw-wave{0%{opacity:.88;transform:scale(1)}100%{opacity:0;transform:scale(2.15)}}
+.sw-orbiter{position:absolute;inset:-28%;z-index:5;animation:sw-turn var(--d,7s) linear infinite}
+.sw-orbiter::before{content:"✦";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);font-size:2.9cqw;color:#fffbe0;text-shadow:0 0 1.6cqw #ffd460}
+.sw-crown{position:absolute;bottom:90%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:6;pointer-events:none}
+.sw-crown-svg{width:8.2cqw;height:3.0cqw;filter:drop-shadow(0 .25cqw .8cqw rgba(0,0,0,.6)) drop-shadow(0 0 1.6cqw rgba(255,208,90,.9))}
+.sw-ring-0 .sw-name{margin-top:-.2cqw;padding:.24cqw 2cqw;font-size:2.85cqw;max-width:22cqw;color:#fff9df;
+  background:linear-gradient(90deg,rgba(92,52,4,.95),rgba(138,82,10,.95),rgba(92,52,4,.95));
+  border:.24cqw solid #ffe58f;box-shadow:0 .45cqw 1.4cqw rgba(0,0,0,.65),0 0 2.2cqw rgba(255,208,92,.55)}
+
+/* 本场送过礼：右上金粉闪星徽章 */
+.sw-spark-badge{position:absolute;top:-4%;right:-4%;width:max(3cqw,calc(var(--size) * .3cqw));aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;font-style:normal;font-size:max(2cqw,calc(var(--size) * .2cqw));color:#7a3900;
+  background:radial-gradient(circle at 35% 35%,#fffbe0,#ffd25a 65%,#f39a2d);border:.2cqw solid #fff;
+  box-shadow:0 0 1.6cqw #ffd562;z-index:6;animation:sw-twinkle 1.7s ease-in-out infinite}
+@keyframes sw-twinkle{0%,100%{transform:scale(.88) rotate(0deg)}50%{transform:scale(1.18) rotate(20deg)}}
+
+/* 模式 ② 观众发「星光墙 / 我在哪」：柔和圣殿聚光灯从上方洒下，主角放大并显示星位铭牌 */
+.sw-focus .sw-bubble:not(.sw-focus){opacity:.24}
+.sw-focus .sw-astrolabe,.sw-focus .sw-orbit{opacity:.38}
+.sw-bubble.sw-focus{z-index:20;animation:sw-pop .55s cubic-bezier(.2,.9,.3,1.35) both,sw-zoom .9s .45s cubic-bezier(.18,.9,.28,1.18) both}
+@keyframes sw-zoom{to{transform:translate(calc(-50% + var(--fx,0cqw)),-50%) scale(1.55)}}
+.sw-bubble.sw-focus .sw-face{border-color:#fff4b8;box-shadow:0 0 6.5cqw rgba(255,232,145,1),0 0 2.4cqw rgba(130,238,255,.85)}
+.sw-bubble.sw-focus::before{content:"";position:absolute;left:50%;bottom:36%;width:calc(var(--size) * 2.5cqw);height:95cqw;transform:translateX(-50%);z-index:-1;
+  background:linear-gradient(0deg,rgba(255,242,185,.46),rgba(155,232,255,.18) 45%,rgba(255,245,200,0) 92%);
+  clip-path:polygon(36% 0,64% 0,100% 100%,0 100%);filter:blur(.8cqw);animation:sw-in .7s .35s both}
+.sw-seat-tag{margin-top:.32cqw;padding:.12cqw 1.1cqw;border-radius:9cqw;
+  background:linear-gradient(90deg,#8b5106,#c57b12,#8b5106);border:.18cqw solid #ffe89c;
+  color:#fff9e2;font-size:1.85cqw;line-height:1.25;white-space:nowrap;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.6);z-index:5}
+
+/* 模式 ③ 送礼游入：拖着金青双色彗星尾从左下深海跃入星位，落位绽放十二芒星花 */
+.sw-arrive .sw-bubble:not(.sw-arrive){opacity:.55}
+.sw-bubble.sw-arrive{z-index:20;animation:sw-swim 2.1s cubic-bezier(.22,.82,.26,1) both,sw-bob 4.4s 2.3s ease-in-out infinite}
+@keyframes sw-swim{
+  0%{opacity:0;transform:translate(calc(-50% - 46cqw),calc(-50% + 36cqw)) scale(.42)}
+  55%{opacity:1}
+  86%{transform:translate(-50%,-50%) scale(1.16)}
+  100%{transform:translate(-50%,-50%) scale(1)}
+}
+.sw-bubble.sw-arrive .sw-frame::before{content:"";position:absolute;right:50%;top:50%;width:38cqw;height:calc(var(--size) * .52cqw);
+  transform-origin:100% 50%;transform:translateY(-50%) rotate(-36deg);border-radius:9cqw;z-index:0;
+  background:linear-gradient(90deg,rgba(120,235,255,0),rgba(145,240,255,.65) 45%,rgba(255,232,150,.92));
+  filter:blur(.5cqw);animation:sw-tail 2.2s ease-out both}
+@keyframes sw-tail{0%,68%{opacity:1}100%{opacity:0;transform:translateY(-50%) rotate(-36deg) scaleX(.05)}}
+.sw-burst{position:absolute;left:50%;top:50%;width:0;height:0;z-index:7}
+.sw-burst i{position:absolute;left:0;top:0;font-style:normal;font-size:2.8cqw;color:#fff6c8;text-shadow:0 0 1.6cqw #ffd25e;opacity:0;animation:sw-spark 1.15s 1.85s ease-out both}
+@keyframes sw-spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}22%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(75deg)}}
+
+@media (prefers-reduced-motion:reduce){.sw-root *,.sw-root,.sw-root::before{animation-duration:.01s!important;animation-iteration-count:1!important}}

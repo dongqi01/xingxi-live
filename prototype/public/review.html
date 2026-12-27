@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate"><head><meta name="google" content="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下播复盘</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#1c2a3b;--muted:#5c6a7b;--line:#dbe3ed;--accent:#0e8a82;--soft:#e6f3f2;--warn:#a8502a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 6px}
+select,button,textarea,input{font:inherit;color:inherit}
+select{max-width:100%;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.note{color:var(--muted);margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card b{display:block;font-size:20px;line-height:1.3}.card span{color:var(--muted);font-size:13px}
+section{margin-top:26px}
+.table{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+tr:last-child td{border-bottom:0}
+th{background:#edf2f7;font-weight:600;font-size:13px;color:var(--muted)}
+.meta{color:var(--muted);font-size:12px;white-space:nowrap}
+.to{color:var(--muted);font-size:13px;min-width:180px}
+.aside{color:var(--accent);font-size:13px}
+.tag{display:inline-block;padding:0 6px;border-radius:4px;background:#fbeee8;color:var(--warn);font-size:12px}
+.tag.gift{background:var(--soft);color:var(--accent)}
+.tag.up{background:var(--soft);color:var(--accent)}
+.tag.down{background:#fbeee8;color:var(--warn)}
+.pair-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 6px}
+.sync-guide{margin:8px 0 12px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--muted)}
+.sync-guide summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.sync-guide code{background:#edf2f7;padding:1px 5px;border-radius:4px;font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar h2{margin:0}
+.btn{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.teach{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.teach-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.teach input,.teach textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.actions{white-space:nowrap}
+.actions button{margin:2px 4px 2px 0;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer}
+.actions button:hover{border-color:var(--accent);color:var(--accent)}
+tr.done td{opacity:.5}
+.rewrite{display:grid;gap:6px;margin-top:8px}
+.rewrite textarea{width:100%;min-height:54px;padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.rewrite input{padding:4px 8px;border:1px solid var(--line);border-radius:6px}
+#toast{position:fixed;right:16px;bottom:16px;max-width:calc(100% - 32px);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media (max-width:720px){.hide-narrow{display:none}}
+</style></head>
+<body><main>
+<header><h1>下播复盘</h1><div class="teach-row"><a class="btn" href="/qa-monitor.html">💬 实时评论与问答复盘大盘 ↗</a><label>场次 <select id="session" aria-label="选择场次"></select></label></div></header>
+<p class="note" id="status">读取中…</p>
+<div class="cards" id="cards"></div>
+<section>
+  <h2>留人和转化</h2>
+  <p class="note">「看到的观众」是这一场进过场、说过话、送过礼或点过关注的人。估算停留 = 平均在线 ÷ 每分钟进场。</p>
+  <div class="cards" id="keep"></div>
+</section>
+<section>
+  <h2>哪个节目留人</h2>
+  <p class="note">在线变化只算演了 1 分钟以上的那几次，从开演到结束；更短的节目看下方单条才艺留人榜。</p>
+  <div class="table"><table><thead><tr><th>节目</th><th>次数</th><th>分钟</th><th>弹幕/分钟</th><th>礼物</th><th>在线变化</th></tr></thead><tbody id="stages"></tbody></table></div>
+</section>
+<section>
+  <h2>单条才艺与歌舞留人榜（播前→播后 30 秒）</h2>
+  <p class="note">10–25 秒短节目也能测出留人：对比开播前 30 秒与结束后 30 秒的在线人数变化，并统计播中及播后 15 秒尾窗内的弹幕和礼物。</p>
+  <div class="table"><table><thead><tr><th>节目</th><th>次数</th><th>均长</th><th>触发来源</th><th>弹幕</th><th>礼物</th><th>播后30s均变</th></tr></thead><tbody id="clips"></tbody></table></div>
+</section>
+<section>
+  <div class="bar">
+    <h2>切片素材标点（对应直播回放进度）</h2>
+    <div class="teach-row">
+      <button type="button" class="btn" id="copy-highlights-md">复制整场切片单（MD）</button>
+      <a class="btn" id="download-highlights-csv" href="#" download>导出切片表（CSV）</a>
+    </div>
+  </div>
+  <p class="note">按「回放切入点」（已提前 3 秒预留缓冲）直接拖动抖音直播回放进度条剪 30–50 秒。含直播中手动打标、礼物高光与自动神回复候选。</p>
+  <div class="table"><table><thead><tr><th>回放切入点</th><th class="hide-narrow">北京时间</th><th>来源</th><th>建议标题与话题</th><th>问答 / 备注</th><th>操作</th></tr></thead><tbody id="highlights"></tbody></table></div>
+</section>
+<section>
+  <h2>跨场次横向对比（最近 8 场）</h2>
+  <p class="note">横向对比近期每场直播的停留、互动、礼物转化与回复速度；也可任选两场并排查看核心指标涨跌。</p>
+  <details class="sync-guide">
+    <summary>如何同步开播电脑（Lucky 机）日志到本机做复盘对比</summary>
+    <div>将开播电脑上的 <code>prototype/.runtime/live-logs/18766/*.jsonl</code> 复制到本机同目录 <code>prototype/.runtime/live-logs/18766/</code> 后刷新本页，即可自动纳入场次下拉框与下方双场对比（只读本地 JSONL，不改线上数据）。</div>
+  </details>
+  <div class="pair-bar" id="compare-pair-bar" hidden>
+    <label>本场 <select id="compare-a" aria-label="对比本场"></select></label>
+    <span class="note">对比基准</span>
+    <label><select id="compare-b" aria-label="对比基准场"></select></label>
+  </div>
+  <div class="cards" id="compare-delta"></div>
+  <div class="table"><table><thead><tr><th>场次</th><th>时长</th><th>均在线 / 峰值</th><th>估算停留</th><th>发言率</th><th>送礼率 / 钻</th><th>有效回复率</th><th>中位等待</th></tr></thead><tbody id="compare"></tbody></table></div>
+</section>
+<section>
+  <h2>礼物</h2>
+  <div class="table"><table><thead><tr><th>礼物</th><th>个数</th><th>人数</th><th>钻</th></tr></thead><tbody id="gifts"></tbody></table></div>
+</section>
+<section>
+  <h2>节奏（每 10 分钟）</h2>
+  <div class="table"><table><thead><tr><th>开播后</th><th>在线</th><th>进场</th><th>弹幕</th><th>播出</th><th>礼物</th></tr></thead><tbody id="pace"></tbody></table></div>
+</section>
+<section>
+  <h2>喂一条你的聊天示范（让阿鲸学你说话）</h2>
+  <p class="note">不用等直播里遇到再改写：直接填一句观众常发的弹幕和你觉得最对味的回法，立即存入本机训练库并生效（权重高于普通样本，同类情绪/互怼弹幕都会参考）。</p>
+  <form class="teach" id="teach-form">
+    <input id="teach-viewer" maxlength="200" placeholder="观众弹幕（例：大肥鱼你说话怎么这么冲）" aria-label="示范观众弹幕">
+    <textarea id="teach-reply" maxlength="120" rows="2" placeholder="阿鲸怎么回（1–120 字，例：冲吗？海里风浪大，说话慢了气泡都散了。你刚从哪飘过来的？）" aria-label="示范阿鲸回复"></textarea>
+    <div class="teach-row">
+      <input id="teach-aside" maxlength="20" style="flex:1;min-width:200px" placeholder="小声嘀咕（选填，20 字内，例：明明听得挺起劲）" aria-label="示范小声嘀咕">
+      <select id="teach-business" aria-label="业务场景">
+        <option value="mailbox">日常闲聊 / 深海信箱</option>
+        <option value="companionship">深夜陪聊</option>
+        <option value="roleplay">角色扮演</option>
+        <option value="exam">答题悬赏</option>
+        <option value="writing">代写委托</option>
+        <option value="commercial">外快商单</option>
+      </select>
+      <button type="submit" class="btn">存入示范库</button>
+    </div>
+  </form>
+</section>
+<section>
+  <h2>她说的话</h2>
+  <p class="note">「像人」：这句记成好示范。「像AI」：以后避开这种说法。「改写」：写一句你觉得更好的，存成示范。保存后本场及后续回复立即生效。</p>
+  <div class="table"><table><thead><tr><th class="hide-narrow">时间</th><th>回的弹幕</th><th>她说的</th><th>评价</th></tr></thead><tbody id="replies"></tbody></table></div>
+</section>
+<section>
+  <h2>没回到的弹幕</h2>
+  <p class="note">最近 60 条，不含 666、哈哈哈这类。</p>
+  <div class="table"><table><thead><tr><th class="hide-narrow">时间</th><th>昵称</th><th>弹幕</th></tr></thead><tbody id="missed"></tbody></table></div>
+</section>
+<section>
+  <h2>重复和出错</h2>
+  <div id="issues" class="note"></div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/review.js?v=6"></script>
+</body></html>

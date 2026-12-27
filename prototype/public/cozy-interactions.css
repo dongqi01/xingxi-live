@@ -1,0 +1,20 @@
+.cozy-panel{padding:22px 0;border-top:1px solid var(--line,#d6e1dc);color:var(--ink,#143d4b)}
+.cozy-panel h3{margin:0 0 7px;font-size:16px;font-weight:650;letter-spacing:.02em}
+.cozy-hint,.cozy-status{font-size:12px;line-height:1.7;color:#597b80;margin:0 0 14px}
+.cozy-status{min-height:41px;margin:12px 0 0}
+.cozy-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cozy-buttons button{min-height:40px;padding:8px 6px;border:1px solid #d1dfda;border-radius:8px;background:#f3f6ee;color:#245c60;cursor:pointer;font:inherit;font-size:12px;transition:background .18s,transform .18s}
+.cozy-buttons button:hover:enabled{background:#e1eee7;transform:translateY(-1px)}
+.cozy-buttons button:focus-visible{outline:2px solid #e08b68;outline-offset:3px}
+.cozy-buttons button:disabled{cursor:default;opacity:.52}
+@media(max-width:400px){.cozy-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cozy-overlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:7}
+.cozy-accent{position:absolute;left:calc(var(--cozy-x) + (var(--cozy-i) - 1)*7%);top:var(--cozy-y);width:clamp(18px,5.2%,34px);overflow:visible;fill:#ff6b8b;stroke:#fff4f7;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;opacity:0;filter:drop-shadow(0 3px 8px rgba(255,72,120,.38));animation:cozy-float 2.3s ease-out both;animation-delay:calc(var(--cozy-i)*.22s)}
+.cozy-overlay[data-effect=steam] .cozy-accent{left:calc(76% + var(--cozy-i)*2%);top:66%;fill:none;stroke:#e9ede1;stroke-width:1.4}
+.cozy-overlay[data-effect=letter] .cozy-accent{left:22%;top:63%;width:8%;fill:#fff1d5;stroke:#b58763;stroke-width:1.2;animation:cozy-letter 2.9s ease-in-out both}
+.cozy-overlay[data-effect=rest] .cozy-accent{left:calc(60% + var(--cozy-i)*3%);top:55%;fill:none;stroke:#c5e3e5;stroke-width:2}
+.cozy-overlay[data-effect=sparkle] .cozy-accent{fill:#ffc94d;stroke:#fffdf0;filter:drop-shadow(0 3px 8px rgba(255,180,40,.42))}
+@keyframes cozy-float{0%{opacity:0;transform:translateY(12px) scale(.6) rotate(-9deg)}20%{opacity:.95;transform:translateY(0) scale(1) rotate(0)}65%{opacity:.8}100%{opacity:0;transform:translateY(-55px) scale(.85) rotate(8deg)}}
+@keyframes cozy-letter{0%{opacity:0;transform:translate(-20px,15px) rotate(-18deg)}20%{opacity:1;transform:translate(0,0) rotate(-7deg)}60%{opacity:1;transform:translate(18px,-5px) rotate(4deg)}100%{opacity:0;transform:translate(45px,18px) scale(.72) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.cozy-accent{animation:cozy-still 2.3s linear both!important}.cozy-buttons button{transition:none}.cozy-buttons button:hover:enabled{transform:none}}
+@keyframes cozy-still{0%,100%{opacity:0}15%,80%{opacity:.85}}

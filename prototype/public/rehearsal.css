@@ -1,0 +1,38 @@
+.rehearsal-launch{font-size:12px;padding:11px 17px;white-space:nowrap}
+.rehearsal-dock.hidden,.rehearsing .conversation-console{display:none}
+.rehearsal-dock{gap:0;overflow:auto;max-height:880px;border-color:#c9d8cd}
+.rehearsal-dock-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.rehearsal-dock-heading h2{font-size:24px;font-weight:500;margin:12px 0 0}
+.rehearsal-dock-heading button{font-size:11px;white-space:nowrap}
+.rehearsal-intro{font-size:12px;line-height:1.8;color:#718578;margin:16px 0}
+.rehearsal-panel{border-top:1px solid #dce4d7;padding-top:14px}
+.rehearsal-summary{cursor:pointer;font-size:13px;font-weight:600;line-height:1.8;color:#244e4f}
+.rehearsal-status{font-size:11px;color:#6e8776;line-height:1.7;min-height:20px;margin:10px 0}
+.rehearsal-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.rehearsal-button{font-size:12px;line-height:1.4;padding:9px 10px;border:1px solid #dbe4d7;border-radius:7px;color:#47675b;background:#f2f5ed;transition:background .12s}
+.rehearsal-button:hover{background:#e0eadd;border-color:#b2cab7}
+.rehearsal-button[aria-pressed=true]{background:#d5e7db;color:#1c5c4e;border-color:#78aa93;box-shadow:inset 0 0 0 1px #78aa93}
+.rehearsal-button:focus-visible{outline:2px solid #387f79;outline-offset:3px}
+.rehearsal-button:disabled{opacity:.45;cursor:default}
+.rehearsal-primary{background:#245c5b;color:#fff;border-color:#245c5b}
+.rehearsal-primary:hover{background:#347472}
+.rehearsal-now{display:grid;grid-template-columns:1fr auto;gap:9px;background:#eaf0e5;border-radius:8px;padding:12px;margin-bottom:18px}
+.rehearsal-current{font-size:12px;color:#315f57;font-weight:500}
+.rehearsal-progress{width:100%;height:5px;grid-column:1/-1;grid-row:2;accent-color:#3c8b79;border:0}
+.rehearsal-timing{font-size:10px;color:#879987}
+.rehearsal-expressions h3,.rehearsal-actions h3{font-size:12px;margin:16px 0 10px;color:#3d6459}
+.rehearsal-expression-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rehearsal-action-group{display:grid;grid-template-columns:32px 1fr;gap:8px;margin-bottom:8px;align-items:start}
+.rehearsal-action-group h4{font-size:10px;font-weight:400;color:#8c9c8b;padding-top:10px;margin:0}
+.rehearsal-action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rehearsal-action-grid button{font-size:11px;padding:9px 6px}
+.rehearsal-note{font-size:10px;color:#8b9b89;line-height:1.8;margin:17px 0 0}
+.rehearsal-view .reply-bubble,.rehearsal-view .chapter,.rehearsal-view .nameplate,.rehearsal-view .weather{display:none}
+.rehearsal-view #camera-toggle{display:none}
+.rehearsal-view::after{content:'全身试演 · 表情与关节动作';position:absolute;left:28px;bottom:55px;color:#c4ded6;font-size:12px;letter-spacing:1px;pointer-events:none}
+body.studioing[data-programme=music] .rehearsal-view::after{content:'月潮音乐会 · 唱给此刻的你';color:#466880}
+body.studioing[data-programme=game] .rehearsal-view::after{content:'漂流救援 · 一起出发';color:#466880}
+.rehearsing .stage-shell .director-title,.rehearsing .stage-shell .emotion-controls{display:none}
+.projected .rehearsal-dock{display:none}
+@media(max-width:1100px){.rehearsal-dock{padding:23px 18px}.rehearsal-expression-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.rehearsal-expression-grid button{padding:9px 2px;font-size:11px}}
+@media(max-width:760px){.rehearsal-dock{max-height:none}.rehearsing .stage{height:54vh;min-height:350px}.rehearsing .stage-shell{position:sticky;top:0;z-index:2;background:#eff2e9;padding-bottom:5px}.rehearsing .director{padding:8px 0}.rehearsing .avatar-style-label,.rehearsing #design-open{display:none}.rehearsal-dock-heading h2{font-size:22px}.rehearsal-action-grid{grid-template-columns:repeat(3,1fr)}}

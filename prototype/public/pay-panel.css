@@ -1,0 +1,22 @@
+/* 今日工资单 (2026-11-21, public/pay-panel.js). look-boxroom portrait only, left column under the caption bubble.
+   2026-11-21 播主手机截图「超出手机端显示屏幕距离了」: it sat 2.5% from the edge, and a tall phone cuts about 9% off each
+   side (safe-area-guides.js SIDE_CROP), and it ran into the comment stream (from 70% down, SAFE_AREA.comments). Now it
+   lines up with the caption bubble (left 11%, which stops at 56.5%), keeps clear of her hair (ends by 31%) and ends
+   above 70%: measured in a 9:16 snapshot at 11%–31% across, 57.3%–69.6% down with 5 hours on air (tests/pay-panel.test.mjs
+   keeps the left edge out of the side crop). */
+.pay-panel{display:none}
+.broadcast.look-boxroom:not(.landscape) .pay-panel{display:block;position:absolute;left:11%;top:57.3%;width:20%;z-index:6;pointer-events:none;box-sizing:border-box;
+  padding:.7cqi 1.3cqi .9cqi;border-radius:2.6cqi;background:linear-gradient(160deg,#fffdf4f4,#fff1d2ee);border:.3cqi solid #f2c25c;box-shadow:0 .6cqi 0 #b8741a40;
+  font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif;color:#5a3a10;line-height:1.2;font-variant-numeric:tabular-nums}
+.pay-panel .pp-title{display:block;margin:0 0 .3cqi;font-weight:400;font-size:2.6cqi;color:#d2600a;text-align:center;white-space:nowrap}
+.pay-panel .pp-rows{margin:0}
+.pay-panel .pp-row{display:flex;justify-content:space-between;align-items:baseline;gap:.8cqi;font-size:2.15cqi;line-height:1.4;white-space:nowrap}
+.pay-panel .pp-row dt{flex:none;color:#9a7443}
+.pay-panel .pp-row dd{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#3a2508}
+.pay-panel .pp-row[data-row=房租] dd{color:#e0475f}
+.pay-panel .pp-bar{display:block;height:.8cqi;margin:.1cqi 0 .3cqi;border-radius:1cqi;background:#f3dcb0;overflow:hidden}
+.pay-panel .pp-fill{display:block;height:100%;min-width:1.5%;border-radius:inherit;background:linear-gradient(90deg,#ff9a3c,#ff5f7e);transition:width .6s ease}
+.pay-panel .pp-note{display:block;margin-top:.4cqi;padding:.15cqi .6cqi;border-radius:1.4cqi;background:#ff5f7e;color:#fff;font-size:2.1cqi;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pay-panel[data-state=ok] .pp-note{background:#a27a45}
+.pay-panel[data-state=paid] .pp-note{background:#2fb38a}
+.pay-panel[data-state=paid] .pp-row[data-row=房租] dd{color:#2fb38a}

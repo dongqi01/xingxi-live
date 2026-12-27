@@ -1,0 +1,22 @@
+.voice-settings{border-top:1px solid var(--line,#d6dfd8);margin-top:24px;padding-top:22px;display:grid;gap:12px;color:var(--ink,#123f4b)}
+.voice-settings h3{font-size:18px;margin:0}
+.voice-settings .voice-settings-status{margin:0;font-size:13px;font-weight:600}
+.voice-settings-status[data-state=connected]{color:#27665d}
+.voice-settings .voice-settings-note{margin:0;font-size:12px;line-height:1.7;color:#667f83}
+.voice-settings-note a{display:inline-block;margin-left:6px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.voice-settings-field{display:grid;gap:7px;margin:0;font-size:13px}
+.voice-settings-field input,.voice-settings-field select{box-sizing:border-box;width:100%;min-height:40px;margin:0;border:1px solid #cbd8ce;border-radius:8px;padding:9px 11px;background:#fbfcf8;color:inherit;font:inherit}
+.voice-settings-field select{max-width:none}
+.voice-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11px;margin:8px 0}
+.voice-connection-note{font-size:11px;line-height:1.7;color:#667f83;margin:4px 0 10px}
+.voice-settings-field input:focus-visible,.voice-settings-field select:focus-visible,.voice-settings button:focus-visible{outline:2px solid #4e8a83;outline-offset:3px}
+.voice-settings [data-voice-setting=app-fields]{display:grid;gap:12px}
+.voice-settings [hidden]{display:none!important}
+.voice-settings-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:3px}
+.voice-settings-actions button{min-height:40px;padding:9px 15px;border:1px solid #bfcfc4;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.voice-settings-actions .voice-settings-save{background:#255d5a;border-color:#255d5a;color:#fff}
+.voice-settings :disabled{opacity:.58;cursor:default}
+.voice-settings .voice-settings-notice{min-height:18px;margin:0;font-size:12px;line-height:1.6;color:#416f67}
+.voice-settings-notice[data-kind=error]{color:#9b4e3c}
+.voice-settings-note:empty{display:none}
+@media(max-width:480px){.voice-settings-actions button{flex:1 1 auto}.voice-settings-note a{margin-left:0;margin-top:3px;display:block}}

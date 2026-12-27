@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN" translate="no" class="notranslate"><head><meta name="google" content="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>潮汐舞者 · 动作试演</title><link rel="icon" href="data:,">
+<style>
+body{margin:0;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#eef3f2;color:#20343a;display:grid;grid-template-columns:minmax(0,1fr) 320px;height:100vh}
+#stage{position:relative}canvas{width:100%;height:100%;display:block}
+aside{padding:18px;overflow:auto;background:#fbfcfb;border-left:1px solid #d9e3e1}
+h1{font-size:18px;margin:0 0 6px}label{display:block;margin:12px 0 4px;font-size:12px;color:#557}
+button,select,input{font:inherit}button{margin:4px 4px 0 0;padding:6px 10px;border:1px solid #9bb;border-radius:6px;background:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#1f5f66;color:#fff}.hint{font-size:12px;color:#678}#fps{position:absolute;left:10px;top:8px;font-size:12px;color:#456}
+</style></head><body>
+<section id="stage"><canvas id="canvas" aria-label="舞者三维预览"></canvas><span id="fps"></span><video id="refVideo" muted playsinline hidden style="position:absolute;left:8px;bottom:8px;height:45%;border:2px solid #fff;border-radius:6px;background:#000"></video><audio id="bgmAudio" hidden></audio></section>
+<aside><h1>潮汐舞者 · 动作试演</h1><p class="hint">载入舞者 VRM 和一组 VRMA 动作文件，按动作播放；只在本页读取，不上传，不进直播。</p>
+<label for="vrm">舞者 VRM</label><input id="vrm" type="file" accept=".vrm">
+<label for="vrma">动作 VRMA（可多选）</label><input id="vrma" type="file" accept=".vrma" multiple>
+<label><input id="travel" type="checkbox"> 保留走位（默认原地跳，适合固定机位）</label><div id="clips"></div>
+<label for="bgm">配乐（可选，和动作同步从 0 秒播放）</label><input id="bgm" type="file" accept="audio/*,.m4a">
+<label for="ref">对照原视频（可选，左侧同步播放）</label><input id="ref" type="file" accept="video/*,.mp4">
+<label>视角</label><button data-angle="0">正面</button><button data-angle="0.7">斜侧</button><button data-angle="1.5708">侧面</button><button data-angle="3.1416">背面</button>
+<label>显示</label><button id="clay" aria-pressed="false">白膜</button><button id="pause" aria-pressed="false">暂停</button>
+<label><input id="physics" type="checkbox" checked> 头发 / 裙摆 / 尾巴物理</label>
+<p id="status" class="hint" role="status">等待载入。</p></aside>
+<script type="module" src="/dancer-lab.js"></script></body></html>

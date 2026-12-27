@@ -1,0 +1,59 @@
+/* 深夜故事会（2026-11-24，public/night-story-stage.js）：只在 look-boxroom 的竖屏聊天画面里。
+   讲故事时四周压暗成夜色，人物身边一圈暖色台灯光，几只萤火慢慢飘；余额条的位置换成故事名面板（同一位置：5.5% 顶部、左右各 12%）。
+   灯光层在角色之上、各个面板之下（面板 z-index ≥ 6），2.5 秒淡入淡出，不闪。 */
+.night-story-light{display:none}
+.broadcast.look-boxroom:not(.landscape):is([data-programme=chat]) .night-story-light{display:block;position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 2.5s ease;
+  background:
+    radial-gradient(ellipse 40% 28% at 56% 60%,#ffcf8a38 0%,#ffcf8a14 50%,#ffcf8a00 72%),
+    radial-gradient(ellipse 80% 66% at 55% 60%,#06103000 30%,#061030b3 100%),
+    linear-gradient(180deg,#081650a6 0%,#0a1a5a66 40%,#0a1a5a4d 70%,#050f3a99 100%)}
+.broadcast.look-boxroom[data-night-story=on]:not(.landscape):is([data-programme=chat]) .night-story-light{opacity:1}
+.night-story-light .ns-lamp{position:absolute;left:30%;top:36%;width:52%;height:46%;border-radius:50%;background:radial-gradient(closest-side,#ffd59a26,#ffd59a00);animation:ns-breathe 6s ease-in-out infinite}
+@keyframes ns-breathe{50%{opacity:.6;transform:scale(1.04)}}
+.night-story-light .ns-firefly{position:absolute;width:1.1cqi;height:1.1cqi;border-radius:50%;background:#fff3b0;box-shadow:0 0 1.6cqi .5cqi #ffe68aa6;opacity:0;
+  left:calc(18% + var(--i) * 10.5%);top:calc(44% + var(--y) * 5%);animation:ns-fly calc(9s + var(--i) * 1.3s) ease-in-out calc(var(--i) * -1.7s) infinite}
+@keyframes ns-fly{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}50%{transform:translate(2.5cqi,-6cqi)}80%{opacity:.7}100%{opacity:0;transform:translate(-1.5cqi,-11cqi)}}
+@media (prefers-reduced-motion:reduce){.night-story-light .ns-lamp,.night-story-light .ns-firefly{animation:none}}
+
+/* 讲故事时余额条让位给故事名面板 */
+.broadcast.look-boxroom[data-night-story=on]:not(.landscape):is([data-programme=chat]) .stage-wallet{display:none!important}
+.night-story-card{display:none}
+.broadcast.look-boxroom:not(.landscape):is([data-programme=chat]) .night-story-card{display:block;position:absolute;top:5.5%;left:12%;right:12%;z-index:7;pointer-events:none;
+  padding:.9cqi 2.2cqi 1cqi;border-radius:2.6cqi;background:linear-gradient(125deg,#16245ef2,#2b2a6ee8);border:1px solid #ffe08a99;box-shadow:0 0 2.4cqi #ffd36b40,0 .8cqi 2.6cqi #02082a66;
+  font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif;color:#fff7dc;line-height:1.25;animation:ns-in .8s ease-out both}
+@keyframes ns-in{from{opacity:0;transform:translateY(-1.2cqi)}}
+.night-story-card .ns-top{display:flex;align-items:center;gap:1.2cqi;white-space:nowrap}
+.night-story-card .ns-chip{flex:none;padding:0 1.3cqi;border-radius:2cqi;background:#ffd36b;color:#1a2456;font-size:2.4cqi;line-height:1.45}
+.night-story-card .ns-chip::before{content:"";display:inline-block;width:1.7cqi;height:1.7cqi;margin-right:.6cqi;vertical-align:-.15cqi;border-radius:50%;box-shadow:-.45cqi .2cqi 0 0 #1a2456}
+.night-story-card .ns-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:3.2cqi;font-weight:normal;color:#ffe9a8;text-shadow:0 0 1.2cqi #ffcf6b80}
+.night-story-card .ns-sub{display:flex;align-items:center;justify-content:space-between;gap:1.2cqi;margin-top:.5cqi;font-size:2.3cqi;color:#cfe0ff}
+.night-story-card .ns-dots{display:flex;gap:.7cqi;flex:none}
+.night-story-card .ns-dots i{width:1.3cqi;height:1.3cqi;border-radius:50%;background:#ffffff33}
+.night-story-card .ns-dots i.on{background:#ffd36b;box-shadow:0 0 .9cqi #ffd36bb0}
+.night-story-card[data-done=true] .ns-part{color:#ffd36b}
+
+/* ---- 夜间画面（data-night-look，导演台「深夜故事会画面」选；默认星空。上面那套暖光是底子）---- */
+.night-story-light .ns-star{display:none}
+.broadcast.look-boxroom[data-night-look=off] .night-story-light{display:none!important}
+
+/* 星空：深紫蓝夜空，上半部一片会闪的星星 */
+.broadcast.look-boxroom[data-night-look=stars]:not(.landscape) .night-story-light{background:
+    radial-gradient(ellipse 40% 28% at 56% 60%,#c9a8ff26 0%,#c9a8ff00 70%),
+    radial-gradient(ellipse 82% 68% at 55% 62%,#12083000 30%,#120830b8 100%),
+    linear-gradient(180deg,#1d0f5ccc 0%,#1a145e80 40%,#0f1a5a4d 70%,#0a0d3a99 100%)}
+.broadcast.look-boxroom[data-night-look=stars] .night-story-light .ns-lamp{background:radial-gradient(closest-side,#d9c4ff24,#d9c4ff00)}
+.broadcast.look-boxroom[data-night-look=stars] .night-story-light .ns-star{display:block;position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:.9cqi;height:.9cqi;border-radius:50%;background:#fff;
+  box-shadow:0 0 1.2cqi .3cqi #ffffffb0;animation:ns-twinkle calc(2.4s + var(--i) * .37s) ease-in-out calc(var(--i) * -.6s) infinite}
+@keyframes ns-twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.broadcast.look-boxroom[data-night-look=stars] .night-story-light .ns-firefly{background:#f4e8ff;box-shadow:0 0 1.4cqi .4cqi #d6bcff99}
+
+/* 烛光：更暗更暖，人物前一团橙光轻轻摇曳 */
+.broadcast.look-boxroom[data-night-look=candle]:not(.landscape) .night-story-light{background:
+    radial-gradient(ellipse 36% 26% at 54% 66%,#ffb35a4d 0%,#ff9a3c1f 50%,#ff9a3c00 72%),
+    radial-gradient(ellipse 74% 60% at 54% 62%,#1a0a0000 26%,#140a14cc 100%),
+    linear-gradient(180deg,#1a0e2acc 0%,#24143a80 45%,#1a0e2a66 70%,#12081eb3 100%)}
+.broadcast.look-boxroom[data-night-look=candle] .night-story-light .ns-lamp{left:28%;top:44%;width:52%;height:44%;background:radial-gradient(closest-side,#ffb6604a,#ffb66000);animation:ns-flicker 3.2s steps(1,end) infinite}
+@keyframes ns-flicker{0%{opacity:1}13%{opacity:.82}21%{opacity:.95}37%{opacity:.78}52%{opacity:1}66%{opacity:.86}81%{opacity:.97}}
+.broadcast.look-boxroom[data-night-look=candle] .night-story-light .ns-firefly{background:#ffd08a;box-shadow:0 0 1.6cqi .5cqi #ffb15c99}
+@media (prefers-reduced-motion:reduce){.night-story-light .ns-star{animation:none}}
+

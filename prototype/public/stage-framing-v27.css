@@ -1,0 +1,13 @@
+/* V27 sing/dance framing, portrait output. The HUD keeps 0–10% for platform
+   chrome and everything below 70.3% for native comments, so the full-body chibi
+   gets the band between a two-row heading and the transport/caption block.
+   The camera (studio-room.js PERFORMANCE_VIEW) frames soles to raised hands.
+   One caption line still fits above --caption-safe-bottom (.703). */
+.broadcast:not(.landscape)[data-programme=music] .live-show-objective{display:none}
+.broadcast:not(.landscape)[data-programme=music] .live-show-heading{height:6.2%}
+.broadcast:not(.landscape)[data-programme=music] .avatar-window{top:16.8%;height:42.8%}
+.broadcast:not(.landscape)[data-programme=music] .live-show-talent{top:59.8%}
+.broadcast:not(.landscape)[data-programme=music] .caption-card{top:63.2%}
+/* Halo behind head and chest; the floor ellipse sits under the soles. */
+.broadcast:not(.landscape)[data-programme=music] .moon-disc{left:20%;top:3%;width:60%}
+.broadcast:not(.landscape)[data-programme=music] .stage-floor{left:24%;width:52%;height:6%;bottom:-1.4%}
